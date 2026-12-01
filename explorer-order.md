@@ -17,6 +17,7 @@ This note is maintained by the Explorer Order Editor plugin. It stores the manua
   "Mysql/03 DQL 数据查询语言/谓词": ["谓词总览.md","安全等于.md","比较谓词.md","空值谓词.md","量化比较谓词.md","BETWEEN谓词.md","EXISTS谓词.md","IN谓词.md","LIKE谓词.md","REGEXP谓词.md","逻辑谓词.md"],
   "Mysql/03 DQL 数据查询语言/连接查询": ["INNER JOIN.md","LEFT JOIN.md","RIGHT JOIN.md","SELF JOIN.md","FULL OUTER JOIN.md","CROSS JOIN.md"],
   "Node.js": ["README.md","01-Node.js基础","02-Express","03-MongoDB基础","04-Mongoose实战","05-错误处理","06-认证与授权","img","others"],
+  "TypeScript": ["00-TypeScript手册导航.md","01-立即开始","02-手册","03-类型操作","04-参考","05-模块参考","06-指南","07-附录","08-教程","09-声明文件","10-d.ts模板","11-JavaScript","12-项目配置"],
   "vue3": ["composentsBase","routerBase","others","Vue学习笔记"],
   "vue3/composentsBase": ["Exp1","Exp2","Exp3","Exp4","Exp5","Exp6","Exp7","Exp8","Exp9","Exp10","Exp11","Exp12","其他"],
   "任务/每日任务": ["2026-10-17.md","2026-10-12.md","2026-09-21.md","2026-09-20.md","2026-09-18.md","2026-09-15.md","2026-09-10.md","2026-09-08.md","2026-08-14.md","2026-08-12.md","2026-08-11.md","2026-08-10.md","2026-08-08.md","2026-08-07.md","2026-08-06.md"],

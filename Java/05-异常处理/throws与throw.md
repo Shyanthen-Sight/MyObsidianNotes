@@ -1,4 +1,4 @@
-# throws 与 throw
+
 
 > 关联笔记：[[异常体系]]、[[try-catch-finally]]、[[自定义异常]]、[[重写]]
 
