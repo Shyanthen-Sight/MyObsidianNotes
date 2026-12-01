@@ -39,7 +39,7 @@ flowchart TD
 
 ---
 
-## 一、类型推断：TS 已经在偷偷帮你写代码
+## 一、类型推断
 
 TypeScript 理解 JavaScript，很多情况下会**自动推断出类型**，你根本不用写注解。
 
@@ -57,11 +57,11 @@ let helloWorld = "Hello World";
 
 ---
 
-## 二、定义类型：用 interface 描述对象的形状
+## 二、定义类型
 
 有些设计模式（比如动态编程）会让类型难以自动推断。这时你需要告诉 TS「类型应该是什么」。
 
-### 2.1 从推断到显式声明
+### 2.1 显式声明
 
 官网用一个 `User` 对象层层递进：
 
@@ -105,7 +105,7 @@ const user: User = {
 > [!note] 术语
 > 在变量声明后写 `: User`，叫**类型注解**（type annotation）。它是你给 TS 下的「契约」。
 
-### 2.2 interface 与 class 强强联合
+### 2.2 接口与类
 
 因为 JS 支持类和 OOP，TS 也支持。接口可以和类搭配：
 
@@ -129,7 +129,7 @@ class UserAccount {
 const user: User = new UserAccount("Murphy", 1);
 ```
 
-### 2.3 接口也能标注函数
+### 2.3 标注函数
 
 ```typescript
 function deleteUser(user: User) {
@@ -145,7 +145,7 @@ function getAdminUser(): User {
 > [!tip] interface 还是 type？
 > 官网建议：**优先用 `interface`，需要特殊功能时再用 `type`**（比如联合类型、映射类型）。两者的区别会在后续「类型声明」章节深入。
 
-### 2.4 TS 扩展的原始类型
+### 2.4 扩展类型
 
 JS 已有的原始类型：`boolean`、`bigint`、`null`、`number`、`string`、`symbol`、`undefined`。
 
@@ -160,11 +160,11 @@ TS 额外扩展了几个：
 
 ---
 
-## 三、组合类型：把简单类型拼成复杂类型
+## 三、组合类型
 
 TS 提供两种主流的组合方式：**联合类型**和**泛型**。
 
-### 3.1 联合类型：一个值可以是几种类型之一
+### 3.1 联合类型
 
 官网例子——把 `boolean` 描述成 `true | false`：
 
@@ -193,7 +193,7 @@ function getLength(obj: string | string[]) {
 }
 ```
 
-### 3.2 用 `typeof` 收窄联合类型
+### 3.2 typeof 收窄
 
 当你不知道变量具体是哪种类型时，用 `typeof` 判断。官网的对照表：
 
@@ -220,7 +220,7 @@ function wrapInArray(obj: string | string[]) {
 > [!example] 收窄（narrowing）
 > `typeof` 判断让 TS 在特定分支里「收窄」了变量类型。这是 TS 最实用的能力之一，后续「类型缩小」章节会系统展开。
 
-### 3.3 泛型：给类型提供「变量」
+### 3.3 泛型
 
 泛型为类型提供变量。官网用数组举例：
 
@@ -250,7 +250,7 @@ backpack.add(23);               // ❌ 报错：不能往 Backpack<string> 里�
 
 ---
 
-## 四、结构类型系统：只看「形状」
+## 四、结构类型
 
 这是 TS 的核心原则之一：类型检查关注的是**值所具有的形状**，也叫「结构化类型」（structural typing）。
 
@@ -355,19 +355,16 @@ flowchart LR
 > [!note] 说明
 > 前 2 题基础、中间 2 题进阶、最后 1 题综合。建议先独立思考，再展开答案。
 
-### 第 1 题（基础）· 类型推断
+### 第 1 题 · 类型推断
 
 不写任何类型注解，`let score = 100;` 中 `score` 的类型是什么？
 
-<details>
-<summary>查看答案与解析</summary>
+> [!note]- 答案与解析
+> **答案：`number`**
+>
+> 解析：TS 会根据赋值推断类型。给变量赋数字字面量 `100`，推断为 `number`（而非字面量类型 `100`，因为变量是可变的）。
 
-**答案：`number`**
-
-解析：TS 会根据赋值推断类型。给变量赋数字字面量 `100`，推断为 `number`（而非字面量类型 `100`，因为变量是可变的）。
-</details>
-
-### 第 2 题（基础）· 类型注解
+### 第 2 题 · 类型注解
 
 下列代码是否会报错？为什么？
 
@@ -379,21 +376,18 @@ interface Product {
 const p: Product = { id: 1, name: "Pen", price: 9.9 };
 ```
 
-<details>
-<summary>查看答案与解析</summary>
+> [!note]- 答案与解析
+> **答案：取决于写法。**
+>
+> - 如果像上面这样**直接把对象字面量赋给带注解的变量**，会报「对象字面量只能指定已知属性，'price' 不存在」——这是字面量的** excess property check（多余属性检查）**。
+> - 但如果先赋给一个中间变量再传入，结构类型系统允许「多字段」通过：
+>   ```typescript
+>   const tmp = { id: 1, name: "Pen", price: 9.9 };
+>   const p: Product = tmp; // ✅ 通过
+>   ```
+> 解析：本题揭示了结构类型系统「子集匹配」与字面量「多余属性检查」的细微差别，是面试高频点。
 
-**答案：取决于写法。**
-
-- 如果像上面这样**直接把对象字面量赋给带注解的变量**，会报「对象字面量只能指定已知属性，'price' 不存在」——这是字面量的** excess property check（多余属性检查）**。
-- 但如果先赋给一个中间变量再传入，结构类型系统允许「多字段」通过：
-  ```typescript
-  const tmp = { id: 1, name: "Pen", price: 9.9 };
-  const p: Product = tmp; // ✅ 通过
-  ```
-解析：本题揭示了结构类型系统「子集匹配」与字面量「多余属性检查」的细微差别，是面试高频点。
-</details>
-
-### 第 3 题（进阶）· 联合与收窄
+### 第 3 题 · 联合与收窄
 
 补全下面的函数，让它对字符串返回长度，对数组返回元素个数：
 
@@ -403,33 +397,27 @@ function size(x: string | string[]): number {
 }
 ```
 
-<details>
-<summary>参考答案</summary>
+> [!note]- 答案与解析
+> ```typescript
+> function size(x: string | string[]): number {
+>   if (typeof x === "string") {
+>     return x.length;   // x 收窄为 string
+>   }
+>   return x.length;     // x 收窄为 string[]，length 是元素个数
+> }
+> ```
+> 解析：两者都有 `length`，但语义不同。用 `typeof` 收窄后，TS 在每个分支里都能正确理解 `x` 的具体类型。也可以用 `Array.isArray(x)` 判断数组。
 
-```typescript
-function size(x: string | string[]): number {
-  if (typeof x === "string") {
-    return x.length;   // x 收窄为 string
-  }
-  return x.length;     // x 收窄为 string[]，length 是元素个数
-}
-```
-解析：两者都有 `length`，但语义不同。用 `typeof` 收窄后，TS 在每个分支里都能正确理解 `x` 的具体类型。也可以用 `Array.isArray(x)` 判断数组。
-</details>
-
-### 第 4 题（进阶）· 泛型
+### 第 4 题 · 泛型
 
 下面哪个类型能正确描述「一个装着字符串数组的函数返回值的数组」？并解释 `Backpack<string>` 中 `string` 的作用。
 
-<details>
-<summary>参考答案</summary>
+> [!note]- 答案与解析
+> **答案：** `Array<string[]>` 或 `string[][]`，表示「数组的数组，内层是字符串数组」。
+>
+> `Backpack<string>` 中的 `string` 是**类型参数**（泛型实参），它把 `Backpack` 这个通用容器「实例化」为专门装 string 的版本：`add` 只能放 string，`get` 取出的一定是 string。泛型的作用就是**在复用结构的同时保留类型信息**。
 
-**答案：** `Array<string[]>` 或 `string[][]`，表示「数组的数组，内层是字符串数组」。
-
-`Backpack<string>` 中的 `string` 是**类型参数**（泛型实参），它把 `Backpack` 这个通用容器「实例化」为专门装 string 的版本：`add` 只能放 string，`get` 取出的一定是 string。泛型的作用就是**在复用结构的同时保留类型信息**。
-</details>
-
-### 第 5 题（综合）· 融会贯通
+### 第 5 题 · 融会贯通
 
 同事写了一段代码，说「TS 的 interface 太麻烦，我用 any 就行了」。请结合本篇内容回答：
 
@@ -437,19 +425,16 @@ function size(x: string | string[]): number {
 2. 为什么说 `unknown` 比 `any` 更安全？
 3. 结构类型系统如何让「不用写 implements 也能匹配接口」成为可能？
 
-<details>
-<summary>参考答案</summary>
-
-**1. 失去的能力：**
-- 类型检查：`any` 会关闭该位置的类型检查，`user.nmae` 这类拼写错误不再被发现；
-- 编辑器智能提示：失去属性补全；
-- 契约文档化：`interface` 本身就是「对象该长什么样」的文档，`any` 让代码失去自描述性；
-- 重构安全：`any` 让 IDE 无法安全重命名/重构。
-
-**2. unknown 更安全：** `any` 可以随意使用（想干什么都行）；`unknown` 是「顶类型」，使用前**必须先收窄/断言**出具体类型才能操作，强制你做类型检查，因此更安全。
-
-**3. 结构类型系统：** TS 判断类型兼容只看「形状」——只要对象包含接口要求的全部字段且类型匹配，就认为它符合接口，无需显式 `implements`。官网的 `logPoint(point)` 例子里，`point` 从未声明为 `Point`，但因结构相同而通过。
-</details>
+> [!note]- 答案与解析
+> **1. 失去的能力：**
+> - 类型检查：`any` 会关闭该位置的类型检查，`user.nmae` 这类拼写错误不再被发现；
+> - 编辑器智能提示：失去属性补全；
+> - 契约文档化：`interface` 本身就是「对象该长什么样」的文档，`any` 让代码失去自描述性；
+> - 重构安全：`any` 让 IDE 无法安全重命名/重构。
+>
+> **2. unknown 更安全：** `any` 可以随意使用（想干什么都行）；`unknown` 是「顶类型」，使用前**必须先收窄/断言**出具体类型才能操作，强制你做类型检查，因此更安全。
+>
+> **3. 结构类型系统：** TS 判断类型兼容只看「形状」——只要对象包含接口要求的全部字段且类型匹配，就认为它符合接口，无需显式 `implements`。官网的 `logPoint(point)` 例子里，`point` 从未声明为 `Point`，但因结构相同而通过。
 
 ---
 
