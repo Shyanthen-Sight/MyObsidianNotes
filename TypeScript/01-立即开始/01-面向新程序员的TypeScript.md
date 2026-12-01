@@ -236,7 +236,7 @@ B. TypeScript 会改变 JavaScript 的运行时行为
 C. 编译后的 TypeScript 代码不包含类型信息
 D. 合法的 JavaScript 代码在 TypeScript 中也合法
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：B**
 >
 > 解析：TypeScript 的基本保证之一就是**不改变 JS 的运行时行为**。A 是官网原话；C 对应「类型擦除」；D 对应「语法超集」。B 恰好说反了。
@@ -254,7 +254,7 @@ const user = { name: "Tom" };
 console.log(user.nmae);
 ```
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：甲是语法错误，乙是类型错误。**
 >
 > 解析：
@@ -270,7 +270,7 @@ const arr = [1, 2, 3];
 console.log(arr / 2);
 ```
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：**
 > - **浏览器（JS）**：会输出 `NaN`。数组 `[1,2,3]` 转成数字失败得到 `NaN`，`NaN / 2` 仍是 `NaN`，不抛异常。
 > - **TypeScript 检查**：会报错，提示算术运算的右侧必须是 `number` 类型（此处左操作数是数组）。
@@ -294,7 +294,7 @@ B. `function greet(person) { return "Hello, " + person; }`
 C. `function greet(person: any) { ... }`
 D. 编译失败，无法生成 JS
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：B**
 >
 > 解析：编译期会**擦除所有类型信息**（参数类型 `string`、返回值类型 `string` 都被去掉），生成纯 JS。注意 D 是常见误解——即使有类型错误，TS 默认仍会生成 JS（可用 `noEmitOnError` 改变此行为，后续章节详述）。
@@ -303,7 +303,7 @@ D. 编译失败，无法生成 JS
 
 你是团队技术负责人，需要向一名坚持「JS 就够了，不需要 TS」的同事解释 TypeScript 的价值。请结合本篇内容，写出你的说服要点（至少 4 条），并说明为什么「先学 JS」不是浪费时间。
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **说服要点（参考）：**
 >
 > 1. **提前发现错误**：TS 是静态类型检查器，能在运行前抓出 `obj.heigth` 这类拼写/类型错误，而 JS 要等到运行时才暴露（甚至静默失败）。

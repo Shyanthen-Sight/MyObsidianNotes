@@ -432,7 +432,7 @@ c[0] = 101;  // ❌
 
 填空：TS 的类型系统是 ______ 的（按属性结构判断兼容）、______ 的（运行时不保留类型）、并且把类型看作 ______。
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：结构化（structural）、可擦除（erased）、值的集合（sets of values）。**
 >
 > 解析：这三点是对抗 Haskell/ML 背景读者旧心智模型的核心：不看声明看结构、编译后类型消失、类型是集合而非代数数据类型。
@@ -444,7 +444,7 @@ let dir = "left";
 // dir 的类型是？
 ```
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：`string`**
 >
 > 解析：因为 `dir` 是可变变量，TS 会把字面量类型 `"left"` **拓宽**为 `string`。若要保持窄类型，需写 `let dir: "left" | "right" = "left";` 或用 `const dir = "left";`。
@@ -460,7 +460,7 @@ type Shape =
 function area(s: Shape): number { /* 补全 */ }
 ```
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > ```typescript
 > function area(s: Shape): number {
 >   if (s.kind === "circle") return Math.PI * s.radius * s.radius;
@@ -478,7 +478,7 @@ declare function map<T, U>(ts: T[], f: (t: T) => U): U[];
 let sns = map((n) => n.toString(), [1, 2, 3]);
 ```
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：因为 IntelliSense / 类型推断按从左到右工作。**
 >
 > 解析：虽然 TS 的类型推断本身可按任意顺序工作，但编辑器的智能提示只从左到右。把 `ts: T[]` 放前面，TS 先看到 `[1,2,3]` 推断出 `T=number`，再处理回调 `(n) => n.toString()` 时就知道 `n: number`，从而正确推断 `U=string` 并提供补全。若 `f` 在前，`n` 的类型尚未确定，补全体验会变差。
@@ -487,7 +487,7 @@ let sns = map((n) => n.toString(), [1, 2, 3]);
 
 一名 Haskell 程序员抱怨：「TS 没有 HKT，还不能无点编程，类型系统太弱了。」请结合本篇内容回应，至少涵盖 4 点，并解释「为什么 TS 类型系统是现在这个样子」。
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **回应要点：**
 >
 > 1. **定位不同**：TS 类型系统不是为了类型理论纯粹性设计的，而是**为了给 JavaScript 代码建模**——这决定了它必须兼容 JS 的动态、可变、渐进特性。

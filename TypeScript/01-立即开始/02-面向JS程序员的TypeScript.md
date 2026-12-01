@@ -359,7 +359,7 @@ flowchart LR
 
 不写任何类型注解，`let score = 100;` 中 `score` 的类型是什么？
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：`number`**
 >
 > 解析：TS 会根据赋值推断类型。给变量赋数字字面量 `100`，推断为 `number`（而非字面量类型 `100`，因为变量是可变的）。
@@ -376,7 +376,7 @@ interface Product {
 const p: Product = { id: 1, name: "Pen", price: 9.9 };
 ```
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：取决于写法。**
 >
 > - 如果像上面这样**直接把对象字面量赋给带注解的变量**，会报「对象字面量只能指定已知属性，'price' 不存在」——这是字面量的** excess property check（多余属性检查）**。
@@ -397,7 +397,7 @@ function size(x: string | string[]): number {
 }
 ```
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > ```typescript
 > function size(x: string | string[]): number {
 >   if (typeof x === "string") {
@@ -412,7 +412,7 @@ function size(x: string | string[]): number {
 
 下面哪个类型能正确描述「一个装着字符串数组的函数返回值的数组」？并解释 `Backpack<string>` 中 `string` 的作用。
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **答案：** `Array<string[]>` 或 `string[][]`，表示「数组的数组，内层是字符串数组」。
 >
 > `Backpack<string>` 中的 `string` 是**类型参数**（泛型实参），它把 `Backpack` 这个通用容器「实例化」为专门装 string 的版本：`add` 只能放 string，`get` 取出的一定是 string。泛型的作用就是**在复用结构的同时保留类型信息**。
@@ -425,7 +425,7 @@ function size(x: string | string[]): number {
 2. 为什么说 `unknown` 比 `any` 更安全？
 3. 结构类型系统如何让「不用写 implements 也能匹配接口」成为可能？
 
-> [!note]- 答案与解析
+> [!quote]- 答案与解析
 > **1. 失去的能力：**
 > - 类型检查：`any` 会关闭该位置的类型检查，`user.nmae` 这类拼写错误不再被发现；
 > - 编辑器智能提示：失去属性补全；
