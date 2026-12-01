@@ -21,7 +21,7 @@ source: https://ts.nodejs.cn/docs/handbook/intro.html
 > [!info] 阅读建议
 > - 按「立即开始 → 手册 → 类型操作」建立体系，其余按需查阅
 > - 每篇末尾 5 道巩固题：2 基础 + 2 进阶 + 1 综合，答案用灰色折叠框，先思考再展开
-> - 各篇之间已建立 [[双链]]，可在大纲中快速跳转
+> - 各篇之间已建立双链，可在大纲中快速跳转
 
 ---
 
@@ -67,7 +67,7 @@ flowchart LR
 | :--: | :--- | :--- |
 | 01 | [[01-立即开始/01-面向新程序员的TypeScript|01 · 面向新程序员的 TypeScript]] | TypeScript 是 JavaScript 的「类型化超集」——它完整保留 JS… |
 | 02 | [[01-立即开始/02-面向JS程序员的TypeScript|02 · 面向 JS 程序员的 TypeScript]] | 如果你已经会写 JavaScript，那么 TypeScript 的核心只有一句话：… |
-| 03 | [[01-立即开始/03-面向Java和C#程序员的TypeScript|03 · 面向 Java/C# 程序员的 TypeScript]] | TypeScript 给 Java/C# 开发者提供了熟悉的「类型好处」（补全、早报… |
+| 03 | [[01-立即开始/03-面向Java和Csharp程序员的TypeScript|03 · 面向 Java/C# 程序员的 TypeScript]] | TypeScript 给 Java/C# 开发者提供了熟悉的「类型好处」（补全、早报… |
 | 04 | [[01-立即开始/04-面向函数式程序员的TypeScript|04 · 面向函数式程序员的 TypeScript]] | 这篇是给 Haskell / ML 程序员的「对照表」：TS 的类型系统为了给 Ja… |
 | 05 | [[01-立即开始/05-5分钟了解TypeScript工具|05 · 5 分钟了解 TypeScript 工具]] | 这篇是动手实操入门：学会安装 TypeScript、用 `tsc` 编译 `.ts`… |
 
@@ -206,7 +206,7 @@ flowchart LR
 | :--: | :--- | :--- |
 | 01 | [[12-项目配置/01-tsconfig详解|01 · tsconfig 详解]] | `tsconfig.json` 是 TypeScript 项目的"身份证"和"施工图… |
 | 02 | [[12-项目配置/02-MSBuild编译器选项|02 · MSBuild 编译器选项]] | 在 Visual Studio / ASP.NET Core 这类基于 MSBuil… |
-| 03 | [[12-项目配置/03-tscCLI选项|03 · tsc CLI 选项]] | `tsc` 是 TypeScript 的编译器命令行入口，它既能按 [[01-tsc… |
+| 03 | [[12-项目配置/03-tscCLI选项|03 · tsc CLI 选项]] | `tsc` 是 TypeScript 的编译器命令行入口，它既是类型检查器，也是编译入口（详见 [[12-项目配置/03-tscCLI选项|tsc CLI 选项]]） |
 | 04 | [[12-项目配置/04-项目引用|04 · 项目引用]] | 项目引用（`references`）让你把一个大 TypeScript 程序拆成多个… |
 | 05 | [[12-项目配置/05-与构建工具集成|05 · 与构建工具集成]] | TypeScript 编译器 `tsc` 可以独立完成编译，但现实项目往往嵌在更大的… |
 | 06 | [[12-项目配置/06-配置监视|06 · 配置监视]] | 当你运行 `tsc --watch` 时，编译器需要"盯着"文件和目录的变化。本篇讲… |

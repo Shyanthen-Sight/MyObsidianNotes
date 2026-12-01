@@ -439,4 +439,4 @@ function size(x: string | string[]): number {
 ---
 
 > [!success] 完成本篇！
-> 下一篇推荐阅读 [[03-面向Java和C#程序员的TypeScript|03 · 面向 Java/C# 程序员的 TypeScript]]，从「名义类型 → 结构类型」的视角转换入手，避开 OOP 程序员转 TS 的常见陷阱。
+> 下一篇推荐阅读 [[03-面向Java和Csharp程序员的TypeScript|03 · 面向 Java/C# 程序员的 TypeScript]]，从「名义类型 → 结构类型」的视角转换入手，避开 OOP 程序员转 TS 的常见陷阱。

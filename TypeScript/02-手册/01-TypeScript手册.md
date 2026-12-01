@@ -136,7 +136,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | 编程零基础 | 新手程序员的 TypeScript | 从零建立编程与类型直觉 |
 | 已会 JavaScript | [[01-立即开始/02-面向JS程序员的TypeScript\|面向 JS 程序员的 TS]] | 理解「JS 之上加了什么」 |
-| 来自 Java / C# | [[01-立即开始/03-面向Java和C#程序员的TypeScript\|面向 Java/C# 程序员的 TS]] | 从「名义类型」切换到「结构类型」思维 |
+| 来自 Java / C# | [[01-立即开始/03-面向Java和Csharp程序员的TypeScript\|面向 Java/C# 程序员的 TS]] | 从「名义类型」切换到「结构类型」思维 |
 | 函数式编程背景 | 函数式程序员的 TypeScript | 类型组合与函数思维 |
 
 > [!tip] 为什么这一步值得做

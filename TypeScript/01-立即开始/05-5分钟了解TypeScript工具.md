@@ -160,7 +160,7 @@ document.body.textContent = greeter(user);
 ```
 
 > [!tip] 结构类型在行动
-> TS 中「两个类型内部结构兼容就兼容」。因此 `user` 只需**拥有接口要求的形状**，无需写 `implements` 语句——这就是结构类型系统（详见 [[03-面向Java和C#程序员的TypeScript|面向 Java/C# 程序员的 TypeScript]]）。
+> TS 中「两个类型内部结构兼容就兼容」。因此 `user` 只需**拥有接口要求的形状**，无需写 `implements` 语句——这就是结构类型系统（详见 [[03-面向Java和Csharp程序员的TypeScript|面向 Java/C# 程序员的 TypeScript]]）。
 
 ---
 
