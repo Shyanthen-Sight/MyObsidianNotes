@@ -136,6 +136,10 @@ x = false; // Not OK
 
 频谱的后两级就是真正的 TS 代码：`④ TypeScript 代码` 和 `⑤ 启用 strict 的 TypeScript`。当你需要更强的类型保证时，才需要把 `.js` 改成 `.ts`，并逐步开启严格选项。这条迁移路径在 [[04-从JavaScript迁移|从 JavaScript 迁移]] 里有完整展开。
 
+> [!tip] 何时该进阶
+> 当 JSDoc 已难以表达复杂类型（深度泛型、条件类型），或团队需要严格的 `null` 检查等能力时，就是迁移到 `.ts` 的信号。
+> 但那已超出「用 TS 的 JS 项目」的范畴，属于真正的 TypeScript 工程——此时建议系统学习 TS 语法再动手。
+
 ```mermaid
 flowchart LR
     A["纯 JS<br/>编辑器补全"] -->|加 @type JSDoc| B["有类型提示"]

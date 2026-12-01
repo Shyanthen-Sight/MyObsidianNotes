@@ -149,39 +149,22 @@ npm install ts-loader source-map-loader
 
 ```typescript
 module.exports = {
-  entry: "./src/index.ts",
-  output: {
-    filename: "./dist/bundle.js",
-  },
-
-  // Enable sourcemaps for debugging webpack's output.
-  devtool: "source-map",
-
-  resolve: {
-    // Add '.ts' and '.tsx' as resolvable extensions.
-    extensions: ["", ".webpack.js", ".web.js", ".ts", ".tsx", ".js"],
-  },
-
+  // Add '.ts' and '.tsx' as resolvable extensions.
+  resolve: { extensions: ["", ".webpack.js", ".web.js", ".ts", ".tsx", ".js"] },
   module: {
     rules: [
-      // All files with a '.ts' or '.tsx' extension will be handled by 'ts-loader'.
+      // .ts / .tsx 交给 ts-loader；.js 的 sourcemap 交给 source-map-loader
       { test: /\.tsx?$/, loader: "ts-loader" },
-
-      // All output '.js' files will have any sourcemaps re-processed by 'source-map-loader'.
       { test: /\.js$/, loader: "source-map-loader" },
     ],
   },
-
-  // Other options...
 };
 ```
 
 > [!tip] 解读
 > 重点有两个：
 > 1. `resolve.extensions` 加上了 `.ts`、`.tsx`，Webpack 才能解析 TS 模块；
-> 2. **`ts-loader` 必须在处理 `.js` 的其他加载器之前运行**——官网特别强调了这一点。否则源码映射会在错误的时间被处理，调试信息就乱了。
->
-> 如果你用 Gulp，官方也有专门的 Gulp + TypeScript 教程，以及和 Browserify、Babelify、Uglify 集成的范例。核心思想一致：**让 TS 编译发生在构建链的合适位置**。
+> 2. **`ts-loader` 必须在处理 `.js` 的其他加载器之前运行**——官网特别强调了这一点。否则源码映射会在错误的时间被处理，调试信息就乱了。用 Gulp 的话，官方同样有 Gulp + Browserify/Babelify/Uglify 的集成教程，核心思想一致：**让 TS 编译发生在构建链的合适位置**。
 
 ---
 

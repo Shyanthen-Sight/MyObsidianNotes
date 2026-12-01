@@ -56,6 +56,19 @@ flowchart TD
 > [!important] 判断的关键
 > 不是「哪个更好」，而是「你的构建输出和输入是否一一对应」。一一对应 → `tsc` 简单直接；需要复杂管道、多元输出 → Babel 更灵活。
 
+### 1.1 两种方案速览
+
+| 维度 | 纯 tsc | Babel 转译 + tsc 检查 |
+| :--- | :--- | :--- |
+| 转译速度 | 较慢（含类型分析） | 快（只擦除类型） |
+| 类型检查 | 内建 | 需额外跑 tsc |
+| 生成 `.d.ts` | 内建 | 需 tsc 补 |
+| 复用现有管道 | 需改造 | 可原样复用 |
+| 适合场景 | 简单项目 / 库 | 大型项目 / 多输出 |
+
+> [!tip] 一句话记忆
+> `tsc` 是「全能选手」，一把梭但慢；Babel 是「专精转译的快枪手」，快但缺类型能力和声明产出，需要 `tsc` 补位。
+
 ---
 
 ## 二、混合模式的动机
@@ -134,6 +147,22 @@ Babel 也**无法为你的 TypeScript 创建 `.d.ts` 文件**。如果你的项�
 > - **`isolatedModules`**：Babel 是**逐个文件**转译的，它看不到整个项目的类型全貌。有些 TS 写法（如常量枚举 `const enum`、某些类型重导出）依赖跨文件信息，Babel 处理不了。`isolatedModules: true` 会让 `tsc` 主动禁止这些「不安全」的写法，从而**保证 Babel 能安全转译**。它相当于一道「兼容性护栏」。
 >
 > 官网还提示可进一步了解 `isolatedModules` 以及 `declaration`/`emitDeclarationOnly` 的更多细节。相关迁移背景见 [[04-从JavaScript迁移|从 JavaScript 迁移]]。
+
+### 4.2 为什么 `const enum` 会被禁
+
+`const enum` 的成员值会在编译时被**内联**到使用处，这需要编译器看到定义和使用的两个文件：
+
+```typescript
+// a.ts
+export const enum Direction { Up, Down }
+
+// b.ts
+import { Direction } from "./a";
+const d = Direction.Up;   // 编译后直接变成 0，b.ts 无需认识 Direction
+```
+
+> [!warning] Babel 看不到 `a.ts`
+> Babel 逐文件转译 `b.ts` 时并不知道 `Direction.Up` 等于 `0`，无法内联，只能保留对 `Direction` 的引用，运行时就可能出错。`isolatedModules` 让 `tsc` 直接禁止这类写法，从源头消除隐患——这正是「护栏」的意义。
 
 ---
 
