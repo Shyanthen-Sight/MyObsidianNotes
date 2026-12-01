@@ -207,19 +207,7 @@ module.exports = {
 
 #### 从模块导入
 
-典型报错：`Cannot find name 'require'`、`Cannot find name 'define'`。这说明你在用模块。你*可以*骗过 TS：
-
-```typescript
-// For Node/CommonJS
-declare function require(path: string): any;
-```
-
-```typescript
-// For RequireJS/AMD
-declare function define(...args: any[]): any;
-```
-
-但官网明确说：**更好的做法是改用 TS 的导入语法**。先设置 `module` 选项（`commonjs`、`amd`、`system`、`umd` 之一），然后：
+典型报错：`Cannot find name 'require'`、`Cannot find name 'define'`。这说明你在用模块。你*可以*用 `declare function require(path: string): any;` 骗过 TS，但官网明确说：**更好的做法是改用 TS 的导入语法**。先设置 `module` 选项（`commonjs`、`amd`、`system`、`umd` 之一），然后：
 
 原来的 CommonJS 代码：
 
@@ -227,14 +215,6 @@ declare function define(...args: any[]): any;
 var foo = require("foo");
 
 foo.doStuff();
-```
-
-或 AMD 代码：
-
-```typescript
-define(["foo"], function (foo) {
-  foo.doStuff();
-});
 ```
 
 改成 TS：
@@ -301,36 +281,7 @@ export = foo;
 
 #### 参数太多或太少
 
-有时函数用 `arguments` 对象而非显式参数，TS 就会对调用参数个数报错：
-
-```typescript
-function myCoolFunction() {
-  if (arguments.length == 2 && !Array.isArray(arguments[1])) {
-    var f = arguments[0];
-    var arr = arguments[1];
-    // ...
-  }
-  // ...
-}
-
-myCoolFunction(
-  function (x) {
-    console.log(x);
-  },
-  [1, 2, 3, 4]
-);
-myCoolFunction(
-  function (x) {
-    console.log(x);
-  },
-  1,
-  2,
-  3,
-  4
-);
-```
-
-解法是给函数加**重载签名**，把所有合法调用方式告诉 TS：
+函数用 `arguments` 对象而非显式参数时，TS 会对调用参数个数报错。解法是给函数加**重载签名**，把所有合法调用方式告诉 TS：
 
 ```typescript
 function myCoolFunction(f: (x: number) => void, nums: number[]): void;
@@ -339,9 +290,7 @@ function myCoolFunction() {
   if (arguments.length == 2 && !Array.isArray(arguments[1])) {
     var f = arguments[0];
     var arr = arguments[1];
-    // ...
   }
-  // ...
 }
 ```
 
@@ -369,18 +318,7 @@ let options = {
 };
 ```
 
-**修法二：定义类型 + 类型断言**
-
-```typescript
-interface Options {
-  color: string;
-  volume: number;
-}
-
-let options = {} as Options;
-options.color = "red";
-options.volume = 11;
-```
+**修法二：定义类型 + 类型断言**——先声明 `interface Options { color: string; volume: number }`，再 `let options = {} as Options;` 后逐个赋值。
 
 **修法三：干脆用 `any`**——最简单，但收益最少。
 

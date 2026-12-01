@@ -45,42 +45,24 @@ flowchart TD
 
 ### 1.1 目录结构
 
-新建一个目录（暂叫 `proj`），按如下结构组织：
-
-```typescript
-mkdir proj
-cd proj
-mkdir src
-mkdir dist
-```
+新建一个目录（暂叫 `proj`），按如下结构组织（`mkdir proj && cd proj && mkdir src dist`）：
 
 ```typescript
 proj/
-   ├─ src/
-   └─ dist/
+   ├─ src/    ← TypeScript 源文件
+   └─ dist/   ← 编译输出
 ```
 
 TypeScript 文件从 `src` 开始，经 TS 编译器处理后输出到 `dist`。
 
 ### 1.2 初始化与安装依赖
 
-把它变成 npm 包：
+把它变成 npm 包（`npm init`），一路默认即可，除了**入口点**用 `./dist/main.js`（随时可在 package.json 里改）。
 
-```typescript
-npm init
-```
-
-一路默认即可，除了**入口点**用 `./dist/main.js`（随时可在 package.json 里改）。
-
-接着安装依赖。先全局安装 `gulp-cli`（Unix 系统可能要加 `sudo`）：
+接着安装依赖。先全局安装 `gulp-cli`（Unix 系统可能要加 `sudo`），再在项目开发依赖里装 `typescript`、`gulp`、`gulp-typescript`：
 
 ```typescript
 npm install -g gulp-cli
-```
-
-再在项目开发依赖里装 `typescript`、`gulp`、`gulp-typescript`：
-
-```typescript
 npm install --save-dev typescript gulp@4.0.0 gulp-typescript
 ```
 
@@ -159,17 +141,7 @@ import { sayHello } from "./greet";
 console.log(sayHello("TypeScript"));
 ```
 
-把 `src/greet.ts` 加入 `tsconfig.json`：
-
-```typescript
-{
-  "files": ["src/main.ts", "src/greet.ts"],
-  "compilerOptions": {
-    "noImplicitAny": true,
-    "target": "es5"
-  }
-}
-```
+把 `src/greet.ts` 加入 `tsconfig.json` 的 `files` 数组（即 `"files": ["src/main.ts", "src/greet.ts"]`，其余编译选项不变）。
 
 测试：
 
@@ -350,35 +322,14 @@ watchedBrowserify.on("log", fancy_log);
 npm install --save-dev gulp-terser vinyl-buffer gulp-sourcemaps
 ```
 
-改造：
+在 3.3 的 gulpfile 基础上，新增三个依赖并把 `bundle()` 之后的管道改为：
 
 ```typescript
-var gulp = require("gulp");
-var browserify = require("browserify");
-var source = require("vinyl-source-stream");
 var terser = require("gulp-terser");
-var tsify = require("tsify");
 var sourcemaps = require("gulp-sourcemaps");
 var buffer = require("vinyl-buffer");
-var paths = {
-  pages: ["src/*.html"],
-};
 
-gulp.task("copy-html", function () {
-  return gulp.src(paths.pages).pipe(gulp.dest("dist"));
-});
-
-gulp.task(
-  "default",
-  gulp.series(gulp.parallel("copy-html"), function () {
-    return browserify({
-      basedir: ".",
-      debug: true,
-      entries: ["src/main.ts"],
-      cache: {},
-      packageCache: {},
-    })
-      .plugin(tsify)
+// default 任务里，.bundle() 之后改为：
       .bundle()
       .pipe(source("bundle.js"))
       .pipe(buffer())
@@ -386,8 +337,6 @@ gulp.task(
       .pipe(terser())
       .pipe(sourcemaps.write("./"))
       .pipe(gulp.dest("dist"));
-  })
-);
 ```
 
 > [!tip] 解读
@@ -404,33 +353,9 @@ npm install --save-dev babelify@8 babel-core babel-preset-es2015 vinyl-buffer gu
 > [!warning] 注意
 > Babelify 默认只处理 `.js`、`.es`、`.es6`、`.jsx` 扩展名，所以要把 `.ts` 作为选项加进去（见下面的 `extensions: [".ts"]`）。
 
-改造 gulpfile：
+在 3.3 的 gulpfile 基础上，把 `.plugin(tsify)` 之后改为：
 
 ```typescript
-var gulp = require("gulp");
-var browserify = require("browserify");
-var source = require("vinyl-source-stream");
-var tsify = require("tsify");
-var sourcemaps = require("gulp-sourcemaps");
-var buffer = require("vinyl-buffer");
-var paths = {
-  pages: ["src/*.html"],
-};
-
-gulp.task("copy-html", function () {
-  return gulp.src(paths.pages).pipe(gulp.dest("dist"));
-});
-
-gulp.task(
-  "default",
-  gulp.series(gulp.parallel("copy-html"), function () {
-    return browserify({
-      basedir: ".",
-      debug: true,
-      entries: ["src/main.ts"],
-      cache: {},
-      packageCache: {},
-    })
       .plugin(tsify)
       .transform("babelify", {
         presets: ["es2015"],
@@ -442,21 +367,9 @@ gulp.task(
       .pipe(sourcemaps.init({ loadMaps: true }))
       .pipe(sourcemaps.write("./"))
       .pipe(gulp.dest("dist"));
-  })
-);
 ```
 
-还要把 TS 的目标设为 ES2015，让 Babel 接着把它转成 ES5：
-
-```typescript
-{
-  "files": ["src/main.ts"],
-  "compilerOptions": {
-    "noImplicitAny": true,
-    "target": "es2015"
-  }
-}
-```
+还要把 TS 的目标设为 ES2015（`"files": ["src/main.ts"]`，`"compilerOptions": { "noImplicitAny": true, "target": "es2015" }`），让 Babel 接着把它转成 ES5。
 
 > [!important] 关键结论
 > 这是一个**两段式降级**：TS 先把 TS 代码编译成 ES2015，Babel 再把 ES2015 转成 ES5。对于这么简单的脚本，Babel 的 ES5 输出和 TS 的输出会很相似——但 Babel 的价值在于它支持 TS 不提供的广泛自定义转换。
