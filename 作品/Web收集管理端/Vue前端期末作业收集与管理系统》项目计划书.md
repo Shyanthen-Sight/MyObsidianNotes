@@ -156,15 +156,15 @@ stateDiagram-v2
 
 ### 技术栈
 
-| 层次 | 技术 | 用途 |
-| :--- | :--- | :--- |
-| 框架 | Vue 3 + Vite + TypeScript | 组合式 API、快速构建、类型安全 |
-| 状态管理 | Pinia | 全局状态（用户、作品、权限） |
-| UI 组件 | Element Plus（或现代 UI 库） | 表单、表格、弹窗等基础组件 |
-| 图表引擎 | Echarts | 看板与详情页各类图表 |
-| 路由 | Vue Router | `beforeEach` 全局前置守卫实现动态路由与权限拦截 |
-| 网络请求 | Axios | 封装请求/响应拦截器 |
-| 后端（预留） | Java SE：`HttpServer` + JDBC | JDK 内置 HTTP 服务 + MySQL，本地运行 |
+| 层次     | 技术                          | 用途                             |
+| :----- | :-------------------------- | :----------------------------- |
+| 框架     | Vue 3 + Vite + TypeScript   | 组合式 API、快速构建、类型安全              |
+| 状态管理   | Pinia                       | 全局状态（用户、作品、权限）                 |
+| UI 组件  | Element Plus（或现代 UI 库）      | 表单、表格、弹窗等基础组件                  |
+| 图表引擎   | Echarts                     | 看板与详情页各类图表                     |
+| 路由     | Vue Router                  | `beforeEach` 全局前置守卫实现动态路由与权限拦截 |
+| 网络请求   | Axios                       | 封装请求/响应拦截器                     |
+| 后端（预留） | Java SE：`HttpServer` + JDBC | JDK 内置 HTTP 服务 + MySQL，本地运行    |
 
 ### 分层架构
 
