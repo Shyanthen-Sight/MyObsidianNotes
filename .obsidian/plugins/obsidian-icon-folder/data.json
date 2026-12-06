@@ -6,11 +6,11 @@
     "emojiStyle": "native",
     "iconColor": null,
     "recentlyUsedIcons": [
+      "LiLibraryBig",
       "LiComputer",
       "LiBook",
       "🧑‍🏫",
-      "LiSchool",
-      "LiAlbum"
+      "LiSchool"
     ],
     "recentlyUsedIconsSize": 5,
     "rules": [],
@@ -40,5 +40,6 @@
   "任务": "LiAlbum",
   "学校": "LiSchool",
   "杂记": "LiAlignJustify",
-  "家教": "🧑‍🏫"
+  "家教": "🧑‍🏫",
+  "书籍阅读": "LiLibraryBig"
 }
