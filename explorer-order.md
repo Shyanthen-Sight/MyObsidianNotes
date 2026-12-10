@@ -20,6 +20,7 @@ This note is maintained by the Explorer Order Editor plugin. It stores the manua
   "TypeScript": ["00-TypeScript手册导航.md","01-立即开始","02-手册","03-类型操作","04-参考","05-模块参考","06-指南","07-附录","08-教程","09-声明文件","10-d.ts模板","11-JavaScript","12-项目配置"],
   "vue3": ["composentsBase","routerBase","others","Vue学习笔记"],
   "vue3/composentsBase": ["Exp1","Exp2","Exp3","Exp4","Exp5","Exp6","Exp7","Exp8","Exp9","Exp10","Exp11","Exp12","其他"],
+  "书籍阅读/Understanding JavaScript Promise": ["00-导航目录.md","第1章 Promise基础","第2章 Promise链","第3章 多Promise协作","第4章 async与await","第5章 未处理拒绝追踪"],
   "任务/每日任务": ["2026-10-17.md","2026-10-12.md","2026-09-21.md","2026-09-20.md","2026-09-18.md","2026-09-15.md","2026-09-10.md","2026-09-08.md","2026-08-14.md","2026-08-12.md","2026-08-11.md","2026-08-10.md","2026-08-08.md","2026-08-07.md","2026-08-06.md"],
   "作品": ["Web收集管理端"],
   "学校": ["课表.md","考研"],
