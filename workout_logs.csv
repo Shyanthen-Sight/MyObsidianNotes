@@ -1,0 +1,11 @@
+id,timestamp,exerciseId,category,fields,note,plan,deleted
+c0wfdk56er6m,2026-12-17 23:33,squat,strength,"{""weight"":50,""reps"":14}",,,
+olfyzkv9s65l,2026-12-17 23:34,barbell_row,strength,"{""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+nfis0l1eyeta,2026-12-17 23:35,barbell_row,strength,"{""weight"":50,""reps"":23,""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+uv2bjtejrxam,2026-12-17 23:35,dumbbell_row,strength,"{""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+qavnaswyuumk,2026-12-17 23:35,pullup,bodyweight,"{""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+uh4ioo0qqfgl,2026-12-17 23:35,dumbbell_reverse_fly,strength,"{""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+hyrog4v0q9h2,2026-12-17 23:35,cable_face_pull,strength,"{""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+y4itd8sbudly,2026-12-17 23:35,barbell_curl,strength,"{""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+2j3msevgjbtv,2026-12-17 23:35,dumbbell_curl,strength,"{""_planSet"":""s1""}",,374890bb-4fd8-449b-8b1e-60dd652eed32,
+m13ayo0s53mi,2026-12-17 23:36,dumbbell_curl,strength,"{""_planSet"":""s1"",""weight"":121,""reps"":12}",,未命名,
