@@ -1,0 +1,1126 @@
+{
+  "version": 1,
+  "trainingTypes": [
+    {
+      "id": "strength",
+      "nameKey": "type.strength",
+      "icon": "dumbbell",
+      "fields": [
+        {
+          "key": "weight",
+          "labelKey": "field.weight",
+          "inputType": "number",
+          "mass": true,
+          "required": true
+        },
+        {
+          "key": "reps",
+          "labelKey": "field.reps",
+          "inputType": "number",
+          "unitLabel": "次",
+          "required": true
+        }
+      ],
+      "contributesToCoverage": true
+    },
+    {
+      "id": "aerobic",
+      "nameKey": "type.aerobic",
+      "icon": "wind",
+      "fields": [
+        {
+          "key": "duration_sec",
+          "labelKey": "field.duration_sec",
+          "inputType": "duration",
+          "required": true
+        },
+        {
+          "key": "distance_km",
+          "labelKey": "field.distance",
+          "inputType": "number",
+          "unitLabel": "公里",
+          "required": false
+        },
+        {
+          "key": "avg_pace",
+          "labelKey": "field.avg_pace",
+          "inputType": "computed",
+          "formula": "duration_sec / distance_km",
+          "renderAs": "duration",
+          "unitLabel": "/公里"
+        },
+        {
+          "key": "avg_speed",
+          "labelKey": "field.avg_speed",
+          "inputType": "computed",
+          "formula": "distance_km / (duration_sec / 3600)",
+          "unitLabel": "公里/时"
+        }
+      ],
+      "contributesToCoverage": false
+    },
+    {
+      "id": "bodyweight",
+      "nameKey": "type.bodyweight",
+      "icon": "person-standing",
+      "fields": [
+        {
+          "key": "reps",
+          "labelKey": "field.reps",
+          "inputType": "number",
+          "unitLabel": "次",
+          "required": false
+        },
+        {
+          "key": "duration_sec",
+          "labelKey": "field.duration_sec",
+          "inputType": "duration",
+          "required": false
+        }
+      ],
+      "contributesToCoverage": true
+    }
+  ],
+  "exercises": [
+    {
+      "id": "squat",
+      "nameKey": "exercise.squat",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "quads",
+          "role": "primary"
+        },
+        {
+          "muscleId": "glutes",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "hamstrings",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "deadlift",
+      "nameKey": "exercise.deadlift",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "hamstrings",
+          "role": "primary"
+        },
+        {
+          "muscleId": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "bench_press",
+      "nameKey": "exercise.bench_press",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "chest",
+          "role": "primary"
+        },
+        {
+          "muscleId": "front_delt",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "pushup",
+      "nameKey": "exercise.pushup",
+      "category": "bodyweight",
+      "muscles": [
+        {
+          "muscleId": "chest",
+          "role": "primary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "front_delt",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "pullup",
+      "nameKey": "exercise.pullup",
+      "category": "bodyweight",
+      "muscles": [
+        {
+          "muscleId": "lats",
+          "role": "primary"
+        },
+        {
+          "muscleId": "biceps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "plank",
+      "nameKey": "exercise.plank",
+      "category": "bodyweight",
+      "muscles": [
+        {
+          "muscleId": "abs",
+          "role": "primary"
+        },
+        {
+          "muscleId": "quads",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "running",
+      "nameKey": "exercise.running",
+      "category": "aerobic",
+      "muscles": [
+        {
+          "muscleId": "quads",
+          "role": "primary"
+        },
+        {
+          "muscleId": "hamstrings",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "front_calf",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "jumping_rope",
+      "nameKey": "exercise.jumping_rope",
+      "category": "aerobic",
+      "muscles": [
+        {
+          "muscleId": "front_calf",
+          "role": "primary"
+        },
+        {
+          "muscleId": "abs",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "cycling",
+      "nameKey": "exercise.cycling",
+      "category": "aerobic",
+      "muscles": [
+        {
+          "muscleId": "quads",
+          "role": "primary"
+        },
+        {
+          "muscleId": "hamstrings",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "nameKey": "exercise.dumbbell_bench_press",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "chest",
+          "role": "primary"
+        },
+        {
+          "muscleId": "front_delt",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "incline_dumbbell_press",
+      "nameKey": "exercise.incline_dumbbell_press",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "chest",
+          "role": "primary"
+        },
+        {
+          "muscleId": "front_delt",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "close_grip_bench_press",
+      "nameKey": "exercise.close_grip_bench_press",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "chest",
+          "role": "primary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "dip",
+      "nameKey": "exercise.dip",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "chest",
+          "role": "primary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "front_delt",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_press",
+      "nameKey": "exercise.dumbbell_press",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "front_delt",
+          "role": "primary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_lateral_raise",
+      "nameKey": "exercise.dumbbell_lateral_raise",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "front_delt",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "barbell_front_raise",
+      "nameKey": "exercise.barbell_front_raise",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "front_delt",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "barbell_push_press",
+      "nameKey": "exercise.barbell_push_press",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "front_delt",
+          "role": "primary"
+        },
+        {
+          "muscleId": "triceps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "barbell_lying_triceps",
+      "nameKey": "exercise.barbell_lying_triceps",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "triceps",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_overhead_triceps",
+      "nameKey": "exercise.dumbbell_overhead_triceps",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "triceps",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "barbell_row",
+      "nameKey": "exercise.barbell_row",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "lats",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "biceps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_row",
+      "nameKey": "exercise.dumbbell_row",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "lats",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "biceps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_reverse_fly",
+      "nameKey": "exercise.dumbbell_reverse_fly",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "rear_delt",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "cable_face_pull",
+      "nameKey": "exercise.cable_face_pull",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "rear_delt",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "front_delt",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "barbell_upright_row",
+      "nameKey": "exercise.barbell_upright_row",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "traps",
+          "role": "primary"
+        },
+        {
+          "muscleId": "front_delt",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "biceps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "barbell_curl",
+      "nameKey": "exercise.barbell_curl",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "biceps",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "dumbbell_curl",
+      "nameKey": "exercise.dumbbell_curl",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "biceps",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "lunge",
+      "nameKey": "exercise.lunge",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "quads",
+          "role": "primary"
+        },
+        {
+          "muscleId": "glutes",
+          "role": "secondary"
+        },
+        {
+          "muscleId": "hamstrings",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "romanian_deadlift",
+      "nameKey": "exercise.romanian_deadlift",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "hamstrings",
+          "role": "primary"
+        },
+        {
+          "muscleId": "glutes",
+          "role": "primary"
+        },
+        {
+          "muscleId": "traps",
+          "role": "secondary"
+        }
+      ]
+    },
+    {
+      "id": "hanging_leg_raise",
+      "nameKey": "exercise.hanging_leg_raise",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "abs",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "id": "ab_crunch",
+      "nameKey": "exercise.ab_crunch",
+      "category": "strength",
+      "muscles": [
+        {
+          "muscleId": "abs",
+          "role": "primary"
+        }
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "id": "chest",
+      "nameKey": "muscle.chest",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "pectoralis_major_l",
+        "pectoralis_major_r"
+      ]
+    },
+    {
+      "id": "front_delt",
+      "nameKey": "muscle.front_delt",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "lateral_deltoid_l",
+        "lateral_deltoid_r",
+        "posterior_deltoid_l",
+        "posterior_deltoid_r",
+        "anterior_deltoid_l",
+        "anterior_deltoid_r"
+      ]
+    },
+    {
+      "id": "biceps",
+      "nameKey": "muscle.biceps",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "biceps_brachii_caput_breve_l",
+        "biceps_brachii_caput_breve_r",
+        "biceps_brachii_caput_longum_l",
+        "biceps_brachii_caput_longum_r"
+      ]
+    },
+    {
+      "id": "quads",
+      "nameKey": "muscle.quads",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "iliotibial_tract_l",
+        "iliotibial_tract_r",
+        "rectus_femoris_l",
+        "rectus_femoris_r",
+        "sartoris_l",
+        "sartoris_r",
+        "vastus_lateralis_l",
+        "vastus_lateralis_r",
+        "vastus_medialis_l",
+        "vastus_medialis_r"
+      ]
+    },
+    {
+      "id": "front_calf",
+      "nameKey": "muscle.front_calf",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "gastrocnemius_l",
+        "gastrocnemius_r",
+        "extensor_digitorum_longus_l",
+        "extensor_digitorum_longus_r",
+        "extensor_hallucis_longus_l",
+        "extensor_hallucis_longus_r",
+        "fibularis_longus_l",
+        "fibularis_longus_r",
+        "tibialis_anterior_l",
+        "tibialis_anterior_r"
+      ]
+    },
+    {
+      "id": "abs",
+      "nameKey": "muscle.abs",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "external_oblique_1_l",
+        "external_oblique_1_r",
+        "external_oblique_2_l",
+        "external_oblique_2_r",
+        "external_oblique_3_l",
+        "external_oblique_3_r",
+        "external_oblique_4_l",
+        "external_oblique_4_r",
+        "external_oblique_5_l",
+        "external_oblique_5_r",
+        "external_oblique_6_l",
+        "external_oblique_6_r",
+        "external_oblique_7_l",
+        "external_oblique_7_r",
+        "external_oblique_8_l",
+        "external_oblique_8_r",
+        "rectus_abdominis_1",
+        "rectus_abdominis_2_l",
+        "rectus_abdominis_2_r",
+        "rectus_abdominis_3_l",
+        "rectus_abdominis_3_r",
+        "rectus_abdominis_4_l",
+        "rectus_abdominis_4_r"
+      ]
+    },
+    {
+      "id": "lats",
+      "nameKey": "muscle.lats",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "infraspinatus_l",
+        "infraspinatus_r",
+        "latissimus_dorsi_l",
+        "latissimus_dorsi_r"
+      ]
+    },
+    {
+      "id": "traps",
+      "nameKey": "muscle.traps",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "trapezius_lower_l",
+        "trapezius_lower_r",
+        "trapezius_middle_l",
+        "trapezius_middle_r",
+        "trapezius_upper_l",
+        "trapezius_upper_r"
+      ]
+    },
+    {
+      "id": "rear_delt",
+      "nameKey": "muscle.rear_delt",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "lateral_deltoid_l",
+        "lateral_deltoid_r",
+        "posterior_deltoid_l",
+        "posterior_deltoid_r",
+        "anterior_deltoid_l",
+        "anterior_deltoid_r"
+      ]
+    },
+    {
+      "id": "triceps",
+      "nameKey": "muscle.triceps",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "triceps_brachii_caput_laterale_l",
+        "triceps_brachii_caput_laterale_r",
+        "triceps_brachii_caput_longum_l",
+        "triceps_brachii_caput_longum_r",
+        "triceps_brachii_caput_mediale_l",
+        "triceps_brachii_caput_mediale_r"
+      ]
+    },
+    {
+      "id": "hamstrings",
+      "nameKey": "muscle.hamstrings",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "biceps_femoris_l",
+        "biceps_femoris_r",
+        "semimembranosus_1_l",
+        "semimembranosus_1_r",
+        "semimembranosus_2_l",
+        "semimembranosus_2_r",
+        "semitendinosus_l",
+        "semitendinosus_r"
+      ]
+    },
+    {
+      "id": "glutes",
+      "nameKey": "muscle.glutes",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "gluteus_maximus_l",
+        "gluteus_maximus_r",
+        "gluteus_medius_1_l",
+        "gluteus_medius_1_r",
+        "gluteus_medius_2_l",
+        "gluteus_medius_2_r"
+      ]
+    },
+    {
+      "id": "back_calf",
+      "nameKey": "muscle.back_calf",
+      "contributesToCoverage": true,
+      "restThresholdDays": 7,
+      "svgRegionIds": [
+        "gastrocnemius_l",
+        "gastrocnemius_r",
+        "extensor_digitorum_longus_l",
+        "extensor_digitorum_longus_r",
+        "extensor_hallucis_longus_l",
+        "extensor_hallucis_longus_r",
+        "fibularis_longus_l",
+        "fibularis_longus_r",
+        "tibialis_anterior_l",
+        "tibialis_anterior_r"
+      ]
+    }
+  ],
+  "statistics": [
+    {
+      "id": "count",
+      "name": "组数",
+      "associatedTypes": [
+        "strength",
+        "aerobic",
+        "bodyweight"
+      ],
+      "formula": {
+        "mode": "builder",
+        "builder": {
+          "kind": "count"
+        }
+      },
+      "granularity": "daily",
+      "enabled": true,
+      "heatmapDefault": true,
+      "heatmapScale": [
+        {
+          "color": "#3b82f6",
+          "max": 5
+        },
+        {
+          "color": "#22c55e",
+          "max": 10
+        },
+        {
+          "color": "#f97316",
+          "max": 20
+        },
+        {
+          "color": "#ef4444",
+          "max": 40
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "name": "训练总量",
+      "associatedTypes": [
+        "strength"
+      ],
+      "formula": {
+        "mode": "builder",
+        "builder": {
+          "kind": "productSum",
+          "fieldA": "reps",
+          "fieldB": "weight"
+        }
+      },
+      "granularity": "daily",
+      "enabled": true,
+      "heatmapDefault": false
+    },
+    {
+      "id": "oneRepMax",
+      "name": "1RM 估算",
+      "associatedTypes": [
+        "strength"
+      ],
+      "formula": {
+        "mode": "builder",
+        "builder": {
+          "kind": "oneRepMax",
+          "weightField": "weight",
+          "repsField": "reps"
+        }
+      },
+      "granularity": "daily",
+      "enabled": true,
+      "heatmapDefault": false
+    }
+  ],
+  "plans": [
+    {
+      "id": "374890bb-4fd8-449b-8b1e-60dd652eed32",
+      "name": "三分化-背",
+      "timeRule": {
+        "type": "weekday",
+        "weekdays": [
+          1,
+          4
+        ]
+      },
+      "createdAt": "2026-07-14",
+      "items": [
+        {
+          "exerciseId": "barbell_row",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {
+                "weight": 50,
+                "reps": 23
+              }
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell_row",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "pullup",
+          "category": "bodyweight",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell_reverse_fly",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "cable_face_pull",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "barbell_curl",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell_curl",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        }
+      ],
+      "completedSets": {
+        "barbell_row#s1": "2026-12-17",
+        "dumbbell_row#s1": "2026-12-17",
+        "pullup#s1": "2026-12-17",
+        "dumbbell_reverse_fly#s1": "2026-12-17",
+        "cable_face_pull#s1": "2026-12-17",
+        "barbell_curl#s1": "2026-12-17",
+        "dumbbell_curl#s1": "2026-12-17"
+      }
+    },
+    {
+      "id": "1200e157-ae12-4394-b523-bc62218c15df",
+      "name": "三分化-胸",
+      "timeRule": {
+        "type": "weekday",
+        "weekdays": [
+          2,
+          5
+        ]
+      },
+      "createdAt": "2026-07-14",
+      "items": [
+        {
+          "exerciseId": "dumbbell_bench_press",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "incline_dumbbell_press",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell_press",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell_lateral_raise",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "dip",
+          "category": "strength",
+          "enabled": false,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "close_grip_bench_press",
+          "category": "strength",
+          "enabled": false,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "dumbbell_overhead_triceps",
+          "category": "strength",
+          "enabled": false,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "44db2031-cba7-414b-83f5-72dcc62d90fd",
+      "name": "三分化-腿",
+      "timeRule": {
+        "type": "weekday",
+        "weekdays": [
+          3,
+          6
+        ]
+      },
+      "createdAt": "2026-07-14",
+      "items": [
+        {
+          "exerciseId": "squat",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "lunge",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "romanian_deadlift",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "ab_crunch",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        },
+        {
+          "exerciseId": "hanging_leg_raise",
+          "category": "strength",
+          "enabled": true,
+          "sets": [
+            {
+              "id": "s1",
+              "fields": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
