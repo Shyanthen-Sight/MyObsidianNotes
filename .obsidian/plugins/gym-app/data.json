@@ -4,7 +4,7 @@
   "openOnStartup": false,
   "onboarded": true,
   "skin": "lockin",
-  "accent": "blaze",
+  "accent": "lime",
   "musicApp": "none",
   "soundMode": "voice",
   "voiceURI": "",
@@ -29,7 +29,7 @@
   "quietMotion": false,
   "calmPalette": "accent",
   "animateMedia": true,
-  "exerciseVisual": "basic",
+  "exerciseVisual": "detailed",
   "exerciseBody": "male",
   "weightUnit": "kg"
 }
