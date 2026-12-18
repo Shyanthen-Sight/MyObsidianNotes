@@ -7,12 +7,13 @@
   "enableAutoTitleGeneration": true,
   "titleGenerationLocale": "",
   "titleGenerationModel": "",
+  "showTabTitlesByDefault": true,
+  "chatFontScale": 100,
   "excludedTags": [],
   "mediaFolder": "",
   "systemPrompt": "",
   "sharedEnvironmentVariables": "",
   "envSnippets": [],
-  "customContextLimits": {},
   "keyboardNavigation": {
     "scrollUpKey": "w",
     "scrollDownKey": "s",
@@ -22,15 +23,15 @@
   "locale": "en",
   "providerConfigs": {
     "antigravity": {
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
       "environmentVariables": "",
+      "installationMethodsByHost": {},
       "modelAliases": {},
       "preferredReasoningByModel": {},
-      "sessionStoreHash": "",
       "visibleModels": [],
+      "wslDistroOverridesByHost": {},
       "selectedModelsByHost": {}
     },
     "claude": {
@@ -57,7 +58,6 @@
       "modelAliases": {},
       "environmentVariables": "",
       "environmentHash": "",
-      "sessionEnvironmentHash": "",
       "selectedModels": [
         {
           "value": "opus",
@@ -96,7 +96,6 @@
       "cliPathsByHost": {},
       "modelAliases": {},
       "visibleModels": [],
-      "enableUltraEffort": false,
       "responseStyle": "pragmatic",
       "responseVerbosity": "default",
       "reasoningSummary": "detailed",
@@ -125,8 +124,6 @@
     "grok": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "sessionEnvironmentHash": "",
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
@@ -153,14 +150,12 @@
     "pi": {
       "installationMethodsByHost": {},
       "wslDistroOverridesByHost": {},
-      "cliPath": "",
       "cliPathsByHost": {},
       "enabled": false,
       "environmentHash": "",
       "environmentVariables": "",
       "modelAliases": {},
       "preferredThinkingByModel": {},
-      "sessionEnvironmentHash": "",
       "visibleModels": [],
       "selectedModels": []
     }
@@ -178,10 +173,10 @@
   "savedProviderPermissionMode": {
     "claude": "yolo"
   },
-  "pendingProviderSessionInvalidations": {},
-  "enableAutoScroll": true,
-  "showMessageTimestamps": false,
+  "autoScrollMode": "prompt",
+  "enableFlavorTexts": true,
   "deferMathRenderingDuringStreaming": true,
+  "enableWidgets": true,
   "pluginRenderedFenceLanguages": [],
   "expandFileEditsByDefault": false,
   "chatViewPlacement": "right-sidebar",
@@ -190,10 +185,12 @@
   "enableDualPane": true,
   "dualPaneSide": "right",
   "restoreTabsOnStartup": true,
+  "allowPluginAPIActions": false,
   "skillsSynced": false,
   "sessionManagerOrganization": "list",
   "sessionManagerSort": "last-updated",
   "sessionAutoArchiveAfter": "off",
+  "sessionAutoArchiveProjectSessions": false,
   "pinnedLinkedContentPaths": [],
   "hiddenCommands": []
 }

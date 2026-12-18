@@ -75,7 +75,8 @@ var en_default = {
   "file.skippedLargeReason": "File exceeds 100MB API limit",
   "file.skippedLfsTooLargeReason": "LFS file exceeds configured max size ({max} MB)",
   "file.lfsDisabledReason": "Git LFS support is disabled in settings",
-  "sync.skippedFiles": "{count} file(s) skipped (too large):\n{files}",
+  "file.lfsUploadFailedReason": "Git LFS upload failed: {message}",
+  "sync.skippedFiles": "{count} file(s) skipped:\n{files}",
   "file.conflict": "Conflict (different content): {path}",
   "file.sameContent": "Same content on both sides: {path}",
   "file.remoteChanged": "Remote changed, pulling: {path}",
@@ -307,7 +308,8 @@ var zh_default = {
   "file.skippedLargeReason": "\u6587\u4EF6\u8D85\u8FC7 100MB API \u9650\u5236",
   "file.skippedLfsTooLargeReason": "LFS \u6587\u4EF6\u8D85\u8FC7\u914D\u7F6E\u7684\u6700\u5927\u5927\u5C0F\uFF08{max} MB\uFF09",
   "file.lfsDisabledReason": "\u8BBE\u7F6E\u4E2D\u5DF2\u5173\u95ED Git LFS \u652F\u6301",
-  "sync.skippedFiles": "{count} \u4E2A\u6587\u4EF6\u88AB\u8DF3\u8FC7\uFF08\u8FC7\u5927\uFF09\uFF1A\n{files}",
+  "file.lfsUploadFailedReason": "Git LFS \u4E0A\u4F20\u5931\u8D25\uFF1A{message}",
+  "sync.skippedFiles": "{count} \u4E2A\u6587\u4EF6\u88AB\u8DF3\u8FC7\uFF1A\n{files}",
   "file.conflict": "\u51B2\u7A81\uFF08\u5185\u5BB9\u4E0D\u540C\uFF09\uFF1A{path}",
   "file.sameContent": "\u53CC\u65B9\u5185\u5BB9\u76F8\u540C\uFF1A{path}",
   "file.remoteChanged": "\u8FDC\u7A0B\u5DF2\u66F4\u6539\uFF0C\u6B63\u5728\u62C9\u53D6\uFF1A{path}",
@@ -3098,9 +3100,19 @@ var ApiBackend = class extends SyncBackend {
       return !Array.isArray(branches) || branches.length === 0;
     } catch (error) {
       const msg = getErrorMessage(error);
-      if (msg.includes("404") || msg.includes("409")) {
-        this.log("Repository is empty (no branches found)");
+      if (msg.includes("409")) {
+        this.log("Repository is empty (409)");
         return true;
+      }
+      if (msg.includes("404")) {
+        const repoPath = this.config.provider === "gitlab" ? `/projects/${this.gitlabProjectId()}` : `/repos/${this.config.repo}`;
+        try {
+          await this.apiRequest("GET", repoPath);
+          this.log("No branches returned; repository is reachable - treating as empty");
+          return true;
+        } catch (e) {
+          throw error;
+        }
       }
       throw error;
     }
@@ -3212,7 +3224,11 @@ var ApiBackend = class extends SyncBackend {
     return data.sha;
   }
   /**
-   * Create a tree with multiple files
+   * Create a tree with multiple entries.
+   *
+   * With `baseTree`, entries not listed are inherited from the base tree, so
+   * a deletion must be expressed as an explicit entry with `sha: null` -
+   * simply omitting the path leaves it in place.
    */
   async createTree(items, baseTree) {
     const treeItems = items.map((item) => ({
@@ -3456,6 +3472,13 @@ var ApiBackend = class extends SyncBackend {
         }
       }
       this.stateManager.setRepoId(this.buildRepoId());
+      try {
+        const headSha = await this.getBranchHeadSha();
+        if (headSha)
+          this.stateManager.setLastSyncHeadSha(headSha);
+      } catch (error) {
+        this.log("Failed to read post-push HEAD:", getErrorMessage(error));
+      }
       await this.stateManager.save();
       if (errors.length > 0) {
         return {
@@ -3481,7 +3504,7 @@ var ApiBackend = class extends SyncBackend {
     }
   }
   async sync() {
-    var _a, _b;
+    var _a;
     try {
       let pulled = 0;
       let pushed = 0;
@@ -3551,12 +3574,40 @@ var ApiBackend = class extends SyncBackend {
           if (verdict === "reset")
             return this.remoteResetResult();
           if (verdict === "unverifiable") {
-            return {
-              success: false,
-              code: "unverifiable",
-              message: t("sync.reset.unverifiable"),
-              error: new Error("Unable to verify remote history")
-            };
+            const missingCachedPaths = /* @__PURE__ */ new Set();
+            for (const path of cachedKnown.keys()) {
+              if (!remoteMap.has(path) && !this.shouldIgnore(path)) {
+                missingCachedPaths.add(path);
+              }
+            }
+            for (const path of cachedRemoteShas.keys()) {
+              if (!remoteMap.has(path) && !this.shouldIgnore(path)) {
+                missingCachedPaths.add(path);
+              }
+            }
+            if (missingCachedPaths.size === 0) {
+              this.log("History unverifiable but no cached path is missing - proceeding");
+            } else {
+              const removedPaths = await this.getRemovedPaths(cachedHeadSha, currentHeadSha);
+              const unexplained = removedPaths ? [...missingCachedPaths].filter((path) => !removedPaths.has(path)) : null;
+              if (!removedPaths || unexplained && unexplained.length > 0) {
+                this.log("History unverifiable and the missing paths are not fully explained", {
+                  missing: missingCachedPaths.size,
+                  removed: removedPaths ? removedPaths.size : null,
+                  unexplained: unexplained ? unexplained.length : null
+                });
+                return {
+                  success: false,
+                  code: "unverifiable",
+                  message: t("sync.reset.unverifiable"),
+                  error: new Error("Unable to verify remote history")
+                };
+              }
+              this.log("History unverifiable, but the compare API accounts for every missing path - proceeding", {
+                missing: missingCachedPaths.size,
+                removed: removedPaths.size
+              });
+            }
           }
         }
         if (repoIdChanged) {
@@ -3835,15 +3886,6 @@ var ApiBackend = class extends SyncBackend {
       const deletedThisSync = /* @__PURE__ */ new Set();
       if (filesToPush.length > 0 || filesToDelete.length > 0) {
         try {
-          let currentCommitSha;
-          if (this.config.provider === "github") {
-            const refData = await this.apiRequest(
-              "GET",
-              `/repos/${this.config.repo}/git/refs/heads/${this.config.branch}`
-            );
-            const branchInfo = Array.isArray(refData) ? refData[0] : refData;
-            currentCommitSha = (_a = branchInfo == null ? void 0 : branchInfo.object) == null ? void 0 : _a.sha;
-          }
           const BATCH_SIZE_THRESHOLD = 100 * 1024 * 1024;
           const filesWithSize = [];
           for (const path of filesToPush) {
@@ -3855,7 +3897,7 @@ var ApiBackend = class extends SyncBackend {
                     path,
                     size: bytes.byteLength,
                     reason: t("file.skippedLfsTooLargeReason", {
-                      max: String((_b = this.config.lfsMaxFileSizeMB) != null ? _b : 500)
+                      max: String((_a = this.config.lfsMaxFileSizeMB) != null ? _a : 500)
                     })
                   });
                 } else {
@@ -4021,7 +4063,13 @@ var ApiBackend = class extends SyncBackend {
                   await this.getLfsClient().upload(obj.oid, obj.size, obj.data);
                 } catch (e) {
                   lfsFailed.add(obj.path);
-                  errors.push(`lfs upload ${obj.path}: ${getErrorMessage(e)}`);
+                  const reason = getErrorMessage(e);
+                  this.logger.warn(`LFS upload failed for ${obj.path}:`, reason);
+                  skippedFiles.push({
+                    path: obj.path,
+                    size: obj.size,
+                    reason: t("file.lfsUploadFailedReason", { message: reason })
+                  });
                 }
               }
               const commitItems = filesWithContent.filter((f) => !lfsFailed.has(f.path));
@@ -4047,23 +4095,7 @@ var ApiBackend = class extends SyncBackend {
             if (filesToDelete.length > 0) {
               this.log(`Processing ${filesToDelete.length} file deletions`);
               try {
-                const currentTree = await this.apiRequest(
-                  "GET",
-                  `/repos/${this.config.repo}/git/trees/${currentCommitSha}`
-                );
-                const deleteSet = new Set(filesToDelete);
-                const treeItems = [];
-                if (currentTree.tree) {
-                  for (const item of currentTree.tree) {
-                    if (item.type === "blob" && !deleteSet.has(item.path)) {
-                      treeItems.push({ path: item.path, sha: item.sha });
-                    }
-                  }
-                }
-                const treeSha = await this.createTree(treeItems, currentCommitSha);
-                const commitMessage = this.buildCommitMessage();
-                const commitSha = await this.createCommit(commitMessage, treeSha, currentCommitSha);
-                await this.updateRef(this.config.branch, commitSha);
+                await this.deletePathsViaGitDataApi(filesToDelete);
                 for (const path of filesToDelete) {
                   this.stateManager.removeFileState(path);
                   this.stateManager.removeRemoteSha(path);
@@ -4142,6 +4174,7 @@ var ApiBackend = class extends SyncBackend {
           console.error("[HybridGitSync]", errMsg);
         }
       }
+      const dirsToPrune = /* @__PURE__ */ new Set();
       for (const path of actions.deleteFromLocal) {
         if (this.shouldIgnore(path))
           continue;
@@ -4150,8 +4183,44 @@ var ApiBackend = class extends SyncBackend {
           this.stateManager.removeFileState(path);
           deleted++;
           this.log("Deleted locally:", path);
+          let dir = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+          while (dir) {
+            dirsToPrune.add(dir);
+            dir = dir.includes("/") ? dir.slice(0, dir.lastIndexOf("/")) : "";
+          }
         } catch (e) {
           errors.push(`delete local ${path}: ${getErrorMessage(e)}`);
+        }
+      }
+      const pruneOrder = [...dirsToPrune].sort(
+        (a, b) => b.split("/").length - a.split("/").length || b.localeCompare(a)
+      );
+      for (const dir of pruneOrder) {
+        try {
+          let empty = false;
+          for (let attempt = 0; attempt < 3; attempt++) {
+            const listing = await this.vault.adapter.list(dir);
+            if (listing.files.length === 0 && listing.folders.length === 0) {
+              empty = true;
+              break;
+            }
+            if (attempt < 2) {
+              await new Promise((resolve) => window.setTimeout(resolve, 100));
+            }
+          }
+          if (!empty) {
+            this.log("Directory still has entries, keeping:", dir);
+            continue;
+          }
+          await this.vault.adapter.rmdir(dir, true);
+          this.log("Removed empty directory:", dir);
+        } catch (e) {
+          const msg = getErrorMessage(e);
+          if (/ENOENT|no such file/i.test(msg)) {
+            this.log("Directory already gone:", dir);
+          } else {
+            this.logger.warn("Failed to remove empty directory", dir, msg);
+          }
         }
       }
       const remoteShas = {};
@@ -4167,9 +4236,23 @@ var ApiBackend = class extends SyncBackend {
         delete remoteShas[path];
       }
       this.stateManager.setAllRemoteShas(remoteShas);
-      this.stateManager.setLastSyncHeadSha(currentHeadSha);
+      let syncedHeadSha = currentHeadSha;
+      if (pushedThisSync.size > 0 || deletedThisSync.size > 0) {
+        try {
+          const freshHead = await this.getBranchHeadSha();
+          if (freshHead)
+            syncedHeadSha = freshHead;
+        } catch (error) {
+          this.log("Failed to read post-sync HEAD, keeping pre-sync value:", getErrorMessage(error));
+        }
+      }
+      this.stateManager.setLastSyncHeadSha(syncedHeadSha);
       this.stateManager.setRepoId(this.buildRepoId());
       await this.stateManager.save();
+      if (errors.length > 0) {
+        this.logger.error(`Sync completed with ${errors.length} error(s):
+${errors.join("\n")}`);
+      }
       let message;
       const params = { pulled, pushed, deleted };
       if (actions.conflicts.length > 0) {
@@ -4549,6 +4632,41 @@ var ApiBackend = class extends SyncBackend {
     }
   }
   /**
+   * Delete remote paths in a single GitHub Git Data API commit.
+   *
+   * The create-tree endpoint inherits every entry that is not listed in the
+   * `tree` array from `base_tree`. Re-listing the survivors therefore keeps
+   * the deleted files alive; each deletion must be sent as an explicit entry
+   * with `sha: null`.
+   */
+  async deletePathsViaGitDataApi(paths) {
+    var _a;
+    const parentCommitSha = await this.getBranchHeadSha();
+    if (!parentCommitSha) {
+      throw new Error("Branch HEAD is unknown, cannot delete files");
+    }
+    const commitData = await this.apiRequest(
+      "GET",
+      `/repos/${this.config.repo}/git/commits/${parentCommitSha}`
+    );
+    const baseTreeSha = (_a = commitData == null ? void 0 : commitData.tree) == null ? void 0 : _a.sha;
+    if (!baseTreeSha) {
+      throw new Error("Unable to resolve the base tree SHA for deletion");
+    }
+    const treeSha = await this.createTree(
+      paths.map((path) => ({ path, sha: null })),
+      baseTreeSha
+    );
+    const commitSha = await this.createCommit(
+      this.buildCommitMessage(),
+      treeSha,
+      parentCommitSha
+    );
+    await this.updateRef(this.config.branch, commitSha);
+    this.log(`deletePathsViaGitDataApi: deleted ${paths.length} path(s) in commit ${commitSha}`);
+    return commitSha;
+  }
+  /**
    * Upload files using Contents API (one file at a time)
    * Fallback when Git Data API is not supported.
    */
@@ -4858,6 +4976,35 @@ var ApiBackend = class extends SyncBackend {
     return results;
   }
   /**
+   * Get the current HEAD commit SHA of the configured branch.
+   * Returns '' when the branch/repository has no commits yet.
+   */
+  async getBranchHeadSha() {
+    var _a, _b;
+    if (this.config.provider === "gitlab") {
+      const branchData = await this.apiRequest(
+        "GET",
+        `/projects/${this.gitlabProjectId()}/repository/branches/${encodeURIComponent(this.config.branch)}`
+      );
+      return ((_a = branchData == null ? void 0 : branchData.commit) == null ? void 0 : _a.id) || "";
+    }
+    if (this.config.provider === "gitea" || this.config.provider === "gitee") {
+      const branchData = await this.apiRequest(
+        "GET",
+        `/repos/${this.config.repo}/branches/${this.config.branch}`,
+        { silentNotFound: true }
+      );
+      const commit = branchData == null ? void 0 : branchData.commit;
+      return (commit == null ? void 0 : commit.sha) || (commit == null ? void 0 : commit.id) || "";
+    }
+    const refData = await this.apiRequest(
+      "GET",
+      `/repos/${this.config.repo}/git/refs/heads/${this.config.branch}`
+    );
+    const branchInfo = Array.isArray(refData) ? refData[0] : refData;
+    return ((_b = branchInfo == null ? void 0 : branchInfo.object) == null ? void 0 : _b.sha) || "";
+  }
+  /**
    * Get remote file tree with SHAs using Git Tree API (single API call)
    * This is much more efficient than fetching each file individually
    */
@@ -4910,7 +5057,7 @@ var ApiBackend = class extends SyncBackend {
       return { tree: fileMap, headSha };
     } catch (error) {
       const msg = getErrorMessage(error);
-      if (msg.includes("404") || msg.includes("409")) {
+      if (msg.includes("409")) {
         this.logger.warn("Remote tree request failed \u2014 treating as empty repo", {
           repo: this.config.repo,
           branch: this.config.branch,
@@ -4941,8 +5088,15 @@ var ApiBackend = class extends SyncBackend {
       const msg = getErrorMessage(error);
       if (!msg.includes("404"))
         throw error;
-      this.log("Remote tree: empty repository (no branches)");
-      return { tree: fileMap, headSha: "" };
+      const branches = await this.apiRequest(
+        "GET",
+        `/projects/${projectId}/repository/branches`
+      );
+      if (Array.isArray(branches) && branches.length === 0) {
+        this.log("Remote tree: empty repository (no branches)");
+        return { tree: fileMap, headSha: "" };
+      }
+      throw new Error(`Branch not found: ${this.config.branch}`);
     }
     const MAX_PAGES = 1e3;
     for (let page = 1; page <= MAX_PAGES; page++) {
@@ -5112,6 +5266,42 @@ var ApiBackend = class extends SyncBackend {
     return renames;
   }
   /**
+   * Paths removed on the remote between two commits, using the provider's
+   * compare endpoint.
+   *
+   * Returns `null` when the range cannot be computed reliably - unsupported
+   * provider, API error, or a response that may have been truncated. Callers
+   * must treat `null` as "no evidence", never as "nothing was deleted".
+   */
+  async getRemovedPaths(baseSha, headSha) {
+    if (this.config.provider !== "github")
+      return null;
+    try {
+      const data = await this.apiRequest(
+        "GET",
+        `/repos/${this.config.repo}/compare/${baseSha}...${headSha}`
+      );
+      const status = data == null ? void 0 : data.status;
+      if (status !== "ahead" && status !== "identical")
+        return null;
+      const files = data == null ? void 0 : data.files;
+      if (!Array.isArray(files))
+        return null;
+      if (files.length >= 300)
+        return null;
+      const removed = /* @__PURE__ */ new Set();
+      for (const file of files) {
+        if (file.status === "removed" && typeof file.filename === "string") {
+          removed.add(file.filename);
+        }
+      }
+      return removed;
+    } catch (error) {
+      this.log("getRemovedPaths: compare unavailable:", getErrorMessage(error));
+      return null;
+    }
+  }
+  /**
    * Build a SyncResult signalling that the remote history is unrelated to the
    * last synced state (repo reset/recreated or vault pointed at a new repo).
    * The caller must not have performed any writes before returning this.
@@ -5134,7 +5324,12 @@ var ApiBackend = class extends SyncBackend {
     return `${this.config.provider}|${this.baseUrl}|${this.config.repo}|${this.config.branch}`;
   }
   /**
-   * Get the parent commit SHAs of a commit (empty for a root commit).
+   * Get the parent commit SHAs of a commit.
+   *
+   * - `[]` for a root commit (the API returns an empty parents array)
+   * - `null` when the response does not expose parent information, so an
+   *   unexpected payload is never mistaken for a root commit
+   *
    * GitHub/Gitea expose `parents` on the commit endpoint; GitLab uses
    * `parent_ids` on the same-shaped response.
    */
@@ -5145,7 +5340,9 @@ var ApiBackend = class extends SyncBackend {
         `/projects/${this.gitlabProjectId()}/repository/commits/${sha}`
       );
       const ids = data2 == null ? void 0 : data2.parent_ids;
-      return Array.isArray(ids) ? ids : [];
+      if (!Array.isArray(ids))
+        return null;
+      return ids.filter((id) => typeof id === "string" && id !== "");
     }
     const data = await this.apiRequest(
       "GET",
@@ -5153,50 +5350,68 @@ var ApiBackend = class extends SyncBackend {
     );
     const parents = data == null ? void 0 : data.parents;
     if (!Array.isArray(parents))
-      return [];
+      return null;
     return parents.map((p) => typeof (p == null ? void 0 : p.sha) === "string" ? p.sha : "").filter((s) => s !== "");
   }
   /**
-   * Walk the remote first-parent chain from `currentHeadSha` up to
-   * `cachedHeadSha` (max 500 steps) to verify the cached HEAD still exists in
-   * the remote lineage.
+   * Verify that `cachedHeadSha` is an ancestor of `currentHeadSha` by walking
+   * **every** parent link (breadth-first, max 1000 commits).
    *
-   * - healthy: cached HEAD is an ancestor of the current tip (deletions seen
-   *   in the diff are genuine - proceed)
-   * - reset: walked to the root without finding the cached HEAD (history was
-   *   rewritten/recreated - ask the user, never propagate "deletions")
-   * - unverifiable: exceeded the step limit, hit a cycle, or the API failed
-   *   (refuse to guess - skip the sync)
+   * - healthy: cached HEAD is reachable from the current tip, so the files
+   *   missing from the remote tree were genuinely deleted remotely - proceed
+   * - reset: the whole reachable graph was walked without finding the cached
+   *   HEAD (history was rewritten/recreated - ask the user, never propagate
+   *   "deletions")
+   * - unverifiable: the walk limit was hit, a cycle appeared, or the API
+   *   failed (refuse to guess - skip the sync)
    *
-   * Parent-walk is used instead of the compare API because Gitea only gained
-   * a compare endpoint in v1.22 (and it lacks ahead/behind fields) and
-   * GitLab's compare semantics are direction-sensitive.
+   * A first-parent-only walk is NOT sufficient: the desktop Git backend
+   * commits locally and then runs `git pull --no-rebase`, which produces a
+   * merge commit whose first-parent chain excludes the commits pushed by the
+   * API backend. Those commits sit on the second-parent line, and deleting
+   * files they affect is exactly the case this guard must not misread as a
+   * reset.
    */
   async checkRemoteHistory(cachedHeadSha, currentHeadSha) {
-    const MAX_STEPS = 500;
+    const MAX_COMMITS = 1e3;
     const visited = /* @__PURE__ */ new Set();
-    let sha = currentHeadSha;
-    for (let i = 0; i <= MAX_STEPS; i++) {
-      if (sha === cachedHeadSha)
-        return "healthy";
-      if (visited.has(sha))
+    const queued = /* @__PURE__ */ new Set([currentHeadSha]);
+    const parentCache = /* @__PURE__ */ new Map();
+    const queue = [currentHeadSha];
+    while (queue.length > 0) {
+      if (visited.size > MAX_COMMITS) {
+        this.log("checkRemoteHistory: exceeded", MAX_COMMITS, "commits");
         return "unverifiable";
+      }
+      const sha = queue.shift();
+      if (sha === cachedHeadSha) {
+        this.log("checkRemoteHistory: found cached HEAD after walking", visited.size, "commit(s)");
+        return "healthy";
+      }
+      if (visited.has(sha))
+        continue;
       visited.add(sha);
-      let parents;
+      let parents = null;
       try {
-        parents = await this.getCommitParents(sha);
+        const cachedParents = parentCache.get(sha);
+        parents = cachedParents != null ? cachedParents : await this.getCommitParents(sha);
+        if (parents !== null)
+          parentCache.set(sha, parents);
       } catch (error) {
         this.log("checkRemoteHistory: error fetching commit", sha, getErrorMessage(error));
         return "unverifiable";
       }
-      if (parents.length === 0) {
-        this.log("checkRemoteHistory: reached root at", sha, "without finding", cachedHeadSha);
-        return "reset";
+      if (parents === null)
+        return "unverifiable";
+      for (const parent of parents) {
+        if (queued.has(parent))
+          continue;
+        queued.add(parent);
+        queue.push(parent);
       }
-      sha = parents[0];
     }
-    this.log("checkRemoteHistory: exceeded", MAX_STEPS, "steps");
-    return "unverifiable";
+    this.log("checkRemoteHistory: reached the root without finding", cachedHeadSha);
+    return "reset";
   }
   /**
    * Get file history
@@ -7040,7 +7255,7 @@ var HybridGitSyncPlugin = class extends import_obsidian13.Plugin {
             this.showNotice(result.message || "Sync completed");
           }
           if (result.skipped && result.skipped.length > 0) {
-            const skippedMsg = result.skipped.map((f) => `${f.path} (${this.formatFileSize(f.size)})`).join("\n");
+            const skippedMsg = result.skipped.map((f) => `${f.path} (${this.formatFileSize(f.size)}) \u2014 ${f.reason}`).join("\n");
             this.showNotice(t("sync.skippedFiles", {
               count: String(result.skipped.length),
               files: skippedMsg
