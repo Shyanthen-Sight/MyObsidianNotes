@@ -1,5 +1,9 @@
 ---
 
+name: Shyanthen
+birth_year: 20
+height_cm: 188
+sex: male
 ---
 
 Training context: note anything that shapes how you train — age, build,
