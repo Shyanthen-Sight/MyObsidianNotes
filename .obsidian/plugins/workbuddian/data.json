@@ -64,13 +64,26 @@
           "role": "assistant",
           "content": "`System.out.println(s1)` 传进去的是**对象引用** `s1`，不是字符串。它的内部机制是这样的：\n\n```\nprintln(s1) → 调用 String.valueOf(s1) → s1.toString()\n```\n\n`PrintStream.println(Object)` 接收对象时，会自动调用该对象的 `toString()`，把返回值打印出来。所以你重写 `toString()`，就等于改了「这个对象变成字符串时长什么样」。\n\n## 你的困惑其实是对的——这就是\"手动配置\"\n\n区别在于**配置写在哪**：\n\n```java\n// 你以为的方式：在调用处手动拼\nSystem.out.println(\"Student{name='\" + s1.getName() + \"', age=\" + s1.getAge() + ...);\n\n// 实际方式：把规则写进类里，各处自动复用\n@Override\npublic String toString() {\n    return \"Student{name='\" + name + \"', age=\" + age + \", score=\" + score + \"}\";\n}\nSystem.out.println(s1);  // 自动调用上面的 toString()\n```\n\n`toString()` 里的 `return \"...\"` 就是手动配置的产物，只不过**集中定义在类内部**，而不是每次输出都重写一遍。好处是任何地方 `println(s1)`、字符串拼接 `\"\" + s1` 都会自动用这套格式。\n\n## 两个补充\n\n- **不重写会怎样**：`Object` 类默认的 `toString()` 返回 `类名@哈希值`（如 `Student@1a2b3c`），看不出内容。所以必须重写。\n- **`@Override`**：告诉编译器\"我在重写父类方法\"，签名写错会直接报错，是个安全校验，不影响运行逻辑。\n\n一句话：`println(s1)` 内部自动调 `toString()`，你重写它就是在配置输出内容——是\"手动配置\"，只是挪到了类里复用。",
           "timestamp": 1797672320421
+        },
+        {
+          "id": "d4fe501b-9bbf-44dd-af08-5c7a44b6d7a2",
+          "role": "user",
+          "content": "什么是引用数据类型",
+          "timestamp": 1797673675617
+        },
+        {
+          "id": "d9c8d79c-24da-4ba8-a3a6-14c488519b23",
+          "role": "assistant",
+          "content": "CodeBuddy 未登录。打开 设置 → CodeBuddy 登录 → 点『登录 CodeBuddy』，在浏览器里完成登录后重试；WorkBuddy 内置 CLI 需保持桌面端登录运行。",
+          "timestamp": 1797673675648,
+          "isError": true
         }
       ],
       "createdAt": 1797669899641,
-      "updatedAt": 1797672329254,
+      "updatedAt": 1797673676623,
       "acpSessionId": "1f0ff46a-bcc1-4ac2-935d-d023b259b98f",
       "lastUsage": {
-        "inputTokens": 36666
+        "inputTokens": 37943
       },
       "workspace": {
         "model": "hy4flash-free"
