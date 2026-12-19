@@ -2,7 +2,7 @@ This note is maintained by the Explorer Order Editor plugin. It stores the manua
 
 ```json
 {
-  "/": ["任务","英语","学校","书籍阅读","Excalidraw","杂记","reading-progress.json","计算机工具类","计算机网络","计算机杂学","前端项目分析","软件测试","数据结构","数据库","Java","JavaScript","JSGithub","Mysql","Node.js","TypeScript","vue3","八年级英语阅读测试卷（一）.docx","作品","家教","templates","reading-highlights.json","Gym","README.md","workout_logs.csv","workout-config.json"],
+  "/": ["Gym","任务","英语","学校","书籍阅读","Excalidraw","杂记","reading-progress.json","计算机工具类","计算机网络","计算机杂学","前端项目分析","软件测试","数据结构","数据库","Java","JavaScript","JSGithub","Mysql","Node.js","TypeScript","vue3","八年级英语阅读测试卷（一）.docx","作品","家教","templates","reading-highlights.json","README.md","workout_logs.csv","workout-config.json","Study Time Statistics Backups"],
   "JSGithub/1-JavaScript 编程语言": ["index.md","01 简介","02 JavaScript 基础知识","03 代码质量","04 Object（对象）：基础知识","05 数据类型","06 函数进阶内容","07 对象属性配置","08 原型，继承","09 类","10 错误处理","11 Promise，async／await","12 Generator，高级 iteration","13 模块","14 杂项"],
   "Java": ["00-Java学习路线.md","01-基础语法","02-类与对象","03-继承与多态","04-关键字与修饰符","05-异常处理","06-集合与泛型","07-IO流","08-多线程与并发","09-Lambda与Stream","10-反射注解与JVM","99-杂项","易错点","images"],
   "Java/02-类与对象/封装": ["getter与setter","封装的意义与作用.md","封装代码示例区.md","常见误区.md"],
@@ -24,7 +24,6 @@ This note is maintained by the Explorer Order Editor plugin. It stores the manua
   "任务/每日任务": ["2026-10-17.md","2026-10-12.md","2026-09-21.md","2026-09-20.md","2026-09-18.md","2026-09-15.md","2026-09-10.md","2026-09-08.md","2026-08-14.md","2026-08-12.md","2026-08-11.md","2026-08-10.md","2026-08-08.md","2026-08-07.md","2026-08-06.md"],
   "作品": ["Web收集管理端"],
   "学校": ["课表.md","考研"],
-  "学校/Java期末复习/阶段性测试试卷": ["00-导航目录.md","第一次考试-1D","第二次考试-2Q","第三次考试-3D","跨考试归纳"],
   "学校/数据库/学习通作业": ["Chapter 1"],
   "学校/离散数学": ["img","离散数学C1-C4考试.md","C1 命题逻辑","C2 一阶逻辑","C3 集合的基本概率和运算","C4二元关系和函数"],
   "数据库": ["image","PostgreSQL","MongoDB"],
