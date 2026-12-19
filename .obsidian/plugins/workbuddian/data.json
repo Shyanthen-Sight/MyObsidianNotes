@@ -76,13 +76,25 @@
           "role": "assistant",
           "content": "I'll read the relevant question in your notes.结合你笔记第 6 题的考点，简洁说明：\n\n## 引用数据类型是什么\n\nJava 数据类型分两大类：\n\n- **基本数据类型**（8 种：`int`、`double`、`char`、`boolean` 等）：变量直接存**具体的值**，在栈上分配。\n- **引用数据类型**（类、接口、数组、String 等）：变量存的是**对象的内存地址**（引用），不是对象本身。对象本体在堆里。\n\n典型例子：`int a = 10;`（存值）vs `Student s = new Student();`（s 存的是堆里那个对象的地址）。\n\n## 结合你笔记里的三句话\n\n你笔记第 6 题的 A/C/D 都是引用类型的正确特征：\n\n- **A 对**：数组属于引用数据类型。\n- **C 对**：基本类型变量在栈，引用类型的**对象**在堆。\n- **D 对**：基本类型变量存值，引用类型变量存地址。\n\n而 **B 错**（你答对了）：`s = null` 后变量**不再指向任何对象**，原对象失去引用、等 GC 回收——不是\"仍指向原对象\"。\n\n一句话：引用数据类型的变量存的是**地址**，通过这个地址间接操作堆里的对象；赋 `null` 就是断开这个指向。",
           "timestamp": 1797673868534
+        },
+        {
+          "id": "3cd0ce9d-a16a-4f30-b61e-034ee864904f",
+          "role": "user",
+          "content": "底层原理是什么",
+          "timestamp": 1797674214822
+        },
+        {
+          "id": "5ac12851-12fe-4fe3-a694-e6265ae4a0fe",
+          "role": "assistant",
+          "content": "我先看你笔记里指向的错题精讲部分。结合你笔记第 7 题，底层原理就是 String 的三大特性，逐个说机制：\n\n## 1. 常量池（解释 C 为什么 `s1==s2` 为 true）\n\n`\"abc\"` 这种**字面量**在编译期就确定，JVM 把它放进**字符串常量池**（一块复用区域）。\n\n```java\nString s1 = \"abc\";  // 先查池：没有 → 创建 \"abc\" 对象放入池，s1 指向它\nString s2 = \"abc\";  // 再查池：已有 → 直接指向同一个对象\n```\n\n所以 `s1`、`s2` 指向**同一地址**，`==` 比较的是地址 → `true`。而 `new String(\"abc\")` 会**强制在堆上新建**对象，地址不同，`==` 才是 false。\n\n> 记住：`==` 比地址，`equals()` 比内容。\n\n## 2. 不可变（解释 B、D）\n\nString 内部是 `private final char[] value`（JDK9 后改成 `byte[]`）：\n\n- `final` 让引用不能再指向别的数组；\n- `private` 且不提供 setter，外部拿不到也改不了里面的字符。\n\n所以 `str += \"x\"` **不是修改原对象**，而是 `new` 一个新对象让 `str` 指向它——原对象没变。`+` 拼接同理：运行期靠 `StringBuilder.append()` 最后 `toString()` 生成**新对象**；只有编译期常量折叠（`\"a\"+\"b\"`）才不新建。\n\n## 3. final 类（解释 A）\n\n`String` 被 `final` 修饰，**不能被继承**。目的就是防止子类重写方法破坏上面的「不可变」约定。\n\n一句话：常量池让字面量复用（地址相同→`==` 为 true），底层 `final char[]` + 无 setter 造成不可变（拼接/修改都 new 新对象），`final` 类防止继承破坏不可变性。",
+          "timestamp": 1797674214857
         }
       ],
       "createdAt": 1797669899641,
-      "updatedAt": 1797673885488,
+      "updatedAt": 1797674227242,
       "acpSessionId": "1f0ff46a-bcc1-4ac2-935d-d023b259b98f",
       "lastUsage": {
-        "inputTokens": 40070
+        "inputTokens": 41608
       },
       "workspace": {
         "model": "hy4flash-free"
