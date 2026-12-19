@@ -66,21 +66,21 @@
           "timestamp": 1797672320421
         },
         {
-          "id": "d4fe501b-9bbf-44dd-af08-5c7a44b6d7a2",
+          "id": "62825714-97f9-4e12-9c80-3a739a755e5d",
           "role": "user",
           "content": "什么是引用数据类型",
-          "timestamp": 1797673675617
+          "timestamp": 1797673823673
         },
         {
-          "id": "d9c8d79c-24da-4ba8-a3a6-14c488519b23",
+          "id": "806bed34-aca3-40e5-809b-9cee5cea17d3",
           "role": "assistant",
-          "content": "CodeBuddy 未登录。打开 设置 → CodeBuddy 登录 → 点『登录 CodeBuddy』，在浏览器里完成登录后重试；WorkBuddy 内置 CLI 需保持桌面端登录运行。",
-          "timestamp": 1797673675648,
+          "content": "WorkBuddy 原账号模型目录不可用，请检查宿主登录状态后重试；未发送用户消息。",
+          "timestamp": 1797673823701,
           "isError": true
         }
       ],
       "createdAt": 1797669899641,
-      "updatedAt": 1797673676623,
+      "updatedAt": 1797673824054,
       "acpSessionId": "1f0ff46a-bcc1-4ac2-935d-d023b259b98f",
       "lastUsage": {
         "inputTokens": 37943
