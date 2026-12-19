@@ -1,0 +1,26 @@
+{
+  "conversations": [
+    {
+      "id": "42f4dc54-c106-4d59-87e0-fadef4931982",
+      "title": "你好",
+      "sessionId": "faa6bf7a-63ef-4b96-bab1-28da271b2c5c",
+      "messages": [
+        {
+          "id": "ccccdab4-fcca-417a-8e27-caf2c3377253",
+          "role": "user",
+          "content": "你好",
+          "timestamp": 1797669327806
+        },
+        {
+          "id": "f0f458d9-f04a-4b2e-86a1-a4f69380f8e2",
+          "role": "assistant",
+          "content": "找不到 codebuddy CLI。请安装官方 CodeBuddy CLI（npm i -g @tencent-ai/codebuddy-code）或 WorkBuddy 桌面版，或在插件设置中指定 CodeBuddy 路径。",
+          "timestamp": 1797669327808,
+          "isError": true
+        }
+      ],
+      "createdAt": 1797669314703,
+      "updatedAt": 1797669327809
+    }
+  ]
+}
