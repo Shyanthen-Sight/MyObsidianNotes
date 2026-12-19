@@ -1,6 +1,31 @@
 {
   "conversations": [
     {
+      "id": "a74cd527-db9b-45bd-b5a2-d7d84a3062ea",
+      "title": "问候开场",
+      "sessionId": "e8b3ecd5-656d-480d-886a-90366f16f5cf",
+      "messages": [
+        {
+          "id": "f249410c-573b-499b-bd7b-3121ae7d95ee",
+          "role": "user",
+          "content": "hello",
+          "timestamp": 1797679129837
+        },
+        {
+          "id": "80e62413-dcd1-48cc-9ad4-b9176413042a",
+          "role": "assistant",
+          "content": "你好！已经了解当前 Obsidian Vault 路径为 `B:\\OverallBase`。有什么需要我基于 vault 里的文件帮你做的吗？",
+          "timestamp": 1797679129840
+        }
+      ],
+      "createdAt": 1797678880977,
+      "updatedAt": 1797679139464,
+      "acpSessionId": "e8b3ecd5-656d-480d-886a-90366f16f5cf",
+      "lastUsage": {
+        "inputTokens": 28965
+      }
+    },
+    {
       "id": "e6ce354e-7c5d-4d39-a34f-5b77f06cc1b6",
       "title": "数组声明用shape[]的原因",
       "sessionId": "1f0ff46a-bcc1-4ac2-935d-d023b259b98f",
@@ -90,28 +115,29 @@
           "timestamp": 1797674214857
         },
         {
-          "id": "dd437772-723f-4f07-8857-a178f605623b",
+          "id": "120d252a-b1ca-404d-8f99-075bc4fa5be8",
           "role": "user",
           "content": "Dataview (inline field '='): Error: \n-- PARSING FAILED --------------------------------------------------\n\n> 1 | =\n    | ^\n\nExpected one of the following: \n\n'(', 'null', boolean, date, duration,这些是啥，你回复的",
-          "timestamp": 1797675784764
+          "timestamp": 1797678872870
         },
         {
-          "id": "ba94ed99-12f0-48b9-9b61-9d381b51d917",
+          "id": "90a2cff1-9a1a-4cfa-9cfc-f7bc21d8a780",
           "role": "assistant",
           "content": "CodeBuddy 未登录。打开 设置 → CodeBuddy 登录 → 点『登录 CodeBuddy』，在浏览器里完成登录后重试；WorkBuddy 内置 CLI 需保持桌面端登录运行。",
-          "timestamp": 1797675784837,
+          "timestamp": 1797678872914,
           "isError": true
         }
       ],
       "createdAt": 1797669899641,
-      "updatedAt": 1797675800817,
+      "updatedAt": 1797678873906,
       "acpSessionId": "1f0ff46a-bcc1-4ac2-935d-d023b259b98f",
       "lastUsage": {
-        "inputTokens": 41644
+        "inputTokens": 47974
       },
       "workspace": {
         "model": "hy4flash-free"
-      }
+      },
+      "closed": true
     },
     {
       "id": "42f4dc54-c106-4d59-87e0-fadef4931982",
