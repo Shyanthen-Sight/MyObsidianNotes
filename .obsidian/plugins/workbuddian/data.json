@@ -1,6 +1,34 @@
 {
   "conversations": [
     {
+      "id": "08ce412e-9665-4894-a674-b236ff69cf60",
+      "title": "问候",
+      "sessionId": "ba4e670a-74a1-4201-95c9-57d73db5dd0c",
+      "messages": [
+        {
+          "id": "6fdbd859-df69-44bd-9851-6674115a16d9",
+          "role": "user",
+          "content": "hello",
+          "timestamp": 1797752684217
+        },
+        {
+          "id": "d9e14dc9-6786-49de-a22b-e03c7e42cfa6",
+          "role": "assistant",
+          "content": "你好！我看到这是一个 Obsidian Vault（路径 `B:\\OverallBase`）。有什么需要我帮忙的吗，比如查找笔记、整理内容或者基于 vault 里的文件回答问题？",
+          "timestamp": 1797752684220
+        }
+      ],
+      "createdAt": 1797752672696,
+      "updatedAt": 1797752692388,
+      "workspace": {
+        "model": "hy4flash-free"
+      },
+      "acpSessionId": "ba4e670a-74a1-4201-95c9-57d73db5dd0c",
+      "lastUsage": {
+        "inputTokens": 27795
+      }
+    },
+    {
       "id": "49ba95e1-f674-4b4e-b710-70391a4c1405",
       "title": "l",
       "sessionId": "20888e3b-2ae3-4815-831e-e13089ddaf9b",
