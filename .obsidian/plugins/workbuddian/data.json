@@ -16,10 +16,22 @@
           "role": "assistant",
           "content": "你好！我看到这是一个 Obsidian Vault（路径 `B:\\OverallBase`）。有什么需要我帮忙的吗，比如查找笔记、整理内容或者基于 vault 里的文件回答问题？",
           "timestamp": 1797752684220
+        },
+        {
+          "id": "8e07dff1-979f-41c0-9eca-74c6571057ef",
+          "role": "user",
+          "content": "他们的内存占的大小是多小，写入表格",
+          "timestamp": 1797762128319
+        },
+        {
+          "id": "60cf0007-2211-4711-a0cc-61df504b5c7d",
+          "role": "assistant",
+          "content": "",
+          "timestamp": 1797762128323
         }
       ],
       "createdAt": 1797752672696,
-      "updatedAt": 1797752692388,
+      "updatedAt": 1797762128323,
       "workspace": {
         "model": "hy4flash-free"
       },
