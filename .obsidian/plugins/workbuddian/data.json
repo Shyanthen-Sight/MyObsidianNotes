@@ -28,17 +28,25 @@
           "role": "assistant",
           "content": "`e.getMessage()` 的作用是：**取出这个异常抛出时携带的那句\"说明文字\"（消息字符串）**。\n\n结合你 vault 里的例子看就很清楚：\n\n```java\nclass NullDataException extends Exception {\n    public NullDataException(String message){ super(message); }   // ① 把消息交给父类存起来\n}\n\n// ② 抛异常时，把这句话传进去\nif(data == null){ throw new NullDataException(\"传入的数据不能为null\"); }\n\n// ③ catch 到之后，把那句话取出来打印\ncatch(NullDataException e) {\n    System.out.println(e.getMessage());   // 输出：传入的数据不能为null\n}\n```\n\n三点理解：\n\n1. **method 来源**：`getMessage()` 是 `Throwable` 类的方法（`Exception` 继承自它）。你在自定义异常构造里写 `super(message)`，就是把这句话存进 `Throwable` 的 `detailMessage` 字段；`getMessage()` 就是把它读出来。\n\n2. **内容是什么**：就是抛异常时 `new XxxException(\"...\")` 括号里那句话。如果抛的时候没传消息，返回 `null`。第二次考试那题里 `\"创建图形失败: \" + e.getMessage()` 也是同理——前面拼的是你自己加的提示，后面取的是异常自带的信息。\n\n3. **和 `printStackTrace()` 的区别**：你这份笔记的正确答案里用的是 `e.printStackTrace()`。区别是——\n   - `getMessage()`：只返回那一句消息文字（一个字符串，要自己打印）。\n   - `printStackTrace()`：打印完整信息，包括异常类型、消息、以及出错的方法调用位置（一整串堆栈），调试时更好用。\n\n简单记：**`getMessage()` = 异常的\"一句话说明\"，`e` 就是被 catch 到的那个异常对象，`getMessage()` 问它\"你到底想说啥\"。**",
           "timestamp": 1797742185562
+        },
+        {
+          "id": "af7e9269-249c-463f-9fb1-a62947e06cb9",
+          "role": "user",
+          "content": "这个items指的是什么，为什么会有个变量在这里，后面测试类中好像都没使用",
+          "timestamp": 1797743412828
+        },
+        {
+          "id": "82e9d32c-524c-4497-a736-4189843deae5",
+          "role": "assistant",
+          "content": "`items` 是 `Order` 类的**成员变量（实例字段）**，不是局部变量——它属于对象本身的内部状态。\n\n## 它是什么\n\n```java\nprivate List<OrderItem> items;   // 组合\n```\n\n意思是：一个订单（`Order`）里装的是**一组订单项**（`List<OrderItem>`）。因为一个订单可以买多件商品，每件商品+数量是一个 `OrderItem`，所以用 List 把它们都存起来。注释\"组合\"说的是 UML 里的组合关系——`Order` 由 `OrderItem` 组成，订单项是订单的一部分。\n\n每个 `Order` 对象都有自己的一份 `items`，用来记住\"这个订单到底买了哪些东西\"。没有它，订单就存不住商品信息，`getTotalAmount()` 也就无从算起。\n\n## 为什么测试类\"好像没用\"\n\n恰恰相反——它是 `private`（封装），**外部根本不允许直接访问**，所以你在测试类里看不到 `items` 这个名字。但测试类其实**间接地**一直在用它：\n\n| 测试类里写的 | 类内部实际对 items 做的 |\n|---|---|\n| `order.addItem(item1);` | `items.add(item)` —— 往里加一件商品 |\n| `order.getTotalAmount();` | `for (OrderItem item : items)` —— 遍历所有商品算小计累加 |\n\n最后打印出来的 `总金额: 500.0`（100×2 + 300×1），就是 `items` 里的两项算出来的。\n\n## 一句话理解\n\n`items` 是订单对象\"藏\"在内部的数据，测试类通过 `addItem` / `getTotalAmount` 这两个方法**间接操作**它，看不到、也不用直接碰——这正是**封装**的体现：数据私有，只暴露方法给外部用。\n\n对比你\"我的答案\"里写的 `List<OrderItem> list;`（第125行）：那里也是想表达同一个东西，但因为没初始化就 `list.add()`，会空指针——正确答案里 `this.items = new ArrayList<>();` 就是补上了这一步初始化。",
+          "timestamp": 1797743412839
         }
       ],
       "createdAt": 1797742125043,
-      "updatedAt": 1797742202693,
+      "updatedAt": 1797743426135,
       "acpSessionId": "20888e3b-2ae3-4815-831e-e13089ddaf9b",
       "lastUsage": {
-        "inputTokens": 30358
-      },
-      "draft": {
-        "text": "这个items指的是什么，为什么会有个变量在这里，后面ce",
-        "attachments": []
+        "inputTokens": 33639
       }
     },
     {
