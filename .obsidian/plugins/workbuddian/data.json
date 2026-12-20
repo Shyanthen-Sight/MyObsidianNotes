@@ -88,13 +88,25 @@
           "role": "assistant",
           "content": "## 一、完整代码（Lambda 的\"原貌\"）\n\n这行 Lambda 是从**匿名内部类**一步步简化来的，完整写法是：\n\n```java\nPlayable p3 = new Playable() {          // ① 完整：匿名内部类\n    @Override\n    public void play() {\n        System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n    }\n};\n```\n\n简化链条（记住这个递进关系就懂 Lambda 了）：\n\n```java\n// ① 匿名内部类（最完整）\nPlayable p3 = new Playable() {\n    @Override\n    public void play() {\n        System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n    }\n};\n\n// ② 省略 @Override 和 new 接口类型，只留参数+方法体 → Lambda 完整形式\nPlayable p3 = () -> {\n    System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n};\n\n// ③ 方法体只有一句，省略大括号 → 你现在看到的简化形式\nPlayable p3 = () -> System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n```\n\n`()` 对应 `play()` 的参数列表（空 = 无参），`->` 后面的对应方法体。\n\n## 二、关于\"像 p1 那样传值\"——先澄清一个关键点\n\n```java\nPlayable p1 = new Cat(\"Kitty\");   // \"Kitty\" 是传给 Cat 的【构造方法】的\n```\n\n`p1` 里的 `\"Kitty\"` 是**构造参数**，存在对象内部，靠 `getName()` 取出来用（你笔记正确答案第 73 行：`getName() + \"：小狗汪汪叫，玩耍\"`）。\n\n但 **Lambda 不是\"new 出来的对象\"，它没有构造方法，所以没法像 `new Cat(\"Kitty\")` 那样传构造参数**。这是理解这题的重点。\n\n不过要达到\"带值\"的效果，有几种写法：\n\n### 写法 1：值直接写在方法体里（你现在这行其实就是）\n\n```java\nPlayable p3 = () -> System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n//                                    ↑ 这个字符串本身就是\"有值的内容\"\n```\n\n### 写法 2：捕获外部变量（最接近 p1 的效果）\n\n```java\nString name = \"小白兔\";                       // 外部变量（必须 effectively final）\nPlayable p3 = () -> System.out.println(name + \"：蹦蹦跳跳玩耍\");\np3.play();   // 输出：小白兔：蹦蹦跳跳玩耍\n```\n\nLambda 可以\"捕获\"外部局部变量来用，效果就像 p1 把名字带进去了。这和 `Cat(\"Kitty\")` 的区别只是：`Cat` 把值存成对象字段，`Lambda` 是直接引用外面的变量。\n\n### 写法 3：如果接口方法本身带参数（改接口定义）\n\n`Playable.play()` 是无参的，所以 `()` 里空着。如果方法带参数，括号里就要写参数名：\n\n```java\ninterface Playable {\n    void play(String name);          // 方法带一个参数\n}\n\nPlayable p3 = (name) -> System.out.println(name + \"：蹦蹦跳跳玩耍\");\np3.play(\"小白兔\");                    // 调用时传值 → 小白兔：蹦蹦跳跳玩耍\n```\n\n只有一个参数时括号可省：`name -> System.out.println(...)`。\n\n## 一句话总结\n\n> Lambda 是匿名内部类的简写，**没有构造方法、不能直接传构造参数**。想带值：要么把值写进方法体、要么捕获外部变量（写法 2）、要么让接口方法带参数再在 `()` 里声明（写法 3）。你笔记里 `p3` 用的是无参 `play()`，所以是 `() ->` 空括号。",
           "timestamp": 1797750581893
+        },
+        {
+          "id": "234600a6-bb57-403b-94c3-e92b7a8cf7e4",
+          "role": "user",
+          "content": "匿名内部类是啥",
+          "timestamp": 1797751036410
+        },
+        {
+          "id": "f76bc717-12fd-4841-bc0b-d9e41728c29c",
+          "role": "assistant",
+          "content": "**匿名内部类 = 没有名字的内部类**，是一种\"临时造一个类的对象、用完即弃\"的写法。\n\n## 拆开理解这个名字\n\n- **内部类**：定义在另一个类（或方法）内部的类。\n- **匿名**：这个类**没有类名**——你没法写 `class Xxx`，因为它压根不配拥有名字，只在 new 的那一刻存在。\n\n## 用你笔记的例子对比\n\n你笔记里有两种实现 `Playable` 的方式：\n\n### 方式 A：具名类（Cat / Dog）—— 有名字，可复用\n\n```java\nclass Cat implements Playable {          // ← 类名叫 Cat\n    @Override public void play() {\n        System.out.println(\"小猫喵喵叫，玩耍\");\n    }\n}\nPlayable p1 = new Cat(\"Kitty\");           // 要 new 时写出类名\n```\n\n`Cat` 有名字、写在外面、能 new 很多次。适合**要反复用、逻辑复杂**的情况。\n\n### 方式 B：匿名内部类 —— 没名字，一次性\n\n```java\nPlayable p3 = new Playable() {            // ← new 的是一个\"接口\"，后面跟 {} 直接写方法体\n    @Override public void play() {\n        System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n    }\n};\n```\n\n这里 `new Playable() { ... }` 的意思是：**\"现场造一个实现了 Playable 接口的类，但我懒得给它起名，代码直接写在 {} 里\"**。这个类的定义和它的对象一起诞生，用完就没了，你再也找不到它。\n\n## 为什么需要它\n\n当某个实现**只用一次、没必要单独定义一个类**时，匿名内部类省掉了 `class Cat implements Playable {...}` 这种样板代码。比如这里只是想让一只兔子打印一句话，专门写个 `class Rabbit` 太小题大做。\n\n## 它和 Lambda 的关系（承接你上一问）\n\n匿名内部类就是 Lambda 的\"完整形态\"：\n\n```java\n// 匿名内部类（啰嗦）\nPlayable p3 = new Playable() {\n    @Override public void play() {\n        System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n    }\n};\n\n// Lambda（简洁）—— 把 new 接口名、@Override、方法名全砍掉，只留参数和方法体\nPlayable p3 = () -> System.out.println(\"小兔子蹦蹦跳跳玩耍\");\n```\n\n**Lambda 本质上就是匿名内部类的语法糖**，但有个限制：只能简化**函数式接口**（只有一个抽象方法的接口，如 `Playable`）。匿名内部类则更通用——接口、抽象类、普通类都能 new 出匿名子类。\n\n## 一句话总结\n\n> 匿名内部类 = 临时造的、没名字的类，在 `new 接口/父类() { 重写方法 }` 里就地定义并创建对象，适合只用一次的实现；当它实现的是函数式接口时，就能进一步简写成 Lambda。",
+          "timestamp": 1797751036558
         }
       ],
       "createdAt": 1797742125043,
-      "updatedAt": 1797750593739,
+      "updatedAt": 1797751052191,
       "acpSessionId": "20888e3b-2ae3-4815-831e-e13089ddaf9b",
       "lastUsage": {
-        "inputTokens": 45297
+        "inputTokens": 47313
       },
       "workspace": {
         "permissionMode": "bypassPermissions",
