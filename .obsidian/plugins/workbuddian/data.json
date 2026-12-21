@@ -46,7 +46,7 @@
       "updatedAt": 1797762178486,
       "workspace": {
         "model": "hy4flash-free",
-        "permissionMode": "bypassPermissions"
+        "permissionMode": "default"
       },
       "acpSessionId": "ba4e670a-74a1-4201-95c9-57d73db5dd0c",
       "lastUsage": {
