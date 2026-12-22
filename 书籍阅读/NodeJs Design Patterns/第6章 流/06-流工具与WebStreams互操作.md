@@ -100,15 +100,16 @@ const { readable, writable } = new TransformStream({
 >
 > 官方出处：[Readable.from](https://nodejs.org/api/stream.html#streamreadablefromiterable-options) ｜ [Readable.fromWeb](https://nodejs.org/api/stream.html#streamreadablefromwebreadablestream-options) ｜ [node:stream/web](https://nodejs.org/api/webstreams.html)
 
-> [!quote]- 🧠 自测
-> **Q1：** 为什么说这些工具是"惰性"的？
-> **A1：** 它们返回新的流/生成器，不立即消费上游；只有下游拉取时才逐块执行，因此可自由组合且不额外占用大内存。
->
-> **Q2：** `fetch().body` 拿到的是哪种流？要 `pipe` 文件需要做什么？
-> **A2：** Web `ReadableStream`；用 `Readable.fromWeb(res.body)` 转成 Node 可读流后即可 `pipeline` 到文件。
->
-> **Q3：** 通过流处理 10 万行 CSV 并求某列总和，最小实现是什么？
-> **A3：** `createReadStream` → 逐块按行分割 → 累加目标列（用 `reduce` 工具或手写 `for await` 累加）。
+**🧠 自测（3 题）**
+
+1. 为什么说这些工具是"惰性"的？
+2. `fetch().body` 拿到的是哪种流？要 `pipe` 文件需要做什么？
+3. 通过流处理 10 万行 CSV 并求某列总和，最小实现是什么？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 它们返回新的流/生成器，不立即消费上游；只有下游拉取时才逐块执行，因此可自由组合且不额外占用大内存。
+> 2. Web `ReadableStream`；用 `Readable.fromWeb(res.body)` 转成 Node 可读流后即可 `pipeline` 到文件。
+> 3. `createReadStream` → 逐块按行分割 → 累加目标列（用 `reduce` 工具或手写 `for await` 累加）。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第6章 流/05-流上的并发控制|05 流上的并发控制]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第6章 流/02-Readable可读流|02 Readable 可读流]]、[[书籍阅读/NodeJs Design Patterns/第9章 行为型设计模式/04-异步迭代器与流|03 异步迭代器与流]]
 

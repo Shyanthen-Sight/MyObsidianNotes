@@ -112,15 +112,16 @@ exports.fromA = a.loaded
 >
 > 官方出处：[CommonJS modules](https://nodejs.org/api/modules.html) ｜ [require(esm)](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** 为什么 `exports = {...}` 不能导出东西，而 `module.exports = {...}` 可以？
-> **A1：** `exports` 只是函数参数，初始指向 `module.exports` 那个对象；重新赋值只改了局部变量指向，`require` 最后读的仍是 `module.exports`。
->
-> **Q2：** CJS 的 `require` 返回的是值拷贝还是引用？
-> **A2：** 是导出对象的引用（对象本身），但如果你解构了属性，解构出来的是当时的值；之后对方给 `module.exports` 换新对象时，你手里的引用也会过期。
->
-> **Q3：** 删除 `require.cache` 里的条目会发生什么？
-> **A3：** 下次 `require` 会重新执行该模块并得到新实例；旧实例仍被原来持有它的模块引用，于是同一模块出现两份状态——热重载与"单例被打破"的根源。
+**🧠 自测（3 题）**
+
+1. 为什么 `exports = {...}` 不能导出东西，而 `module.exports = {...}` 可以？
+2. CJS 的 `require` 返回的是值拷贝还是引用？
+3. 删除 `require.cache` 里的条目会发生什么？
+
+> [!quote]- 参考答案（点击展开）
+> 1. `exports` 只是函数参数，初始指向 `module.exports` 那个对象；重新赋值只改了局部变量指向，`require` 最后读的仍是 `module.exports`。
+> 2. 是导出对象的引用（对象本身），但如果你解构了属性，解构出来的是当时的值；之后对方给 `module.exports` 换新对象时，你手里的引用也会过期。
+> 3. 下次 `require` 会重新执行该模块并得到新实例；旧实例仍被原来持有它的模块引用，于是同一模块出现两份状态——热重载与"单例被打破"的根源。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/01-模块的由来与依赖图|01 模块的由来与依赖图]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/03-ESM解析与三阶段加载|03 ESM 解析与三阶段加载]] ｜ **易混**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/05-ESM与CJS的差异及互操作|05 ESM 与 CJS 的差异及互操作]]
 

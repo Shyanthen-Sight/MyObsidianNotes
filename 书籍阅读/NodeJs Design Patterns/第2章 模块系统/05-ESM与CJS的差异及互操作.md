@@ -142,15 +142,16 @@ const pkg2 = require('./package.json')
 >
 > 官方出处：[Interoperability with CommonJS](https://nodejs.org/api/esm.html#interoperability-with-commonjs) ｜ [JSON modules](https://nodejs.org/api/esm.html#json-modules) ｜ [import.meta.dirname](https://nodejs.org/api/esm.html#importmetadirname)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** ESM 里 `import x from './cjs.js'` 的 `x` 是什么？
-> **A1：** 就是该 CJS 模块的 `module.exports`，没有额外包一层 `default`；命名导出只是 Node 额外尽力推断的便利。
->
-> **Q2：** 为什么 CJS 里加载纯 ESM 包推荐 `await import()` 而不是 `require()`？
-> **A2：** `require(esm)` 仅支持不含顶层 await 的同步可求值 ESM，且仍是候选特性；`import()` 返回 Promise，兼容所有 ESM，也符合"异步世界用异步接口"。
->
-> **Q3：** ESM 里要读 `package.json` 的版本号，两种做法各自的适用场景？
-> **A3：** `import pkg from './package.json' with { type: 'json' }` 简单直接、静态可见；需要容错、需要读非固定路径或要改内容时用 `fs.readFile` + `JSON.parse`。
+**🧠 自测（3 题）**
+
+1. ESM 里 `import x from './cjs.js'` 的 `x` 是什么？
+2. 为什么 CJS 里加载纯 ESM 包推荐 `await import()` 而不是 `require()`？
+3. ESM 里要读 `package.json` 的版本号，两种做法各自的适用场景？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 就是该 CJS 模块的 `module.exports`，没有额外包一层 `default`；命名导出只是 Node 额外尽力推断的便利。
+> 2. `require(esm)` 仅支持不含顶层 await 的同步可求值 ESM，且仍是候选特性；`import()` 返回 Promise，兼容所有 ESM，也符合"异步世界用异步接口"。
+> 3. `import pkg from './package.json' with { type: 'json' }` 简单直接、静态可见；需要容错、需要读非固定路径或要改内容时用 `fs.readFile` + `JSON.parse`。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/04-CommonJS机制|04 CommonJS 机制]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/03-ESM解析与三阶段加载|03 ESM 解析与三阶段加载]]、[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/07-TypeScript编译与模块配置|07 TypeScript 编译与模块配置]]
 

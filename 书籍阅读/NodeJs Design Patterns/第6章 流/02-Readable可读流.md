@@ -95,15 +95,16 @@ const asyncStream = Readable.from(async function* () {
 >
 > 官方出处：[Readable](https://nodejs.org/api/stream.html#class-streamreadable) ｜ [Streams Promises API](https://nodejs.org/api/stream.html#streams-promises-api)
 
-> [!quote]- 🧠 自测
-> **Q1：** 监听 `data` 与用 `read()` 有什么本质区别？
-> **A1：** 前者是推模式，流主动把数据给你、你只能用 `pause/resume` 缓一缓；后者是拉模式，你不 `read()` 就不给，天然背压。
->
-> **Q2：** 为什么推荐 `for await` 消费流？
-> **A2：** 代码是拉模式、可自然背压、自动处理错误和 `destroy`，且能直接用 `for` 循环的 `break` 提前退出。
->
-> **Q3：** 自定义 Readable 什么时候要 `objectMode: true`？
-> **A3：** 需要 push 任意对象（而不只是字符串/Buffer）时必须开启，否则只接受 string/Buffer/Uint8Array。
+**🧠 自测（3 题）**
+
+1. 监听 `data` 与用 `read()` 有什么本质区别？
+2. 为什么推荐 `for await` 消费流？
+3. 自定义 Readable 什么时候要 `objectMode: true`？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 前者是推模式，流主动把数据给你、你只能用 `pause/resume` 缓一缓；后者是拉模式，你不 `read()` 就不给，天然背压。
+> 2. 代码是拉模式、可自然背压、自动处理错误和 `destroy`，且能直接用 `for` 循环的 `break` 提前退出。
+> 3. 需要 push 任意对象（而不只是字符串/Buffer）时必须开启，否则只接受 string/Buffer/Uint8Array。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第6章 流/01-缓冲vs流与流的类型|01 缓冲 vs 流]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第6章 流/03-Writable与背压机制|03 Writable 与背压机制]]、[[书籍阅读/NodeJs Design Patterns/第6章 流/05-流上的并发控制|05 流上的并发控制]]
 

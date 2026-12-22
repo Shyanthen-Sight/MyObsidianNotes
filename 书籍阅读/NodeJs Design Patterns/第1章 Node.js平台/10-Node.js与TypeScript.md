@@ -231,15 +231,16 @@ $ npm install --save-dev @types/node
 >
 > 官方出处：[Modules: TypeScript](https://nodejs.org/api/typescript.html) ｜ [TypeScript 官网](https://www.typescriptlang.org/) ｜ [tsx](https://tsx.is/) ｜ [tsconfig: erasableSyntaxOnly](https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** `node example.ts` 能直接跑通，是否说明代码类型一定正确？
-> **A1：** 不一定。内置类型剥离只是把类型语法替换成空白，不做任何类型检查；类型错误需要靠 `tsc --noEmit`（或编辑器 / `tsx` 之外的检查工具）来发现。
->
-> **Q2：** 为什么 `enum` 和"带运行时代码的 namespace"不能被类型剥离支持？
-> **A2：** 类型剥离只"删除"类型，不生成新代码；而 `enum` 和带运行时的 `namespace` 需要被编译成运行时的对象 / 函数，属于"改写并生成 JS"，因此报 `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`。
->
-> **Q3：** 一个团队要把 TS 服务端项目部署到生产，你会怎么选工具链？
-> **A3：** 生产用 `tsc` 预编译产出 `dist/`，`node dist/index.js` 启动，运行时零转译开销；开发期用 `tsx watch` 提升迭代速度；CI 里跑 `tsc --noEmit` 做类型检查。若只是内部小脚本，可直接用 Node 内置类型剥离（Node 22.18+ / 24.12+）。
+**🧠 自测（3 题）**
+
+1. `node example.ts` 能直接跑通，是否说明代码类型一定正确？
+2. 为什么 `enum` 和"带运行时代码的 namespace"不能被类型剥离支持？
+3. 一个团队要把 TS 服务端项目部署到生产，你会怎么选工具链？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 不一定。内置类型剥离只是把类型语法替换成空白，不做任何类型检查；类型错误需要靠 `tsc --noEmit`（或编辑器 / `tsx` 之外的检查工具）来发现。
+> 2. 类型剥离只"删除"类型，不生成新代码；而 `enum` 和带运行时的 `namespace` 需要被编译成运行时的对象 / 函数，属于"改写并生成 JS"，因此报 `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX`。
+> 3. 生产用 `tsc` 预编译产出 `dist/`，`node dist/index.js` 启动，运行时零转译开销；开发期用 `tsx watch` 提升迭代速度；CI 里跑 `tsc --noEmit` 做类型检查。若只是内部小脚本，可直接用 Node 内置类型剥离（Node 22.18+ / 24.12+）。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/07-Node.js与现代JavaScript|07 现代 JavaScript]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/02-阻塞IO与非阻塞IO|02 阻塞 I/O 与非阻塞 I/O]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/08-Node.js访问操作系统|08 访问操作系统服务]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/09-原生代码与Node-API|09 原生代码与 Node-API]]
 

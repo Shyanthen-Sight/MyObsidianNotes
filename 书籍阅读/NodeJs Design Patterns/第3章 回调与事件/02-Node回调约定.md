@@ -139,15 +139,16 @@ function reserveSeat(seatId, userId, cb) {
 >
 > 官方出处：[util.promisify](https://nodejs.org/api/util.html#utilpromisifyoriginal) ｜ [Error events](https://nodejs.org/api/events.html#error-events)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** 为什么回调要放最后一个参数？错误要放第一个？
-> **A1：** 放最后便于前面的可选参数省略、调用点一眼识别异步；错误放第一让所有 API 有统一的 `if (err)` 检查模式，也便于 `promisify` 等工具适配。
->
-> **Q2：** 回调里 `JSON.parse` 失败会怎样？怎么改？
-> **A2：** 会同步抛出，外层 `try/catch` 抓不到，最终成为 `uncaughtException`；应在回调内 `try { ... } catch (e) { return cb(e) }`。
->
-> **Q3：** `cb(err)` 之后又执行了 `cb(null, result)` 会出什么问题？
-> **A3：** 上层逻辑被执行两次，可能重复写库、重复响应；常见原因是漏了 `return`，或异步分支没有互斥控制。
+**🧠 自测（3 题）**
+
+1. 为什么回调要放最后一个参数？错误要放第一个？
+2. 回调里 `JSON.parse` 失败会怎样？怎么改？
+3. `cb(err)` 之后又执行了 `cb(null, result)` 会出什么问题？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 放最后便于前面的可选参数省略、调用点一眼识别异步；错误放第一让所有 API 有统一的 `if (err)` 检查模式，也便于 `promisify` 等工具适配。
+> 2. 会同步抛出，外层 `try/catch` 抓不到，最终成为 `uncaughtException`；应在回调内 `try { ... } catch (e) { return cb(e) }`。
+> 3. 上层逻辑被执行两次，可能重复写库、重复响应；常见原因是漏了 `return`，或异步分支没有互斥控制。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/01-回调模式与CPS及Zalgo|01 回调模式、CPS 与 Zalgo]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/03-EventEmitter基础与错误传播|03 EventEmitter 基础与错误传播]]、[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/01-Promise概念与API|01 Promise 概念与 API]]
 

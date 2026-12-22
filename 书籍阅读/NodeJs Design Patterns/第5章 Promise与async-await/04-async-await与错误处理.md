@@ -129,15 +129,16 @@ async function mapLimit(items, limit, fn) {
 >
 > 官方出处：[async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function) ｜ [Top-level await](https://nodejs.org/api/esm.html#top-level-await)
 
-> [!quote]- 🧠 自测
-> **Q1：** `return p` 与 `return await p` 在 `try/catch` 中有什么不同？
-> **A1：** `return p` 立即返回 Promise，p 的 rejection 不在本函数 `catch` 范围；`return await p` 会等 p 落定，失败可在本函数 `catch` 捕获，栈信息也更完整。
->
-> **Q2：** 为什么 `arr.forEach(async (x) => await f(x))` 不对？
-> **A2：** `forEach` 丢弃回调返回的 Promise，既不等待也不处理错误；应改为 `for...of` + `await` 或 `Promise.all(map)`。
->
-> **Q3：** 想限流并发处理 1000 条数据，用 `Promise.all(items.map(...))` 有什么问题？
-> **A3：** 1000 个任务会瞬间同时启动，压垮下游或内存；应使用限流工具（TaskQueue、`p-limit`）或分窗处理。
+**🧠 自测（3 题）**
+
+1. `return p` 与 `return await p` 在 `try/catch` 中有什么不同？
+2. 为什么 `arr.forEach(async (x) => await f(x))` 不对？
+3. 想限流并发处理 1000 条数据，用 `Promise.all(items.map(...))` 有什么问题？
+
+> [!quote]- 参考答案（点击展开）
+> 1. `return p` 立即返回 Promise，p 的 rejection 不在本函数 `catch` 范围；`return await p` 会等 p 落定，失败可在本函数 `catch` 捕获，栈信息也更完整。
+> 2. `forEach` 丢弃回调返回的 Promise，既不等待也不处理错误；应改为 `for...of` + `await` 或 `Promise.all(map)`。
+> 3. 1000 个任务会瞬间同时启动，压垮下游或内存；应使用限流工具（TaskQueue、`p-limit`）或分窗处理。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/03-串行并发与限流|03 串行、并发与限流]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/05-无限递归Promise解析链|05 无限递归 Promise 解析链]] ｜ **跨书**：[[书籍阅读/Understanding JavaScript Promise/第4章 async与await/04-async与await|async 与 await]]
 

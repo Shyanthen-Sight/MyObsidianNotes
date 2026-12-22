@@ -113,12 +113,14 @@ out.write('hello\n')
 >
 > 官方出处：[util.styleText](https://nodejs.org/api/util.html#utilstyletextformat-text) ｜ [MDN: Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)
 
-> [!quote]- 🧠 自测
-> **Q1：** Proxy 模式与直接修改原对象（monkey patching）相比的优势？
-> **A1：** 原对象不变、可控范围（只影响经代理的调用）、可叠加多个代理；补丁是全局副作用。
->
-> **Q2：** 为什么 Proxy 包装流对象时方法要 `bind(target)`？
-> **A2：** 否则方法里的 `this` 是代理对象，代理上没有目标的私有字段/内部槽，会抛错或行为异常。
+**🧠 自测（2 题）**
+
+1. Proxy 模式与直接修改原对象（monkey patching）相比的优势？
+2. 为什么 Proxy 包装流对象时方法要 `bind(target)`？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 原对象不变、可控范围（只影响经代理的调用）、可叠加多个代理；补丁是全局副作用。
+> 2. 否则方法里的 `this` 是代理对象，代理上没有目标的私有字段/内部槽，会抛错或行为异常。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第6章 流/03-Writable与背压机制|03 Writable 与背压机制]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/02-Proxy实战与ChangeObserver|02 Proxy 实战与 Change Observer]] ｜ **易混**：[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/03-Decorator与ES装饰器|03 Decorator 与 ES 装饰器]]
 

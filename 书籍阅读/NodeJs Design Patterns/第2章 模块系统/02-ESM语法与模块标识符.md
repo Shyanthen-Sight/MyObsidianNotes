@@ -131,15 +131,16 @@ node src/main.js
 >
 > 官方出处：[ECMAScript modules](https://nodejs.org/api/esm.html) ｜ [Packages: exports](https://nodejs.org/api/packages.html#package-entry-points)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** `import x from './m.js'` 与 `import * as x from './m.js'` 拿到的 `x` 有什么不同？
-> **A1：** 前者拿的是 `m.js` 的默认导出；后者拿的是命名空间对象（含全部命名导出，不含默认导出本身，默认导出在 `.default` 上），且属性只读不可新增删除。
->
-> **Q2：** 为什么说 ESM 的导入是"活链接"？用一行代码说明。
-> **A2：** 导入绑定指向源模块的同一个变量，源模块改它，导入方立即看到新值；但导入方不能给它赋值。
->
-> **Q3：** `import()` 和静态 `import` 各适合什么场景？
-> **A3：** 静态导入用于确定的固定依赖，参与建图、可 tree-shaking；`import()` 用于条件加载、按需加载、CJS 中加载 ESM、或路径在运行时才确定的场景。
+**🧠 自测（3 题）**
+
+1. `import x from './m.js'` 与 `import * as x from './m.js'` 拿到的 `x` 有什么不同？
+2. 为什么说 ESM 的导入是"活链接"？用一行代码说明。
+3. `import()` 和静态 `import` 各适合什么场景？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 前者拿的是 `m.js` 的默认导出；后者拿的是命名空间对象（含全部命名导出，不含默认导出本身，默认导出在 `.default` 上），且属性只读不可新增删除。
+> 2. 导入绑定指向源模块的同一个变量，源模块改它，导入方立即看到新值；但导入方不能给它赋值。
+> 3. 静态导入用于确定的固定依赖，参与建图、可 tree-shaking；`import()` 用于条件加载、按需加载、CJS 中加载 ESM、或路径在运行时才确定的场景。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/01-模块的由来与依赖图|01 模块的由来与依赖图]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/03-ESM解析与三阶段加载|03 ESM 解析与三阶段加载]]、[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/05-ESM与CJS的差异及互操作|05 ESM 与 CJS 的差异及互操作]] ｜ **易混**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/04-CommonJS机制|04 CommonJS 机制]]
 

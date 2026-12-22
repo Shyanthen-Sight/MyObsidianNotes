@@ -108,12 +108,14 @@ class UserRepo {
 >
 > 官方出处：[TypeScript 5.0 Decorators](https://www.typescriptlang.org/docs/handbook/decorators.html) ｜ [TC39 decorators proposal](https://github.com/tc39/proposal-decorators)
 
-> [!quote]- 🧠 自测
-> **Q1：** Proxy 和 Decorator 最容易混淆的一点是什么？一句话区分。
-> **A1：** Proxy 偏"控制对同一对象的访问"，Decorator 偏"给对象叠加可组合的额外职责"。
->
-> **Q2：** 为什么说"用继承做装饰"不好？
-> **A2：** 每加一种能力就要多一个子类，能力组合会带来类数量组合爆炸，且编译期固定的继承关系不如运行期叠加灵活。
+**🧠 自测（2 题）**
+
+1. Proxy 和 Decorator 最容易混淆的一点是什么？一句话区分。
+2. 为什么说"用继承做装饰"不好？
+
+> [!quote]- 参考答案（点击展开）
+> 1. Proxy 偏"控制对同一对象的访问"，Decorator 偏"给对象叠加可组合的额外职责"。
+> 2. 每加一种能力就要多一个子类，能力组合会带来类数量组合爆炸，且编译期固定的继承关系不如运行期叠加灵活。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/01-Proxy模式与实现技术|01 Proxy 模式与实现技术]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/04-Adapter模式|04 Adapter 适配器]] ｜ **跨书**：[[书籍阅读/NodeJs Design Patterns/第9章 行为型设计模式/02-Template与Middleware|02 Template 与 Middleware]]
 

@@ -134,15 +134,16 @@ class Uploader extends EventEmitter {
 >
 > 官方出处：[EventEmitter: captureRejections](https://nodejs.org/api/events.html#capturerejections) ｜ [events.defaultMaxListeners](https://nodejs.org/api/events.html#eventsdefaultmaxlisteners)
 
-> [!quote]- 🧠 自测
-> **Q1：** 为什么"每个 HTTP 请求 `feed.on('tick', ...)`"会泄漏？两种修法各是什么？
-> **A1：** 请求结束后监听器仍留在 emitter 上，闭包还持有 `res`；修法：在达成条件/连接关闭时 `off`，或每个连接用独立 emitter 随连接销毁。
->
-> **Q2：** `emit` 同步执行会带来什么两类问题？怎么变成异步？
-> **A2：** 监听器会插队到当前调用栈中（重入、状态不一致），异常也会冒给 `emit` 调用方；用 `setImmediate(() => emitter.emit(...))` 异步化。
->
-> **Q3：** `async` 监听器里抛错会怎样？如何统一处理？
-> **A3：** 变成未处理的 rejection；开启 `captureRejections` 后会被捕获并作为 `error` 事件交给 `error` 监听器。
+**🧠 自测（3 题）**
+
+1. 为什么"每个 HTTP 请求 `feed.on('tick', ...)`"会泄漏？两种修法各是什么？
+2. `emit` 同步执行会带来什么两类问题？怎么变成异步？
+3. `async` 监听器里抛错会怎样？如何统一处理？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 请求结束后监听器仍留在 emitter 上，闭包还持有 `res`；修法：在达成条件/连接关闭时 `off`，或每个连接用独立 emitter 随连接销毁。
+> 2. 监听器会插队到当前调用栈中（重入、状态不一致），异常也会冒给 `emit` 调用方；用 `setImmediate(() => emitter.emit(...))` 异步化。
+> 3. 变成未处理的 rejection；开启 `captureRejections` 后会被捕获并作为 `error` 事件交给 `error` 监听器。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/03-EventEmitter基础与错误传播|03 EventEmitter 基础与错误传播]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/05-回调与事件的对比与组合|05 回调与事件的对比与组合]]、[[书籍阅读/NodeJs Design Patterns/第6章 流/02-Readable可读流|02 Readable 可读流]]
 

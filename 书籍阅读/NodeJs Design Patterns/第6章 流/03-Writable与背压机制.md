@@ -117,15 +117,16 @@ await pipeline(createReadStream('big.bin'), new Progress(1e8, (p) => process.std
 >
 > 官方出处：[Writable](https://nodejs.org/api/stream.html#class-streamwritable) ｜ [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback)
 
-> [!quote]- 🧠 自测
-> **Q1：** `write()` 返回 `false` 是否意味着数据丢了？
-> **A1：** 没有丢，只是缓冲超过水位线；数据仍在内部队列里，等 `drain` 后再继续写。
->
-> **Q2：** `end`、`finish`、`close` 三个事件的顺序和含义？
-> **A2：** 调用 `end()` 结束写入 → 数据全部写完触发 `finish` → 资源关闭触发 `close`（被 `destroy` 时可能跳过 `finish` 直接 `close`）。
->
-> **Q3：** 为什么生产代码里 `pipeline` 比 `pipe` 更安全？
-> **A3：** 任一环节出错或提前结束时，`pipeline` 会销毁所有流并传播错误，返回的 Promise 能直接 catch；`pipe` 不会。
+**🧠 自测（3 题）**
+
+1. `write()` 返回 `false` 是否意味着数据丢了？
+2. `end`、`finish`、`close` 三个事件的顺序和含义？
+3. 为什么生产代码里 `pipeline` 比 `pipe` 更安全？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 没有丢，只是缓冲超过水位线；数据仍在内部队列里，等 `drain` 后再继续写。
+> 2. 调用 `end()` 结束写入 → 数据全部写完触发 `finish` → 资源关闭触发 `close`（被 `destroy` 时可能跳过 `finish` 直接 `close`）。
+> 3. 任一环节出错或提前结束时，`pipeline` 会销毁所有流并传播错误，返回的 Promise 能直接 catch；`pipe` 不会。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第6章 流/02-Readable可读流|02 Readable 可读流]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第6章 流/04-管道模式与流组合|04 管道模式与流组合]]、[[书籍阅读/NodeJs Design Patterns/第6章 流/05-流上的并发控制|05 流上的并发控制]]
 

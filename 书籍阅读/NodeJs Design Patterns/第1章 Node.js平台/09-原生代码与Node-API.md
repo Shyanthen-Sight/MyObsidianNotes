@@ -196,15 +196,16 @@ console.log(instance.exports.add(1, 2))                // 3
 >
 > 官方出处：[Addons](https://nodejs.org/api/addons.html) ｜ [Node-API](https://nodejs.org/api/n-api.html) ｜ [node-addon-api](https://github.com/nodejs/node-addon-api) ｜ [WebAssembly 全局对象](https://nodejs.org/api/globals.html#webassembly)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** Node-API 解决了早期原生模块的什么痛点？
-> **A1：** 早期扩展依赖 V8 内部 API / NAN，Node 或 V8 升级后必须重编或改代码；Node-API 提供 ABI 稳定的 C 接口，一次编译的 addon 可跨 Node 版本复用。
->
-> **Q2：** 什么时候该选 WebAssembly 而不是 Node-API addon？
-> **A2：** 需要跨平台跑同一份二进制、做纯计算 / 算法加速、或希望浏览器与 Node 复用同一模块时选 Wasm；需要访问硬件、系统调用或复用现成 C/C++ 库时选 Node-API。
->
-> **Q3：** 生产环境为什么通常要提供 prebuilds（预编译二进制）？
-> **A3：** 用户机器和 CI 未必有 C/C++ 编译器和 Python；现场 `node-gyp rebuild` 容易失败且慢，预编译多平台 `.node` 可直接下载使用，源码编译只作为兜底。
+**🧠 自测（3 题）**
+
+1. Node-API 解决了早期原生模块的什么痛点？
+2. 什么时候该选 WebAssembly 而不是 Node-API addon？
+3. 生产环境为什么通常要提供 prebuilds（预编译二进制）？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 早期扩展依赖 V8 内部 API / NAN，Node 或 V8 升级后必须重编或改代码；Node-API 提供 ABI 稳定的 C 接口，一次编译的 addon 可跨 Node 版本复用。
+> 2. 需要跨平台跑同一份二进制、做纯计算 / 算法加速、或希望浏览器与 Node 复用同一模块时选 Wasm；需要访问硬件、系统调用或复用现成 C/C++ 库时选 Node-API。
+> 3. 用户机器和 CI 未必有 C/C++ 编译器和 Python；现场 `node-gyp rebuild` 容易失败且慢，预编译多平台 `.node` 可直接下载使用，源码编译只作为兜底。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/08-Node.js访问操作系统|08 访问操作系统服务]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/05-libuv引擎|05 libuv 引擎]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/10-Node.js与TypeScript|10 TypeScript]] ｜ **延伸**：第 11 章 worker threads
 

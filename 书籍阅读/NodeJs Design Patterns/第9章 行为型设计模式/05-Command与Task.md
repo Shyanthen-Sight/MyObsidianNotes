@@ -106,12 +106,14 @@ class CancellableTask extends EventEmitter {
 >
 > 官方出处：[EventEmitter](https://nodejs.org/api/events.html#class-eventemitter) ｜ [AbortController](https://nodejs.org/api/globals.html#class-abortcontroller)
 
-> [!quote]- 🧠 自测
-> **Q1：** Command 模式与直接调用函数相比的核心收益？
-> **A1：** 请求被物化为对象，可延迟、排队、记录、撤销、序列化发送，且调用发起者与执行细节解耦。
->
-> **Q2：** Node 里 Task 模式最常配合什么使用？为什么？
-> **A2：** 与 EventEmitter 或消息队列配合：任务需要报告进度/结果/错误，并可能被调度到别的进程。
+**🧠 自测（2 题）**
+
+1. Command 模式与直接调用函数相比的核心收益？
+2. Node 里 Task 模式最常配合什么使用？为什么？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 请求被物化为对象，可延迟、排队、记录、撤销、序列化发送，且调用发起者与执行细节解耦。
+> 2. 与 EventEmitter 或消息队列配合：任务需要报告进度/结果/错误，并可能被调度到别的进程。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第9章 行为型设计模式/03-迭代器协议与生成器|04 迭代器协议与生成器]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第4章 回调异步控制流/03-限流并发|03 限流并发]]、[[书籍阅读/NodeJs Design Patterns/第11章 高级配方/03-取消异步操作|03 取消异步操作]]
 

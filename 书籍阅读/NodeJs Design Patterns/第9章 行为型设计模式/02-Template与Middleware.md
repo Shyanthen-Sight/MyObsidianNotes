@@ -122,12 +122,14 @@ app.use((err, req, res, next) => { res.statusCode = 500; res.end(`出错: ${err.
 >
 > 官方出处：[Express: Using middleware](https://expressjs.com/en/guide/using-middleware.html) ｜ [node:http](https://nodejs.org/api/http.html)
 
-> [!quote]- 🧠 自测
-> **Q1：** 模板方法与策略模式的差别？
-> **A1：** 模板方法用继承，父类定骨架、子类填步骤；策略用组合，整体算法由外部替换。
->
-> **Q2：** 中间件里"短路"是什么意思？怎么实现？
-> **A2：** 不在 handler 里调用 `next()`，直接结束响应；后续中间件就不会被执行。
+**🧠 自测（2 题）**
+
+1. 模板方法与策略模式的差别？
+2. 中间件里"短路"是什么意思？怎么实现？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 模板方法用继承，父类定骨架、子类填步骤；策略用组合，整体算法由外部替换。
+> 2. 不在 handler 里调用 `next()`，直接结束响应；后续中间件就不会被执行。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第9章 行为型设计模式/01-Strategy与State|01 Strategy 与 State]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/03-Decorator与ES装饰器|03 Decorator 与 ES 装饰器]]、[[书籍阅读/NodeJs Design Patterns/第9章 行为型设计模式/03-迭代器协议与生成器|04 迭代器协议与生成器]]
 

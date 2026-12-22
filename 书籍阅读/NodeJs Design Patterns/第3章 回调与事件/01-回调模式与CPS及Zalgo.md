@@ -132,15 +132,16 @@ function deferLater(cb, ...args) { setImmediate(() => cb(null, ...args)) }
 >
 > 官方出处：[Understanding process.nextTick()](https://nodejs.org/en/learn/asynchronous-work/understanding-processnexttick) ｜ [queueMicrotask](https://nodejs.org/api/globals.html#queuemicrotaskcallback)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** 什么是 CPS？它和普通回调的区别是什么？
-> **A1：** CPS 把后续逻辑作为函数参数传入，函数用调用该函数代替返回结果；普通回调只是"通知"，不承担传递返回值。CPS 回调可以是同步也可以是异步。
->
-> **Q2：** 为什么"缓存命中同步回调、未命中异步回调"是危险的？
-> **A2：** 调用方在调用之后紧跟的代码能否看到回调产生的效果取决于缓存状态，顺序不可预测，容易出现偶现 bug。
->
-> **Q3：** 把一个函数改成"永远异步回调"，最直接的两行改法是什么？
-> **A3：** 把同步分支的 `cb(...)` 换成 `process.nextTick(cb, ...)` 或 `queueMicrotask(() => cb(...))`。
+**🧠 自测（3 题）**
+
+1. 什么是 CPS？它和普通回调的区别是什么？
+2. 为什么"缓存命中同步回调、未命中异步回调"是危险的？
+3. 把一个函数改成"永远异步回调"，最直接的两行改法是什么？
+
+> [!quote]- 参考答案（点击展开）
+> 1. CPS 把后续逻辑作为函数参数传入，函数用调用该函数代替返回结果；普通回调只是"通知"，不承担传递返回值。CPS 回调可以是同步也可以是异步。
+> 2. 调用方在调用之后紧跟的代码能否看到回调产生的效果取决于缓存状态，顺序不可预测，容易出现偶现 bug。
+> 3. 把同步分支的 `cb(...)` 换成 `process.nextTick(cb, ...)` 或 `queueMicrotask(() => cb(...))`。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 Node.js 运行机制]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/02-Node回调约定|02 Node.js 回调约定]] ｜ **易混**：[[书籍阅读/NodeJs Design Patterns/第4章 回调异步控制流/01-异步挑战与回调纪律|01 异步挑战与回调纪律]]
 

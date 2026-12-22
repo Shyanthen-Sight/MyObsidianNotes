@@ -129,15 +129,16 @@ function withTimeout(promise, ms) {
 >
 > 官方出处：[Process: unhandledRejection](https://nodejs.org/api/process.html#event-unhandledrejection) ｜ [MDN: Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)
 
-> [!quote]- 🧠 自测
-> **Q1：** `resolve` 之后再 `throw` 会怎样？
-> **A1：** 无效。Promise 已经 fulfilled，错误被吞掉（执行器内的异常只有第一次落定前有效）。
->
-> **Q2：** `Promise.all` 与 `Promise.allSettled` 的区别是什么？
-> **A2：** `all` 在任一输入 reject 时立即 reject；`allSettled` 等全部落定并返回每项状态与结果。
->
-> **Q3：** `race` 和 `any` 哪个适合"多镜像站争抢最快成功响应"？
-> **A3：** `any`。`race` 遇到最快的是失败也直接 reject；`any` 会忽略失败，取第一个成功。
+**🧠 自测（3 题）**
+
+1. `resolve` 之后再 `throw` 会怎样？
+2. `Promise.all` 与 `Promise.allSettled` 的区别是什么？
+3. `race` 和 `any` 哪个适合"多镜像站争抢最快成功响应"？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 无效。Promise 已经 fulfilled，错误被吞掉（执行器内的异常只有第一次落定前有效）。
+> 2. `all` 在任一输入 reject 时立即 reject；`allSettled` 等全部落定并返回每项状态与结果。
+> 3. `any`。`race` 遇到最快的是失败也直接 reject；`any` 会忽略失败，取第一个成功。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/05-回调与事件的对比与组合|05 回调与事件的对比与组合]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/02-创建Promise与promisify|02 创建 Promise 与 promisify]]、[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/03-串行并发与限流|03 串行、并发与限流]]
 

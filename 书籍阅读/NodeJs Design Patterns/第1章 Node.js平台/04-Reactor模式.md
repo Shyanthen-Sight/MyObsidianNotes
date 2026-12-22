@@ -206,15 +206,16 @@ unref() 之后没有别的活跃句柄，进程立刻退出，上面那句永远
 >
 > 官方出处：[The Node.js Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) ｜ [timeout.unref()](https://nodejs.org/api/timers.html#timeoutunref) ｜ [Fs: readFile](https://nodejs.org/api/fs.html#fspromisesreadfilepath-options) ｜ [libuv 设计概览](https://docs.libuv.org/en/v1.x/design.html)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** 用两句话把 Reactor 的五个角色串起来。
-> **A1：** 应用向 Event Demultiplexer 提交 I/O 请求并登记 Handler；Demultiplexer 在资源就绪时产事件放入 Event Queue；Event Loop 取出事件、调用对应 Handler，Handler 执行完把控制权交还循环，循环再去等下一批事件。
->
-> **Q2：** 为什么说"提交请求是非阻塞的，但整个循环最终会阻塞"？
-> **A2：** 提交请求时只做登记就立即返回；当所有已就绪事件处理完、队列空了，Event Loop 才阻塞在解复用器的等待调用上，直到有新事件。
->
-> **Q3：** Reactor 与 Proactor 最核心的区别是什么？Node 属于哪一种？
-> **A3：** 谁来做实际 I/O：Reactor 在"就绪"通知后由应用自己读写；Proactor 由系统完成读写后通知应用结果。Node 属于 Reactor（底层 IOCP 的差异被 libuv 屏蔽）。
+**🧠 自测（3 题）**
+
+1. 用两句话把 Reactor 的五个角色串起来。
+2. 为什么说"提交请求是非阻塞的，但整个循环最终会阻塞"？
+3. Reactor 与 Proactor 最核心的区别是什么？Node 属于哪一种？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 应用向 Event Demultiplexer 提交 I/O 请求并登记 Handler；Demultiplexer 在资源就绪时产事件放入 Event Queue；Event Loop 取出事件、调用对应 Handler，Handler 执行完把控制权交还循环，循环再去等下一批事件。
+> 2. 提交请求时只做登记就立即返回；当所有已就绪事件处理完、队列空了，Event Loop 才阻塞在解复用器的等待调用上，直到有新事件。
+> 3. 谁来做实际 I/O：Reactor 在"就绪"通知后由应用自己读写；Proactor 由系统完成读写后通知应用结果。Node 属于 Reactor（底层 IOCP 的差异被 libuv 屏蔽）。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/03-事件多路复用|03 事件解复用]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/02-阻塞IO与非阻塞IO|02 阻塞 I/O 与非阻塞 I/O]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/05-libuv引擎|05 libuv 引擎]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 运行机制]]
 

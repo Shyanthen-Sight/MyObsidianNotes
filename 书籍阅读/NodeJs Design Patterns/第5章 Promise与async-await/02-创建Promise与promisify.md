@@ -113,15 +113,16 @@ const expensiveReport = lazyPromise(() => generateReport())   // 此时什么都
 >
 > 官方出处：[util.promisify](https://nodejs.org/api/util.html#utilpromisifyoriginal)
 
-> [!quote]- 🧠 自测
-> **Q1：** `promisify(fn)` 对 `fn` 有什么要求？不满足时怎么办？
-> **A1：** 回调最后、错误第一、只调用一次；不满足时可用 `util.promisify.custom` 或手动包一层 `new Promise`。
->
-> **Q2：** 为什么"缓存 Promise"不等于"缓存结果"？
-> **A2：** 缓存的是一次已启动的操作；若该 Promise 被 reject，后续所有借用者都拿到同一个失败结果，需要缓存层决定是否删除缓存重试。
->
-> **Q3：** 惰性 Promise 与直接写 `async () => {...}` 的区别？
-> **A3：** 惰性对象可被多次 `then` 且只启动一次、启动延迟到首次订阅；async 函数一调用就立即开始执行。
+**🧠 自测（3 题）**
+
+1. `promisify(fn)` 对 `fn` 有什么要求？不满足时怎么办？
+2. 为什么"缓存 Promise"不等于"缓存结果"？
+3. 惰性 Promise 与直接写 `async () => {...}` 的区别？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 回调最后、错误第一、只调用一次；不满足时可用 `util.promisify.custom` 或手动包一层 `new Promise`。
+> 2. 缓存的是一次已启动的操作；若该 Promise 被 reject，后续所有借用者都拿到同一个失败结果，需要缓存层决定是否删除缓存重试。
+> 3. 惰性对象可被多次 `then` 且只启动一次、启动延迟到首次订阅；async 函数一调用就立即开始执行。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/01-Promise概念与API|01 Promise 概念与 API]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/03-串行并发与限流|03 串行、并发与限流]]、[[书籍阅读/NodeJs Design Patterns/第11章 高级配方/02-请求批处理与缓存|02 请求批处理与缓存]]
 

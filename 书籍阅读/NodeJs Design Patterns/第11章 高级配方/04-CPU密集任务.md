@@ -110,15 +110,16 @@ parentPort.on('message', ({ arr, target }) => {
 >
 > 官方出处：[worker_threads](https://nodejs.org/api/worker_threads.html) ｜ [child_process](https://nodejs.org/api/child_process.html) ｜ [事件循环](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)
 
-> [!quote]- 🧠 自测
-> **Q1：** 为什么一段同步计算会拖慢整个服务？
-> **A1：** Node 的 JS 执行在事件循环的单线程上，同步计算期间循环无法推进，所有 I/O 回调与定时器都得不到执行。
->
-> **Q2：** `worker_threads` 与 `child_process` 怎么选？
-> **A2：** 需要进程内并行、共享内存、频繁大量调用 → worker（配池）；要运行外部程序或需要强隔离（崩溃/依赖冲突）→ 子进程。
->
-> **Q3：** 为什么生产环境不建议"每个请求启一个 Worker"？
-> **A3：** Worker 启动开销与内存占用不低，请求量一大反而拖垮服务；应使用可复用的 worker 池并设队列上限。
+**🧠 自测（3 题）**
+
+1. 为什么一段同步计算会拖慢整个服务？
+2. `worker_threads` 与 `child_process` 怎么选？
+3. 为什么生产环境不建议"每个请求启一个 Worker"？
+
+> [!quote]- 参考答案（点击展开）
+> 1. Node 的 JS 执行在事件循环的单线程上，同步计算期间循环无法推进，所有 I/O 回调与定时器都得不到执行。
+> 2. 需要进程内并行、共享内存、频繁大量调用 → worker（配池）；要运行外部程序或需要强隔离（崩溃/依赖冲突）→ 子进程。
+> 3. Worker 启动开销与内存占用不低，请求量一大反而拖垮服务；应使用可复用的 worker 池并设队列上限。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第11章 高级配方/03-取消异步操作|03 取消异步操作]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 Node.js 运行机制]]、[[书籍阅读/NodeJs Design Patterns/第12章 可扩展性与架构/01-扩展维度与cluster|01 扩展维度与 cluster]]
 

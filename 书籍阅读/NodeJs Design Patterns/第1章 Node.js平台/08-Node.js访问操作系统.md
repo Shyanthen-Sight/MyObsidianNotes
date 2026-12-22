@@ -183,15 +183,16 @@ node --permission --allow-fs-read=./data app.mjs
 >
 > 官方出处：[process](https://nodejs.org/api/process.html) ｜ [fs](https://nodejs.org/api/fs.html) ｜ [net](https://nodejs.org/api/net.html) ｜ [http](https://nodejs.org/api/http.html) ｜ [crypto](https://nodejs.org/api/crypto.html) ｜ [child_process](https://nodejs.org/api/child_process.html) ｜ [Permissions](https://nodejs.org/api/permissions.html)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** 为什么建议在 `import` 核心模块时加 `node:` 前缀？
-> **A1：** 明确指向内置模块，防止 `node_modules` 里同名的第三方包被意外加载；同时也让读代码的人一眼看出这是核心能力。
->
-> **Q2：** `process.env.PORT` 拿到 `3000`，可以直接和数字比较吗？
-> **A2：** 不能直接依赖宽松相等；环境变量值永远是字符串（这里是 `'3000'`）。应显式 `Number(process.env.PORT)` 并校验 `Number.isInteger`。
->
-> **Q3：** `exec('ls ' + dir)` 有什么风险？替代方案是什么？
-> **A3：** 用户可控的 `dir` 会被 shell 解释，可能造成命令注入；应使用 `execFile('ls', [dir])` 或 `spawn` 以参数数组传参，不经过 shell 解析。
+**🧠 自测（3 题）**
+
+1. 为什么建议在 `import` 核心模块时加 `node:` 前缀？
+2. `process.env.PORT` 拿到 `3000`，可以直接和数字比较吗？
+3. `exec('ls ' + dir)` 有什么风险？替代方案是什么？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 明确指向内置模块，防止 `node_modules` 里同名的第三方包被意外加载；同时也让读代码的人一眼看出这是核心能力。
+> 2. 不能直接依赖宽松相等；环境变量值永远是字符串（这里是 `'3000'`）。应显式 `Number(process.env.PORT)` 并校验 `Number.isInteger`。
+> 3. 用户可控的 `dir` 会被 shell 解释，可能造成命令注入；应使用 `execFile('ls', [dir])` 或 `spawn` 以参数数组传参，不经过 shell 解析。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/07-Node.js与现代JavaScript|07 现代 JavaScript]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/02-阻塞IO与非阻塞IO|02 阻塞 I/O 与非阻塞 I/O]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/09-原生代码与Node-API|09 原生代码与 Node-API]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/10-Node.js与TypeScript|10 TypeScript]]
 

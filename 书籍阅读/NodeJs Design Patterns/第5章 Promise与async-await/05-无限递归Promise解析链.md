@@ -96,15 +96,16 @@ setInterval(() => {
 >
 > 官方出处：[事件循环与微任务](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) ｜ [Promise Resolution Procedure](https://tc39.es/ecma262/#sec-promise-resolve-functions)
 
-> [!quote]- 🧠 自测
-> **Q1：** 为什么无限嵌套 thenable 不会栈溢出？
-> **A1：** 解析过程由微任务驱动、每步返回后继续，不是在一条同步调用栈里无限递归；所以表现为微任务队列不断增长、事件循环被饿死。
->
-> **Q2：** 与 Promise 解析自身的 `TypeError` 有何不同？
-> **A2：** 规范专门拦截"解析结果就是它自己"这种环并抛错；而无尽 thenable 每次都产出新对象，构不成"自环"，于是合法地无限继续。
->
-> **Q3：** 为什么这种故障难以被 `unhandledRejection` 发现？怎么发现？
-> **A3：** 它一直 pending，没有 rejection 事件；靠事件循环延迟监控/CPU 观察等外部探针发现。
+**🧠 自测（3 题）**
+
+1. 为什么无限嵌套 thenable 不会栈溢出？
+2. 与 Promise 解析自身的 `TypeError` 有何不同？
+3. 为什么这种故障难以被 `unhandledRejection` 发现？怎么发现？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 解析过程由微任务驱动、每步返回后继续，不是在一条同步调用栈里无限递归；所以表现为微任务队列不断增长、事件循环被饿死。
+> 2. 规范专门拦截"解析结果就是它自己"这种环并抛错；而无尽 thenable 每次都产出新对象，构不成"自环"，于是合法地无限继续。
+> 3. 它一直 pending，没有 rejection 事件；靠事件循环延迟监控/CPU 观察等外部探针发现。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/01-Promise概念与API|01 Promise 概念与 API]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 Node.js 运行机制]]、[[书籍阅读/NodeJs Design Patterns/第5章 Promise与async-await/03-串行并发与限流|03 串行、并发与限流]]
 

@@ -174,15 +174,16 @@ console.log(inc()) // 1
 >
 > 官方出处：[Node.js Releases](https://nodejs.org/en/about/previous-releases) ｜ [Packages: engines](https://nodejs.org/api/packages.html#engines) ｜ [process.versions](https://nodejs.org/api/process.html#processversions) ｜ [Modules: CommonJS](https://nodejs.org/api/modules.html) ｜ [Modules: ECMAScript](https://nodejs.org/api/esm.html)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** 为什么浏览器里经常需要 Babel，而 Node 应用通常不需要？
-> **A1：** 浏览器要兼容未知的用户设备与旧浏览器，需要用转译器把新语法降级、用 polyfill 补缺失 API；Node 应用运行在已知的运行时版本上，V8 随 Node 发布，新语法基本可直接用。
->
-> **Q2：** 转译器和 polyfill 的区别是什么？
-> **A2：** 转译器做"语法转换"（如把 ES2025 写成 ES5、把 TS 编译成 JS）；polyfill 做"能力补齐"（给旧环境补上缺失的内置对象或方法）。语法层的新特性往往无法靠 polyfill 补齐。
->
-> **Q3：** 你写了一个 npm 库，为什么要在 `engines` 里声明 Node 版本？
-> **A3：** 库的使用者可能跑在较老的 Node 上；声明 `engines` 能让包管理器在安装时给出警告（或配合 `engine-strict` 直接拒绝），避免用户装上之后才遇到运行时错误。
+**🧠 自测（3 题）**
+
+1. 为什么浏览器里经常需要 Babel，而 Node 应用通常不需要？
+2. 转译器和 polyfill 的区别是什么？
+3. 你写了一个 npm 库，为什么要在 `engines` 里声明 Node 版本？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 浏览器要兼容未知的用户设备与旧浏览器，需要用转译器把新语法降级、用 polyfill 补缺失 API；Node 应用运行在已知的运行时版本上，V8 随 Node 发布，新语法基本可直接用。
+> 2. 转译器做"语法转换"（如把 ES2025 写成 ES5、把 TS 编译成 JS）；polyfill 做"能力补齐"（给旧环境补上缺失的内置对象或方法）。语法层的新特性往往无法靠 polyfill 补齐。
+> 3. 库的使用者可能跑在较老的 Node 上；声明 `engines` 能让包管理器在安装时给出警告（或配合 `engine-strict` 直接拒绝），避免用户装上之后才遇到运行时错误。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/01-Node.js设计哲学|01 Node.js 设计哲学]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 运行机制]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/08-Node.js访问操作系统|08 访问操作系统服务]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/10-Node.js与TypeScript|10 TypeScript]]
 

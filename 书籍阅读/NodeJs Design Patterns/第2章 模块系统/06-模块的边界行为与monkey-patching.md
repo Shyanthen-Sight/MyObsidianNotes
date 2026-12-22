@@ -128,15 +128,16 @@ import loggerDefault from './logger.js'
 >
 > 官方出处：[Module namespace exotic object](https://tc39.es/ecma262/#sec-module-namespace-exotic-objects) ｜ [--import](https://nodejs.org/api/cli.html#--importmodule)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** 为什么 `ns.log = fn` 在 ESM 里报错，但 `loggerDefault.log = fn` 可以？
-> **A1：** `ns` 是模块命名空间对象，规范规定其属性不可写；`loggerDefault` 只是被导出的普通对象，改它内部属性不受限。
->
-> **Q2：** 为什么 monkey patch 会破坏 TypeScript 的类型安全？
-> **A2：** 类型检查只在编译期依据声明文件，运行时对象被替换成不兼容实现后，编译器无从得知，仍按旧签名放行调用。
->
-> **Q3：** 想让补丁在业务代码前生效，除了调整 import 顺序还有什么可靠做法？
-> **A3：** 用 `node --import ./fix.js app.js`（或 `--require`）在加载入口前预加载补丁模块。
+**🧠 自测（3 题）**
+
+1. 为什么 `ns.log = fn` 在 ESM 里报错，但 `loggerDefault.log = fn` 可以？
+2. 为什么 monkey patch 会破坏 TypeScript 的类型安全？
+3. 想让补丁在业务代码前生效，除了调整 import 顺序还有什么可靠做法？
+
+> [!quote]- 参考答案（点击展开）
+> 1. `ns` 是模块命名空间对象，规范规定其属性不可写；`loggerDefault` 只是被导出的普通对象，改它内部属性不受限。
+> 2. 类型检查只在编译期依据声明文件，运行时对象被替换成不兼容实现后，编译器无从得知，仍按旧签名放行调用。
+> 3. 用 `node --import ./fix.js app.js`（或 `--require`）在加载入口前预加载补丁模块。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/03-ESM解析与三阶段加载|03 ESM 解析与三阶段加载]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/05-ESM与CJS的差异及互操作|05 ESM 与 CJS 的差异及互操作]]、[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/01-Proxy模式与实现技术|01 Proxy 模式与实现技术]] ｜ **易混**：[[书籍阅读/NodeJs Design Patterns/第7章 创建型设计模式/04-依赖注入DI|04 依赖注入 DI]]
 

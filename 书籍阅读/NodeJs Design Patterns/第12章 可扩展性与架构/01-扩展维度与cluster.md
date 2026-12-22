@@ -80,12 +80,14 @@ if (cluster.isPrimary) {
 >
 > 官方出处：[cluster](https://nodejs.org/api/cluster.html) ｜ [os.availableParallelism](https://nodejs.org/api/os.html#osavailableparallelism)
 
-> [!quote]- 🧠 自测
-> **Q1：** Scale Cube 三个轴分别是什么？
-> **A1：** X 水平复制、Y 功能拆分、Z 数据分片。
->
-> **Q2：** cluster 的 worker 为什么能共享同一个端口？
-> **A2：** 主进程监听端口并把连接分派给 worker，或在支持的系统上用 `SO_REUSEPORT` 让内核在多个监听套接字间分发。
+**🧠 自测（2 题）**
+
+1. Scale Cube 三个轴分别是什么？
+2. cluster 的 worker 为什么能共享同一个端口？
+
+> [!quote]- 参考答案（点击展开）
+> 1. X 水平复制、Y 功能拆分、Z 数据分片。
+> 2. 主进程监听端口并把连接分派给 worker，或在支持的系统上用 `SO_REUSEPORT` 让内核在多个监听套接字间分发。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第11章 高级配方/04-CPU密集任务|04 CPU 密集任务]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第12章 可扩展性与架构/02-负载均衡与粘性会话|02 负载均衡与粘性会话]]、[[书籍阅读/NodeJs Design Patterns/第12章 可扩展性与架构/03-动态扩展与容器化|03 动态扩展与容器化]]
 

@@ -115,12 +115,14 @@ class Task2 {
 >
 > 官方出处：[EventEmitter](https://nodejs.org/api/events.html#class-eventemitter) ｜ [Error events](https://nodejs.org/api/events.html#error-events)
 
-> [!quote]- 🧠 自测
-> **Q1：** 为什么 `emit('error', err)` 没监听会崩，而其他事件不会？
-> **A1：** 因为 `error` 被特殊约定为"未处理即致命"，`emit` 在找不到监听器时直接抛出该错误。
->
-> **Q2：** 让类的实例可被监听，继承与组合如何取舍？
-> **A2：** 继承写法少代码，但会暴露整套 EventEmitter API；组合可只暴露必需方法，边界更小、更好替换。
+**🧠 自测（2 题）**
+
+1. 为什么 `emit('error', err)` 没监听会崩，而其他事件不会？
+2. 让类的实例可被监听，继承与组合如何取舍？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 因为 `error` 被特殊约定为"未处理即致命"，`emit` 在找不到监听器时直接抛出该错误。
+> 2. 继承写法少代码，但会暴露整套 EventEmitter API；组合可只暴露必需方法，边界更小、更好替换。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/01-回调模式与CPS及Zalgo|01 回调模式、CPS 与 Zalgo]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/04-EventEmitter进阶|04 EventEmitter 进阶]] ｜ **跨书**：[[书籍阅读/Understanding JavaScript Promise/第1章 Promise基础/01-Promise基础|Promise 基础]]
 

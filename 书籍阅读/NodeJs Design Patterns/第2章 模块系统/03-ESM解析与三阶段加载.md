@@ -144,15 +144,16 @@ export const pool = createPool()
 >
 > 官方出处：[Loading phases](https://nodejs.org/api/esm.html#loading-phases) ｜ [Top-level await](https://nodejs.org/api/esm.html#top-level-await)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** ESM 的实例化阶段为什么不需要执行模块代码？
-> **A1：** 因为导出名与导入名在语法上已确定，引擎只需为各模块建环境并把导入指向导出的绑定（同一内存地址），赋值留给求值阶段。
->
-> **Q2：** 循环依赖中，什么时候会抛 `Cannot access 'x' before initialization`？
-> **A2：** 当模块 A 尚未求值完成（绑定处于 TDZ），而先求值的模块 B 在顶层就读取了这个导入绑定时；改为在函数内访问即可避免。
->
-> **Q3：** 为什么 CJS 的 `require()` 不能同步加载一个带顶层 `await` 的 ESM？
-> **A3：** `require` 是同步函数不能挂起，而顶层 await 会让模块求值变成异步，只能 `ERR_REQUIRE_ASYNC_MODULE`；应改用 `await import()`。
+**🧠 自测（3 题）**
+
+1. ESM 的实例化阶段为什么不需要执行模块代码？
+2. 循环依赖中，什么时候会抛 `Cannot access 'x' before initialization`？
+3. 为什么 CJS 的 `require()` 不能同步加载一个带顶层 `await` 的 ESM？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 因为导出名与导入名在语法上已确定，引擎只需为各模块建环境并把导入指向导出的绑定（同一内存地址），赋值留给求值阶段。
+> 2. 当模块 A 尚未求值完成（绑定处于 TDZ），而先求值的模块 B 在顶层就读取了这个导入绑定时；改为在函数内访问即可避免。
+> 3. `require` 是同步函数不能挂起，而顶层 await 会让模块求值变成异步，只能 `ERR_REQUIRE_ASYNC_MODULE`；应改用 `await import()`。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/02-ESM语法与模块标识符|02 ESM 语法与模块标识符]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/04-CommonJS机制|04 CommonJS 机制]]、[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/06-模块的边界行为与monkey-patching|06 边界行为与 monkey-patching]]
 

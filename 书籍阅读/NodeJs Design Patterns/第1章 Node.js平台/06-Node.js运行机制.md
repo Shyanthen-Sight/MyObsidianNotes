@@ -171,15 +171,16 @@ function tick() { setImmediate(tick) }   // 会让 CPU 一直忙，但不会独�
 >
 > 官方出处：[The Node.js Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) ｜ [process.nextTick()](https://nodejs.org/api/process.html#processnexttickcallback-args) ｜ [setImmediate()](https://nodejs.org/api/timers.html#setimmediatecallback-args) ｜ [queueMicrotask()](https://nodejs.org/api/globals.html#queuemicrotaskcallback)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** 组成 Node 的"完整配方"里，除了 libuv 还有哪三样？各管什么？
-> **A1：** V8 执行 JS 并管理内存；C++ Bindings 把 libuv 等底层能力包装暴露给 JS；核心 JS 库（`node:fs`、`node:http`…）实现高层 API。libuv 负责事件循环、I/O 与线程池。
->
-> **Q2：** `setTimeout(fn, 0)`、`setImmediate`、`Promise.then`、`process.nextTick` 的先后怎么判断？
-> **A2：** 同步代码最先；随后是 nextTick 队列、再是 Promise 微任务；`setImmediate` 在 check 阶段、`setTimeout` 在 timers 阶段。放在 I/O 回调里时 check 紧接 poll，所以 `setImmediate` 先于 `setTimeout`；在主模块中两者顺序不确定。
->
-> **Q3：** Node 是单线程的，为什么 `fs.readFile` 没堵住我的代码？
-> **A3：** "单线程"指 JS 执行与事件循环在主线程；文件操作被 libuv 交给线程池（默认 4 线程）执行，完成后结果回到事件循环排队，由回调在 poll 阶段处理。
+**🧠 自测（3 题）**
+
+1. 组成 Node 的"完整配方"里，除了 libuv 还有哪三样？各管什么？
+2. `setTimeout(fn, 0)`、`setImmediate`、`Promise.then`、`process.nextTick` 的先后怎么判断？
+3. Node 是单线程的，为什么 `fs.readFile` 没堵住我的代码？
+
+> [!quote]- 参考答案（点击展开）
+> 1. V8 执行 JS 并管理内存；C++ Bindings 把 libuv 等底层能力包装暴露给 JS；核心 JS 库（`node:fs`、`node:http`…）实现高层 API。libuv 负责事件循环、I/O 与线程池。
+> 2. 同步代码最先；随后是 nextTick 队列、再是 Promise 微任务；`setImmediate` 在 check 阶段、`setTimeout` 在 timers 阶段。放在 I/O 回调里时 check 紧接 poll，所以 `setImmediate` 先于 `setTimeout`；在主模块中两者顺序不确定。
+> 3. "单线程"指 JS 执行与事件循环在主线程；文件操作被 libuv 交给线程池（默认 4 线程）执行，完成后结果回到事件循环排队，由回调在 poll 阶段处理。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/04-Reactor模式|04 Reactor 模式]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/05-libuv引擎|05 libuv 引擎]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/02-阻塞IO与非阻塞IO|02 阻塞 I/O 与非阻塞 I/O]] ｜ **延伸**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/07-Node.js与现代JavaScript|07 现代 JavaScript]]
 

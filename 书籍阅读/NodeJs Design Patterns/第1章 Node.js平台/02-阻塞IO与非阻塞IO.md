@@ -174,15 +174,16 @@ clearInterval(probe)
 >
 > 官方出处：[不要阻塞事件循环](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop) ｜ [fs 同步 API](https://nodejs.org/api/fs.html#synchronous-api) ｜ [UV_THREADPOOL_SIZE](https://nodejs.org/api/cli.html#uv_threadpool_sizesize) ｜ [crypto.pbkdf2](https://nodejs.org/api/crypto.html#cryptopbkdf2password-salt-iterations-keylen-digest-callback)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** 为什么说"阻塞 I/O 的服务器一个线程只能处理一个连接"？
-> **A1：** 线程一旦发起阻塞读，就要等这次 I/O 完成才能继续执行代码，期间别的 socket 的读写和回调都无法被处理；想并发只能给每个连接另开线程/进程。
->
-> **Q2：** 非阻塞 I/O + 轮询已经能单线程处理多连接了，为什么还说它不好？
-> **A2：** 轮询要不断遍历所有资源问"好了没"，绝大多数资源都没就绪，CPU 时间被大量浪费；而且连接数越多空转越严重。
->
-> **Q3：** 在请求处理函数里调用 `readFileSync`，会对其他请求造成什么影响？
-> **A3：** 阻塞期间整个事件循环停转：新连接、定时器、其他已就绪的 I/O 回调全部无法执行，表现为所有请求延迟飙升甚至超时；应改用异步 API 或流。
+**🧠 自测（3 题）**
+
+1. 为什么说"阻塞 I/O 的服务器一个线程只能处理一个连接"？
+2. 非阻塞 I/O + 轮询已经能单线程处理多连接了，为什么还说它不好？
+3. 在请求处理函数里调用 `readFileSync`，会对其他请求造成什么影响？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 线程一旦发起阻塞读，就要等这次 I/O 完成才能继续执行代码，期间别的 socket 的读写和回调都无法被处理；想并发只能给每个连接另开线程/进程。
+> 2. 轮询要不断遍历所有资源问"好了没"，绝大多数资源都没就绪，CPU 时间被大量浪费；而且连接数越多空转越严重。
+> 3. 阻塞期间整个事件循环停转：新连接、定时器、其他已就绪的 I/O 回调全部无法执行，表现为所有请求延迟飙升甚至超时；应改用异步 API 或流。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/01-Node.js设计哲学|01 设计哲学]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/03-事件多路复用|03 事件解复用]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/05-libuv引擎|05 libuv 引擎]] ｜ **延伸**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 运行机制]]
 

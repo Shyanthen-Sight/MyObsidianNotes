@@ -110,12 +110,14 @@ const Confirmed = {
 >
 > 官方出处：[MDN: Object-oriented JavaScript](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Object-oriented_programming)
 
-> [!quote]- 🧠 自测
-> **Q1：** Strategy 与 State 都"委托给另一个对象"，差别在哪？
-> **A1：** Strategy 由外部选择用哪个算法，策略之间不认识彼此；State 由当前状态驱动转移，状态之间构成迁移图。
->
-> **Q2：** 用表驱动替代状态类时，表长什么样？
-> **A2：** 形如 `{ 当前状态: { 事件: 下一状态或处理函数 } }`，收到事件时查表执行并更新状态，非法组合查不到即报错。
+**🧠 自测（2 题）**
+
+1. Strategy 与 State 都"委托给另一个对象"，差别在哪？
+2. 用表驱动替代状态类时，表长什么样？
+
+> [!quote]- 参考答案（点击展开）
+> 1. Strategy 由外部选择用哪个算法，策略之间不认识彼此；State 由当前状态驱动转移，状态之间构成迁移图。
+> 2. 形如 `{ 当前状态: { 事件: 下一状态或处理函数 } }`，收到事件时查表执行并更新状态，非法组合查不到即报错。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第7章 创建型设计模式/01-工厂与建造者|01 工厂与建造者]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第9章 行为型设计模式/02-Template与Middleware|02 Template 与 Middleware]] ｜ **跨书**：[[书籍阅读/NodeJs Design Patterns/第11章 高级配方/03-取消异步操作|03 取消异步操作]]
 

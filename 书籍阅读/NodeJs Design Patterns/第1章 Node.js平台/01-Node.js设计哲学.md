@@ -191,15 +191,16 @@ Luciano 用 Node 写的第一个项目是"并发下载整个 Flickr 相册"的 C
 >
 > 官方出处：[node:test](https://nodejs.org/api/test.html) ｜ [util.parseArgs](https://nodejs.org/api/util.html#utilparseargs) ｜ [fs.glob](https://nodejs.org/api/fs.html#fsglob) ｜ [WebSocket](https://nodejs.org/api/globals.html#websocket) ｜ [fetch](https://nodejs.org/api/globals.html#fetch)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** 为什么"小核心"在近几年反而放宽了？举出两个被收进核心的能力。
-> **A1：** 社区希望少装第三方包；很多通用接口已成熟稳定，放进核心成本低、收益大。例：`node:test`、`fetch`、`WebSocket`、`fs.glob`、`util.parseArgs`。
->
-> **Q2：** "小接口"为什么强调"供使用，不供扩展"？用函数导出相比类导出有哪些好处？
-> **A2：** 暴露的内部越少，语义越清晰、越难被误用，库也更好维护。函数是唯一入口，配合闭包可隐藏状态，无需 `this` / `new`，调用者不必理解对象生命周期。
->
-> **Q3：** "worse is better"是不是鼓励写烂代码？
-> **A3：** 不是。它说的是**实现简单优先于接口完美**：先交付可运行、复杂度可控的方案，再在真实反馈中演化，而不是前期投入巨大去追求理论上的完美抽象。
+**🧠 自测（3 题）**
+
+1. 为什么"小核心"在近几年反而放宽了？举出两个被收进核心的能力。
+2. "小接口"为什么强调"供使用，不供扩展"？用函数导出相比类导出有哪些好处？
+3. "worse is better"是不是鼓励写烂代码？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 社区希望少装第三方包；很多通用接口已成熟稳定，放进核心成本低、收益大。例：`node:test`、`fetch`、`WebSocket`、`fs.glob`、`util.parseArgs`。
+> 2. 暴露的内部越少，语义越清晰、越难被误用，库也更好维护。函数是唯一入口，配合闭包可隐藏状态，无需 `this` / `new`，调用者不必理解对象生命周期。
+> 3. 不是。它说的是**实现简单优先于接口完美**：先交付可运行、复杂度可控的方案，再在真实反馈中演化，而不是前期投入巨大去追求理论上的完美抽象。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/00-第1章导读|本章导读]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/02-阻塞IO与非阻塞IO|02 阻塞 I/O 与非阻塞 I/O]] ｜ **延伸**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/07-Node.js与现代JavaScript|07 现代 JavaScript]]
 

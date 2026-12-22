@@ -107,15 +107,16 @@ function deepObservable(obj, onChange) {
 >
 > 官方出处：[node:events](https://nodejs.org/api/events.html) ｜ [MDN: Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)
 
-> [!quote]- 🧠 自测
-> **Q1：** 为什么在 `set` 里要比较 `prev !== value`？
-> **A1：** 赋相同的值不应视为变化，否则会触发无意义的重渲染/通知风暴。
->
-> **Q2：** 深层对象怎么观察？为什么用 `WeakMap`？
-> **A2：** 在 `get` 返回子对象时顺带包装；`WeakMap` 缓存已包装对象，避免同一对象被多次代理，并允许垃圾回收。
->
-> **Q3：** 为什么数组 `push` 可能触发两次变化通知？
-> **A3：** `push` 先设置索引元素（触发一次 `set`），再更新 `length`（再触发一次）。
+**🧠 自测（3 题）**
+
+1. 为什么在 `set` 里要比较 `prev !== value`？
+2. 深层对象怎么观察？为什么用 `WeakMap`？
+3. 为什么数组 `push` 可能触发两次变化通知？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 赋相同的值不应视为变化，否则会触发无意义的重渲染/通知风暴。
+> 2. 在 `get` 返回子对象时顺带包装；`WeakMap` 缓存已包装对象，避免同一对象被多次代理，并允许垃圾回收。
+> 3. `push` 先设置索引元素（触发一次 `set`），再更新 `length`（再触发一次）。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/01-Proxy模式与实现技术|01 Proxy 模式与实现技术]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第3章 回调与事件/03-EventEmitter基础与错误传播|03 EventEmitter 基础与错误传播]]
 

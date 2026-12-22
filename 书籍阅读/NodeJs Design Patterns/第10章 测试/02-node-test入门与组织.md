@@ -109,12 +109,14 @@ for (const [input, expected] of cases) {
 >
 > 官方出处：[node:test](https://nodejs.org/api/test.html) ｜ [Test runner execution model](https://nodejs.org/api/test.html#test-runner-execution-model)
 
-> [!quote]- 🧠 自测
-> **Q1：** 运行器如何"发现"测试文件？
-> **A1：** `node --test` 按命名与目录约定自动匹配（`*.test.js`、`test/**` 等），也可显式传入文件或通配符。
->
-> **Q2：** `describe` 的钩子执行顺序？
-> **A2：** 进入套件前执行一次 `before`，每个用例前 `beforeEach`，用例后 `afterEach`，套件结束后 `after`。
+**🧠 自测（2 题）**
+
+1. 运行器如何"发现"测试文件？
+2. `describe` 的钩子执行顺序？
+
+> [!quote]- 参考答案（点击展开）
+> 1. `node --test` 按命名与目录约定自动匹配（`*.test.js`、`test/**` 等），也可显式传入文件或通配符。
+> 2. 进入套件前执行一次 `before`，每个用例前 `beforeEach`，用例后 `afterEach`，套件结束后 `after`。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第10章 测试/01-测试基础与测试金字塔|01 测试基础与测试金字塔]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第10章 测试/03-异步测试与Mock|03 异步测试与 Mock]]
 

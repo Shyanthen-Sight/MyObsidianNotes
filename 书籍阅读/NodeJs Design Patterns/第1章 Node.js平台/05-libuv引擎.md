@@ -174,15 +174,16 @@ Reactor 模式在 Node 中落地（请求 + 回调 handler）
 >
 > 官方出处：[UV_THREADPOOL_SIZE](https://nodejs.org/api/cli.html#uv_threadpool_sizesize) ｜ [The Node.js Event Loop](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick) ｜ [libuv Design Overview](https://docs.libuv.org/en/v1.x/design.html) ｜ [libuv File System](https://docs.libuv.org/en/v1.x/fs.html)
 
-> [!quote]- 🧠 自测 3 题（点击展开答案）
-> **Q1：** libuv 的两大核心职责是什么？
-> **A1：** ① 统一抽象各操作系统的解复用接口与非阻塞行为，提供跨平台事件循环；② 在事件循环之外提供线程池，承接文件 I/O、DNS 查询、加解密、压缩等需要阻塞或耗 CPU 的操作。
->
-> **Q2：** 为什么 `fs.readFile` 是异步的，却在 Unix 上仍用到了线程？那它还会阻塞事件循环吗？
-> **A2：** Unix 的常规文件不支持真正的非阻塞读，libuv 只能把阻塞的文件操作交给线程池处理；只要线程池有空位，主线程事件循环不会被阻塞，但线程池满了之后新任务会排队。
->
-> **Q3：** `UV_THREADPOOL_SIZE=8` 一定能让 CPU 密集任务快一倍吗？
-> **A3：** 不一定。线程池只对阻塞型等待有效；纯 CPU 计算超过核数后只会互相争抢，还增加上下文切换开销，通常保持默认或接近核数即可。
+**🧠 自测（3 题）**
+
+1. libuv 的两大核心职责是什么？
+2. 为什么 `fs.readFile` 是异步的，却在 Unix 上仍用到了线程？那它还会阻塞事件循环吗？
+3. `UV_THREADPOOL_SIZE=8` 一定能让 CPU 密集任务快一倍吗？
+
+> [!quote]- 参考答案（点击展开）
+> 1. ① 统一抽象各操作系统的解复用接口与非阻塞行为，提供跨平台事件循环；② 在事件循环之外提供线程池，承接文件 I/O、DNS 查询、加解密、压缩等需要阻塞或耗 CPU 的操作。
+> 2. Unix 的常规文件不支持真正的非阻塞读，libuv 只能把阻塞的文件操作交给线程池处理；只要线程池有空位，主线程事件循环不会被阻塞，但线程池满了之后新任务会排队。
+> 3. 不一定。线程池只对阻塞型等待有效；纯 CPU 计算超过核数后只会互相争抢，还增加上下文切换开销，通常保持默认或接近核数即可。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/03-事件多路复用|03 事件解复用]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/04-Reactor模式|04 Reactor 模式]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 运行机制]]、[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/02-阻塞IO与非阻塞IO|02 阻塞 I/O 与非阻塞 I/O]]
 

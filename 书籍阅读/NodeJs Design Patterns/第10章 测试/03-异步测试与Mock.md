@@ -109,15 +109,16 @@ assert.equal(expiresIn(clock, 500), 500)      // 纯逻辑测试，不需要真�
 >
 > 官方出处：[Mocking](https://nodejs.org/api/test.html#mocking) ｜ [assert.rejects](https://nodejs.org/api/assert.html#assertrejectsasyncfn-error-message)
 
-> [!quote]- 🧠 自测
-> **Q1：** 为什么 `assert.rejects` 前面一定要 `await`？
-> **A1：** 不 await 时断言还没完成测试就结束，运行器认为通过，导致"假绿"。
->
-> **Q2：** 什么情况下该用真实依赖而不是 mock？
-> **A2：** 当被依赖方的真实行为是你要验证的重点（SQL、路由、序列化、事务）时，应做集成测试用真实数据库或容器。
->
-> **Q3：** `mock.timers` 解决了什么问题？
-> **A3：** 让时间可控可加速，测试超时/重试/定时逻辑无需真实等待，且结果确定。
+**🧠 自测（3 题）**
+
+1. 为什么 `assert.rejects` 前面一定要 `await`？
+2. 什么情况下该用真实依赖而不是 mock？
+3. `mock.timers` 解决了什么问题？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 不 await 时断言还没完成测试就结束，运行器认为通过，导致"假绿"。
+> 2. 当被依赖方的真实行为是你要验证的重点（SQL、路由、序列化、事务）时，应做集成测试用真实数据库或容器。
+> 3. 让时间可控可加速，测试超时/重试/定时逻辑无需真实等待，且结果确定。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第10章 测试/02-node-test入门与组织|02 node:test 入门与组织]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第7章 创建型设计模式/04-依赖注入DI|04 依赖注入 DI]]、[[书籍阅读/NodeJs Design Patterns/第10章 测试/04-集成测试与E2E|04 集成测试与 E2E]]
 

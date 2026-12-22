@@ -132,12 +132,14 @@ ch.consume(queue, async (msg) => {
 >
 > 官方出处：[Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) ｜ [RabbitMQ: Remote procedure call (RPC)](https://www.rabbitmq.com/tutorials/tutorial-six-javascript) ｜ [crypto.randomUUID](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions)
 
-> [!quote]- 🧠 自测
-> **Q1：** Redis Streams 的消费者组相比 Pub/Sub 多了什么？
-> **A1：** 持久化 + 组内分工 + 确认与待处理列表（PEL），支持重放与失败重认领；Pub/Sub 即发即忘没有这些。
->
-> **Q2：** 请求/应答中 `correlationId` 与 `replyTo` 各解决什么？
-> **A2：** `correlationId` 把响应与请求一一对应（尤其在共享回复队列时）；`replyTo` 告诉服务端把结果发到哪里（通常是请求方的临时独占队列）。
+**🧠 自测（2 题）**
+
+1. Redis Streams 的消费者组相比 Pub/Sub 多了什么？
+2. 请求/应答中 `correlationId` 与 `replyTo` 各解决什么？
+
+> [!quote]- 参考答案（点击展开）
+> 1. 持久化 + 组内分工 + 确认与待处理列表（PEL），支持重放与失败重认领；Pub/Sub 即发即忘没有这些。
+> 2. `correlationId` 把响应与请求一一对应（尤其在共享回复队列时）；`replyTo` 告诉服务端把结果发到哪里（通常是请求方的临时独占队列）。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第13章 消息与集成模式/04-可靠投递与任务管道|04 可靠投递与任务管道]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第12章 可扩展性与架构/04-单体微服务与集成模式|04 单体、微服务与集成模式]] ｜ **回看**：[[书籍阅读/NodeJs Design Patterns/第13章 消息与集成模式/01-消息基础与单向通信|01 消息基础与单向通信]]
 

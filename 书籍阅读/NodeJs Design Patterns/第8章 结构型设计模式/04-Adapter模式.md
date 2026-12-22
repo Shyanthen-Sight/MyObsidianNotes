@@ -98,12 +98,14 @@ export function createKeyValueStore(cfg) {
 >
 > 官方出处：[util.promisify](https://nodejs.org/api/util.html#utilpromisifyoriginal)
 
-> [!quote]- 🧠 自测
-> **Q1：** 用一句话区分 Adapter 与 Proxy。
-> **A1：** Adapter 改变接口使之可用，Proxy 保持接口一致但控制访问。
->
-> **Q2：** 为什么"回调式老库 → Promise"也算 Adapter？
-> **A2：** 它把一种调用约定（error-first 回调）翻译成另一种（Promise/await），未改动被适配方，调用方接口因此统一。
+**🧠 自测（2 题）**
+
+1. 用一句话区分 Adapter 与 Proxy。
+2. 为什么"回调式老库 → Promise"也算 Adapter？
+
+> [!quote]- 参考答案（点击展开）
+> 1. Adapter 改变接口使之可用，Proxy 保持接口一致但控制访问。
+> 2. 它把一种调用约定（error-first 回调）翻译成另一种（Promise/await），未改动被适配方，调用方接口因此统一。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第8章 结构型设计模式/03-Decorator与ES装饰器|03 Decorator 与 ES 装饰器]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第7章 创建型设计模式/01-工厂与建造者|01 工厂与建造者]]、[[书籍阅读/NodeJs Design Patterns/第7章 创建型设计模式/04-依赖注入DI|04 依赖注入 DI]]
 

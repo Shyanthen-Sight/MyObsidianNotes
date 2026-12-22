@@ -135,15 +135,16 @@ Node 自带类型剥离（第 1 章 [[书籍阅读/NodeJs Design Patterns/第1�
 >
 > 官方出处：[TypeScript: Running TypeScript with Node.js](https://nodejs.org/api/typescript.html) ｜ [TS: moduleResolution](https://www.typescriptlang.org/tsconfig/#moduleResolution)
 
-> [!quote]- 🧠 自测 3 题
-> **Q1：** 为什么 `module` 与 `moduleResolution` 要一起设成 `nodenext`？
-> **A1：** `module` 决定产物格式与如何理解 ESM/CJS，`moduleResolution` 决定找文件与类型的规则；只有同为 nodenext 才与 Node 的实际解析、`exports` 条件、扩展名要求完全一致。
->
-> **Q2：** `import type` 和普通 `import` 在编译后有什么差别？为什么推荐 `verbatimModuleSyntax`？
-> **A2：** `import type` 一定被擦除，普通 import 会保留；开启后 TS 不会偷偷改写或删掉 import，输出与源码一一对应，避免"看起来导入了、产物里没了"。
->
-> **Q3：** 什么情况下可以不用 `tsc` 编译而直接跑 TS？
-> **A3：** 只使用可擦除语法、不需要 `tsconfig` 路径别名、不发布产物的场景；类型检查仍需 `tsc --noEmit` 在 CI 中把关。
+**🧠 自测（3 题）**
+
+1. 为什么 `module` 与 `moduleResolution` 要一起设成 `nodenext`？
+2. `import type` 和普通 `import` 在编译后有什么差别？为什么推荐 `verbatimModuleSyntax`？
+3. 什么情况下可以不用 `tsc` 编译而直接跑 TS？
+
+> [!quote]- 参考答案（点击展开）
+> 1. `module` 决定产物格式与如何理解 ESM/CJS，`moduleResolution` 决定找文件与类型的规则；只有同为 nodenext 才与 Node 的实际解析、`exports` 条件、扩展名要求完全一致。
+> 2. `import type` 一定被擦除，普通 import 会保留；开启后 TS 不会偷偷改写或删掉 import，输出与源码一一对应，避免"看起来导入了、产物里没了"。
+> 3. 只使用可擦除语法、不需要 `tsconfig` 路径别名、不发布产物的场景；类型检查仍需 `tsc --noEmit` 在 CI 中把关。
 
 🔗 **前置**：[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/05-ESM与CJS的差异及互操作|05 ESM 与 CJS 的差异及互操作]] ｜ **相关**：[[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/10-Node.js与TypeScript|10 Node.js 与 TypeScript]]、[[书籍阅读/NodeJs Design Patterns/第2章 模块系统/02-ESM语法与模块标识符|02 ESM 语法与模块标识符]]
 
