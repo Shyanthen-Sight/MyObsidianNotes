@@ -64,10 +64,37 @@
           "role": "assistant",
           "content": "`nc` 是 **netcat** 的简称，一个命令行网络工具（号称\"网络瑞士军刀\"），这里被当作**最简 TCP 客户端**使用。\n\n`nc localhost 3000` 的意思：**用 TCP 连接本机的 3000 端口**——也就是 `03-事件多路复用.md:138` 里 `server.listen(3000, ...)` 启动的那个 echo 服务器。\n\n连上之后：\n- 随便敲一行字回车，服务器在 `:132` 执行 `socket.write('echo(#id): ...')`，原样回显给你；\n- 按 `Ctrl+C`（或 `Ctrl+D`）断开，服务端触发 `socket.on('close')`（`:135`），打印\"连接关闭\"。\n\n**为什么选它**：`:145` 让终端 B / C / D 各跑一次 `nc localhost 3000`，不用写任何客户端代码就能造出 3 个同时在线的连接，从而在终端 A 看到 `:149-159` 那种交错日志——用来验证\"一个线程靠事件解复用同时服务多个连接\"。\n\n顺带一提，vault 里 Docker 笔记还用过它的另一种常见用法：`nc -zv db 5432` 探测端口通不通（见 [[计算机工具类/Docker/11-Docker 命令行/04-网络|04-网络]]）。Windows 默认没有 `nc`，可用 `telnet localhost 3000` 或安装 netcat 代替。",
           "timestamp": 1797949681627
+        },
+        {
+          "id": "9259f2fc-b69f-47d0-85a6-bae2378b56e2",
+          "role": "user",
+          "content": "为啥会报错",
+          "timestamp": 1797949865671,
+          "attachments": [
+            "B:\\OverallBase\\.obsidian\\plugins\\workbuddian\\pasted\\paste-1797949862362-307901.png"
+          ]
+        },
+        {
+          "id": "c08de9de-c6e5-43a4-8ea0-a15875fabd30",
+          "role": "assistant",
+          "content": "报错原因很直接：**这台 Windows 没装 `nc`（netcat），PowerShell 找不到这个命令**，所以报 `CommandNotFoundException: 无法将\"nc\"项识别为 cmdlet…`。与笔记内容或 Node 版本无关——`nc localhost 3000` 是 Linux/macOS 的常用写法，Windows 默认不带。\n\n**不用安装，直接用 PowerShell 自带的 TCP 客户端代替**（效果与 `nc` 一样，能发消息、收回显）：\n\n```powershell\n$c = [Net.Sockets.TcpClient]::new('localhost', 3000)\n$s = $c.GetStream()\n$w = [IO.StreamWriter]::new($s); $w.AutoFlush = $true\n$r = [IO.StreamReader]::new($s)\n$w.WriteLine('hello')\n$r.ReadLine()          # 收到 echo(#1): hello\n$c.Close()\n```\n\n开三个 PowerShell 窗口各跑一次，就能复现笔记 `:149-159` 的交错日志。\n\n其他可选：\n- 启用 Windows 的「Telnet 客户端」功能后，用 `telnet localhost 3000`；\n- 或安装 netcat（如 `winget install netcat` / `choco install netcat`），之后就能照抄 `03-事件多路复用.md:146`。\n\n注意：先确保在另一个终端已经跑起 `node echo-server.mjs`（`:138` 监听 3000 端口），否则即使命令可用也会报\"连接被拒绝\"——那是另一个错误，与这次的\"找不到 nc\"不同。",
+          "timestamp": 1797949865691
+        },
+        {
+          "id": "e49a67e6-52d8-47ff-afd2-f0da9ebc4419",
+          "role": "user",
+          "content": "什么是调用方",
+          "timestamp": 1797950046153
+        },
+        {
+          "id": "6dc1308f-2126-40e1-884b-68650ca31d1b",
+          "role": "assistant",
+          "content": "**调用方（caller）** = 发起调用的那一段程序 / 线程；相对地，被调用的那个函数或系统服务叫**被调用方（callee）**。谁喊\"帮我做这件事\"，谁就是调用方。\n\n放到 `03-事件多路复用.md:30` 这句话里：\n\n| 角色 | 是谁 | 在代码里的位置 |\n| :--- | :--- | :--- |\n| **调用方** | 应用代码（Node.js 主线程） | `demultiplexer.watch(watchList)`（`:41`）、`epoll_wait(...)`（`:89`） |\n| 被调用方 | 内核里的事件解复用器（epoll / kqueue / IOCP） | 负责盯着 watchList，有就绪事件才返回 |\n\n所以\"**没有事件时，调用方就阻塞在这里睡着**\"的意思是：主线程执行到 `watch()` 这一行就挂起、不再往下走，CPU 也不空转；等内核发现某个资源就绪、把事件返回给它，它才醒过来继续执行 `:42` 的 `for (const event of events)`。时序图 `:64-67` 的 `App->>DM: watch(watchList) 阻塞等待` → `DM-->>App: 返回 events` 画的就是这一来一回。\n\n这个说法在别处也一样：比如 `:48` 的 `consumeData(data)`，调用它的那段代码是调用方，`consumeData` 函数本身是被调用方；HTTP 场景里发起请求的一方也常被叫作调用方。",
+          "timestamp": 1797950046176
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1797949693727,
+      "updatedAt": 1797950053409,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade"
     },
     {
