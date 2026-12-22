@@ -112,7 +112,7 @@ function deferLater(cb, ...args) { setImmediate(() => cb(null, ...args)) }
 | 手段 | 执行时机 | 适用 |
 | :--- | :--- | :--- |
 | 设计上不自带同步分支 | 永远走 I/O 或定时器 | 最优，从源头消除不一致 |
-| `process.nextTick` | 当前操作结束后、微任务前 | Node 内部常用；递归会饿死 I/O（见 [[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制|06 运行机制]]） |
+| `process.nextTick` | 当前操作结束后、微任务前 | Node 内部常用；递归会饿死 I/O（见 [[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/06-Node.js运行机制\|06 运行机制]]） |
 | `queueMicrotask` | 微任务队列 | 跨运行时的标准写法 |
 | `setImmediate` | 本轮 poll 结束后的 check 阶段 | 需要"让出一次完整循环"时 |
 
