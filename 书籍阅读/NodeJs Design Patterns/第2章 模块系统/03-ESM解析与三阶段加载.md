@@ -64,6 +64,10 @@ console.log(count)     // 1 —— main 里没有重新读取操作，看到的�
 
 ## 🔄 循环依赖怎么解
 
+![[书籍阅读/NodeJs Design Patterns/第2章 模块系统/img/图2-2-循环依赖.webp|460]]
+
+*图 2.2　循环依赖：a.js 与 b.js 互相 import，依赖图出现环（原书 Figure 2.2）*
+
 ```js
 // a.js
 import { b } from './b.js'
@@ -88,7 +92,17 @@ node main.js    # main.js 只写 import './a.js'
 *图 2.3　ESM 循环依赖的解析：两侧都先完成实例化（连线），再按 DFS 后序求值；错误只发生在"提前读未初始化的绑定"（原书 Figure 2.3）*
 
 > [!warning] 循环依赖里的 TDZ 陷阱
+> 「拆环」的常规做法见下图：把共享部分下沉为第三个模块，依赖图就变回无环的线性结构（原书图 2.4）。
+>
+> ![[书籍阅读/NodeJs Design Patterns/第2章 模块系统/img/图2-4-去环的线性视图.webp|520]]
+>
+> *图 2.4　去环后的线性视图（原书 Figure 2.4）*
 > `ReferenceError: Cannot access 'a' before initialization` 不是"导入失败"，而是**你在 `a.js` 求值完成之前就从 `b.js` 读了它的绑定**。解决办法：只在函数体里用，或把共享部分抽成第三个模块 `shared.js`，让依赖图变成无环的线性结构（原书图 2.4）。
+
+
+![[书籍阅读/NodeJs Design Patterns/第2章 模块系统/img/图2-7-求值阶段.webp|520]]
+
+*图 2.7　求值阶段：按"深度优先后序"执行模块体——先求值叶子依赖，再回到入口（原书 Figure 2.7）*
 
 ## ✨ 顶层 await：为什么 ESM 才可能有
 

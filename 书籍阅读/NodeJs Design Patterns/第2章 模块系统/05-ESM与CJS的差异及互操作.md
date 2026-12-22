@@ -87,7 +87,7 @@ async function load() {
 const esm = require('./no-tla.mjs')
 ```
 
-```js
+```jsonc
 // CJS 提供"双入口"给两种消费者：package.json 条件导出
 {
   "name": "my-lib",
