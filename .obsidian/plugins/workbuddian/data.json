@@ -28,10 +28,22 @@
           "role": "assistant",
           "content": "`import crypto from 'node:crypto'` 的作用分两层：\n\n**1. 导入 Node.js 内置加密模块**\n以 ESM 方式加载 `crypto`（哈希、HMAC、加解密、随机数等，用于密码存储、签名、TLS 辅助，见 [[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/08-Node.js访问操作系统|08-Node.js访问操作系统]] 的模块表）。`node:` 前缀明确表示这是**核心内置模块**，无需 `npm install`，也避免与同名第三方包混淆。\n\n**2. 在这篇笔记里，它是\"阻塞验证实验\"的道具**\n`02-阻塞IO与非阻塞IO.md:108` 引入它，是为了使用 `pbkdf2Sync` 和 `pbkdf2`（20 万次迭代的密钥派生，纯 CPU 密集计算）：\n\n- `crypto.pbkdf2Sync(...)`（`:123`）：同步版独占 JS 主线程约 780 ms，50 ms 的事件循环探针被卡住 → 直观证明同步调用会把**所有请求一起停住**。\n- `crypto.pbkdf2(..., callback)`（`:129`）：异步版交给 libuv 线程池，主线程继续跑探针 → 证明不堵事件循环；但受线程池默认 4 线程限制（`:149`）。\n\n选 `pbkdf2` 而不是读文件，是因为它不含真正的磁盘/网络 I/O，能干净地把\"同步调用占住主线程\"这件事单独演示出来。",
           "timestamp": 1797943382354
+        },
+        {
+          "id": "a90f6b22-6014-41e9-86ad-4f721e877ca3",
+          "role": "user",
+          "content": "什么意思",
+          "timestamp": 1797946168044
+        },
+        {
+          "id": "edd61ca7-87bf-4548-a6cb-7f00a09574ba",
+          "role": "assistant",
+          "content": "`sleep(120)` 就是**异步等待 120 毫秒（0.12 秒）**。\n\n它来自 `02-阻塞IO与非阻塞IO.md:109` 的导入：\n\n```js\nimport { setTimeout as sleep } from 'node:timers/promises'\n```\n\n把 `node:timers/promises` 里的 `setTimeout` 改名为 `sleep`——它是 **Promise 版定时器**，要配合 `await` 使用：`await sleep(120)` 只暂停当前 async 函数 120 ms，**不阻塞事件循环**，期间定时器、探针照常运行。\n\n在这段验证脚本里它出现两次，作用各不同：\n\n- `:119` `await sleep(120)`：先让探针正常跑两三次，拿到\"事件循环延迟约 0 ms\"的**基线**，并把 `last` 归零。\n- `:125` `await sleep(120)`：给探针留时间，让它有机会在同步 `pbkdf2Sync` 结束后输出\"刚才被堵了约 780 ms\"那一行（阻塞期间探针根本插不进来，得等主线程恢复才能报数）。\n\n另外 `:134` 的 `await sleep(400)` 是等异步 `pbkdf2` 回调跑完，再 `clearInterval(probe)` 收尾。\n\n注意：这里的 `sleep` 不是同步死等；如果换成阻塞式等待，探针会被一起卡住，实验就失去对照意义了。",
+          "timestamp": 1797946168054
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1797943393406,
+      "updatedAt": 1797946175683,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade"
     },
     {
