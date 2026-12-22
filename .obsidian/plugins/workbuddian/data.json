@@ -1,6 +1,22 @@
 {
   "conversations": [
     {
+      "id": "3e141efd-42c3-42e8-ae9d-b19cb8169f93",
+      "title": "新对话",
+      "sessionId": "",
+      "messages": [],
+      "createdAt": 1797941592263,
+      "updatedAt": 1797941592263
+    },
+    {
+      "id": "71a15c20-9c8f-4ae3-9b08-38bfe9cc73eb",
+      "title": "新对话",
+      "sessionId": "",
+      "messages": [],
+      "createdAt": 1797941591222,
+      "updatedAt": 1797941591222
+    },
+    {
       "id": "08ce412e-9665-4894-a674-b236ff69cf60",
       "title": "问候",
       "sessionId": "ba4e670a-74a1-4201-95c9-57d73db5dd0c",
@@ -51,7 +67,8 @@
       "acpSessionId": "ba4e670a-74a1-4201-95c9-57d73db5dd0c",
       "lastUsage": {
         "inputTokens": 35991
-      }
+      },
+      "closed": true
     },
     {
       "id": "49ba95e1-f674-4b4e-b710-70391a4c1405",
@@ -164,7 +181,8 @@
       "workspace": {
         "permissionMode": "bypassPermissions",
         "model": "hy4flash-free"
-      }
+      },
+      "closed": true
     },
     {
       "id": "a74cd527-db9b-45bd-b5a2-d7d84a3062ea",
