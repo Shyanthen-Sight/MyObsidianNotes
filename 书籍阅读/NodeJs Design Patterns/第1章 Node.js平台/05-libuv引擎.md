@@ -5,6 +5,7 @@ book: Node.js Design Patterns 4e
 chapter: 1
 section: 05
 doc_snapshot: Node.js v26.15.1 LTS (2026-12-22)
+handwriting-page-id: 3aeff23d-4873-4b2a-bc54-15150ae6d2c7
 ---
 
 # 05 · libuv：Node 的 I/O 引擎
