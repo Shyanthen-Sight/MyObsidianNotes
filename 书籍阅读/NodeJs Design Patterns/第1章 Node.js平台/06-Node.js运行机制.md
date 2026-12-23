@@ -5,6 +5,7 @@ book: Node.js Design Patterns 4e
 chapter: 1
 section: 06
 doc_snapshot: Node.js v26.15.1 LTS (2026-12-22)
+handwriting-page-id: 6d01c4c3-573d-4427-bfa7-bb6f062667af
 ---
 
 # 06 · Node.js 完整运行机制
@@ -20,13 +21,13 @@ doc_snapshot: Node.js v26.15.1 LTS (2026-12-22)
 
 前面几篇拆开了各个零件：解复用器、Reactor、libuv。现在照原书给出的"配方"把它们装回去——除了 libuv，还需要三样东西：
 
-| 零件 | 是什么 | 负责什么 | 书里的说法 |
-| :--- | :--- | :--- | :--- |
-| **V8** | Google 为 Chrome 开发的 JS 引擎 | 解析、编译、执行 JS，管理内存与 GC | "Node 快而高效的原因之一" |
-| **libuv** | C 写的跨平台异步 I/O 库 | 事件循环、非阻塞 I/O、线程池 | "Node 最重要的底层组件" |
-| **Bindings** | C++ 胶水层 | 把 libuv 等底层能力包装、暴露给 JS | "wrapping and exposing libuv to JS" |
-| **核心 JS 库** | `node:fs`、`node:net`、`node:http`… | 提供高层 API、处理参数与错误 | "high-level Node.js API" |
-| **你的代码** | 应用 / 第三方包 | 业务逻辑 | — |
+| 零件           | 是什么                               | 负责什么                   | 书里的说法                               |
+| :----------- | :-------------------------------- | :--------------------- | :---------------------------------- |
+| **V8**       | Google 为 Chrome 开发的 JS 引擎         | 解析、编译、执行 JS，管理内存与 GC   | "Node 快而高效的原因之一"                    |
+| **libuv**    | C 写的跨平台异步 I/O 库                   | 事件循环、非阻塞 I/O、线程池       | "Node 最重要的底层组件"                     |
+| **Bindings** | C++ 胶水层                           | 把 libuv 等底层能力包装、暴露给 JS | "wrapping and exposing libuv to JS" |
+| **核心 JS 库**  | `node:fs`、`node:net`、`node:http`… | 提供高层 API、处理参数与错误       | "high-level Node.js API"            |
+| **你的代码**     | 应用 / 第三方包                         | 业务逻辑                   | —                                   |
 
 ![[书籍阅读/NodeJs Design Patterns/第1章 Node.js平台/img/图1-4-Node.js内部组件.webp|440]]
 
