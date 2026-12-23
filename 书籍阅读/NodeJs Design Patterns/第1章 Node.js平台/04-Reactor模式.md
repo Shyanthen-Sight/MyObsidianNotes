@@ -5,6 +5,7 @@ book: Node.js Design Patterns 4e
 chapter: 1
 section: 04
 doc_snapshot: Node.js v26.15.1 LTS (2026-12-22)
+handwriting-page-id: 49a7fbcf-a309-417d-98de-500430b7fa3c
 ---
 
 # 04 · Reactor 模式
