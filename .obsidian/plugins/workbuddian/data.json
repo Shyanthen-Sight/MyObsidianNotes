@@ -265,10 +265,49 @@
           "role": "assistant",
           "content": "没写错，这题**不需要关联 Borrow 表**——`04-综合题.md:332-338` 的答案是正确的。\n\n**理由**：题目要的两列和唯一的条件全在 `Reader` 表里（`:299-301`）：\n\n- 输出：`ReaderID`（借书证号）、`ReaderName`（姓名）→ 都在 `Reader`\n- 条件：`ReaderName LIKE '张%'` → 也在 `Reader`\n\n`Borrow` 表里只有 `BorrowID`（借阅流水号）、`ReaderID`、`BookID`、借还日期，没有任何题目需要的列。\n\n**硬要 JOIN Borrow 反而会错**：\n1. 内连接会把**没借过书的张姓读者漏掉**（题目要的是\"姓张的读者\"，不是\"借过书的张姓读者\"）；\n2. 一个读者借多本书会产生**重复行**，得再加 `DISTINCT` 才勉强回到正确答案。\n\n**可能混淆的点**：「借书证号」是读者表的主码 `ReaderID`，不是 `Borrow` 表的 `BorrowID`（那是每次借阅的流水号）。名字里带\"借书\"二字，但它属于读者。\n\n**什么时候才要关联 Borrow**：条件或输出落在借阅记录上，比如\"查询姓张的读者借过的书名\" → `Reader JOIN Borrow JOIN Book`，或\"查询借过书的张姓读者\" → `JOIN Borrow` + `DISTINCT`。本题都没涉及。\n\n所以保持 `SELECT ReaderID, ReaderName FROM Reader WHERE ReaderName LIKE '张%';` 即可。",
           "timestamp": 1798163582192
+        },
+        {
+          "id": "15670ada-bdbe-4da1-b609-77d75a211bd5",
+          "role": "user",
+          "content": "，这句话怎么理解",
+          "timestamp": 1798166304720,
+          "attachments": [
+            "B:\\OverallBase\\.obsidian\\plugins\\workbuddian\\pasted\\paste-1798166299011-31367.png"
+          ]
+        },
+        {
+          "id": "5790c9cd-0832-4159-aeed-fe1e6f70a019",
+          "role": "assistant",
+          "content": "I'll check the vault for related Git branching notes.这句话出自 Git Flow 全景图（`书籍阅读/Git Flow/总结.md:20` 的 `img/git-model@2x.png`），**rel. branch = release-*（发布分支）**。\n\n**翻译**：「发布分支上做的 bug 修复，可以**持续地**合并回 `develop`」。\n\n**为什么需要这样**：\n- 发布分支从 `develop` 分出后，只修 bug、改元数据、升版本号，**严禁加新功能**（`原文.md:160`、`总结.md:72`）。\n- 这些 bug 不只存在于即将发布的版本里，`develop` 上通常也有同样的代码。如果修完不回流，等下一个版本从 `develop` 分出去时，老 bug 会**重新出现**（`原文.md:164`：「最后，发布分支上所做的变更需要合并回 develop，这样未来的发布也会包含这些 bug 修复」）。\n- 「**continuously**（持续地）」是说：不用死等发布分支彻底完工再一次性回流，发布分支上每修一个 bug，都可以**随时**合并回 `develop`，让正在开发下个版本的 `develop` 尽早拿到修复，也避免发布周期长时冲突堆积。\n\n**和常规收尾的关系**：关键词是 **may**（可以，不是必须）。无论中途回流过多少次，发布分支**最终仍要合并回 `develop` 和 `master`**（`总结.md:29`、`:59`；命令见 `:94-95`）。中途回流只是把\"最后一次性合并\"拆成\"边修边合\"，两者不冲突。\n\n简单记：**发布分支修的 bug 不能只修在自己身上，得让 `develop` 也同步拿到，免得下个版本再犯**。",
+          "timestamp": 1798166304819
+        },
+        {
+          "id": "c35cef0c-6dc9-4f32-8d29-55a9bdd143a8",
+          "role": "user",
+          "content": "改代码的话直接是在release分支上修改吗",
+          "timestamp": 1798166536909
+        },
+        {
+          "id": "899d3f60-1b92-40da-8d0f-d3560617401a",
+          "role": "assistant",
+          "content": "**是的，但只限于\"这次发布的 bug 修复\"**——按 Git Flow 原模型，发布分支分出后，针对本版本的修复就是**直接提交到 `release-*` 上**，而不是在 `develop` 上改（`原文.md:160`：「bug 修复可以应用在这条分支上（而不是在 `develop` 上）」）。\n\n具体边界：\n\n| 要改什么 | 在哪改 | 依据 |\n| :--- | :--- | :--- |\n| 本次发布的 bug、小修小补、版本号/构建日期等元数据 | **直接改 `release-*`** | `原文.md:138,160`、`总结.md:57,72` |\n| 新功能 | **不能碰 release**，合并进 `develop`，留给下个版本 | `原文.md:160`、`总结.md:72` |\n| 下个版本的功能开发 | 从 `develop` 分 feature 分支，照常开发 | `总结.md:28,71` |\n| 线上紧急严重 bug | 从 `master` 的 tag 分 `hotfix-*`；若此时有 release 分支，先并入 release 再随它回流 develop | `原文.md:208,263`、`总结.md:73` |\n\n**改完之后别忘回流**：release 上修的 bug 要合并回 `develop`（可随时合，即上一张图那句 \"continuously merged back\"；最终也必然要合），发布完成时再合并回 `master` 并打 tag（`总结.md:58-59,94-95`）。否则下个版本会带着同样的 bug。\n\n一句话：**release 分支是\"只修不增\"的发布收尾通道——修直接在这儿改，新功能回 develop**。",
+          "timestamp": 1798166537015
+        },
+        {
+          "id": "33611c85-cb6f-4e23-bcbf-cd39880ae872",
+          "role": "user",
+          "content": "可以这么理解吗，就是每一个分支相当于都有独属于该分支的一个代码文件，与其他分支完全隔离，就像电脑上位于同一个文件下的两文件，但其子文件a与子文件b，不同",
+          "timestamp": 1798166642060
+        },
+        {
+          "id": "882550cc-1024-4b14-9ec8-a9a8d1bab212",
+          "role": "assistant",
+          "content": "**\"结果上互相隔离\"这个理解对，但\"每个分支各自有一份独立代码文件\"的机制不对**——vault 里专门纠正过这个直觉（`计算机工具类/Git/分支基础/创建分支.md:8-26`）：「很多人以为'创建分支 = 把代码整个复制一份'。**不是。**分支在 Git 里就是一个指向提交的可移动指针」，实体只是 `.git/refs/heads/<分支名>` 里一行 40 位哈希，创建分支**不动任何文件、不复制任何代码**。\n\n你的「同一个目录下子文件夹 a 与子文件夹 b」比喻，对与错各一半：\n\n| 像的地方 ✅ | 不像的地方 ❌ |\n| :--- | :--- |\n| 在 A 分支提交，不影响 B 分支指向的提交（隔离性） | 分支**不是各自存一整份副本**，而是多个指针共享同一套提交历史；刚分出时两分支指向**同一个提交** |\n| 各分支可以有各自不同的文件内容 | 工作目录**同一时刻只有一份内容**：`git switch` 是把工作区切换成目标分支指向的快照，不是同时摆着 a/ 和 b/ 让你对照 |\n| 两边改互不干扰 | 分支**能从分叉点重新合并**（`合并基础.md:4`）：Git 找共同祖先、把两边改动拼起来；同一处都改会冲突，需人工裁决——文件夹 a、b 之间不会自动合并 |\n| — | **未提交/未跟踪的改动不隔离**：工作区没 commit 的文件会跟着切分支跑过去（想真正隔离得先 `git stash` 或提交）——这是最容易踩的坑 |\n\n**更贴切的比喻**：同一棵版本树上的**几张可移动书签**，都贴在同一个 commit 上起步；你在其中一张书签那条线上走了几步，另一张原地不动；以后还能把两条线的成果**合流**回一条。\n\n放回 Git Flow 看：release 从 develop 分出时共享同一份代码，之后 release 只修 bug、develop 只加新功能，所以两边内容逐渐不同；最后 release 必须**合并回** develop 和 master（`总结.md:29`），正是\"分支不是完全隔离的孤岛，而是可汇合的平行线\"的体现。",
+          "timestamp": 1798166642168
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798163594630,
+      "updatedAt": 1798166677291,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
