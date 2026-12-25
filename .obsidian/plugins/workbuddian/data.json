@@ -328,10 +328,25 @@
           "role": "assistant",
           "content": "**推荐《Pro Git》**（Scott Chacon & Ben Straub）——你 vault 里的 Git 笔记几乎每篇的\"参考\"都指向它，比如 `创建分支.md:151`、`合并基础.md:198`。\n\n想学底层，直接读**第 10 章「Git 内部原理」（Git Internals）**，核心内容正对你之前的疑问：\n- Git 对象（blob / tree / commit）与 `.git/objects` 的存储\n- Git 引用（分支为什么只是 `.git/refs/heads/` 里一行哈希，对应 `创建分支.md:12-25`）\n- 包文件、引用规格、传输协议、数据恢复\n\n**优点**：免费（git-scm.com/book 有中文版），前半本打基础、第 10 章专讲底层，命令都能自己敲出来验证，不用二手转述。\n\n如果读完第 10 章还想更钻，可再看 **《Git from the Bottom Up》**（John Wiegley），从数据结构一路推到实现，篇幅短、更硬核。但一本《Pro Git》足够入门到通透。",
           "timestamp": 1798167526877
+        },
+        {
+          "id": "ad00ed0b-ed0c-4142-a077-9745c3a4b798",
+          "role": "user",
+          "content": "这个你给我简单解释一下",
+          "timestamp": 1798169031202,
+          "attachments": [
+            "B:\\OverallBase\\.obsidian\\plugins\\workbuddian\\pasted\\paste-1798169022614-797206.png"
+          ]
+        },
+        {
+          "id": "40670de1-28ac-4742-a96c-83a28b0ff3fa",
+          "role": "assistant",
+          "content": "这张图出自 `书籍阅读/Git Flow/原文.md:126`（`总结.md:77` 也有），对比**功能分支合并回 develop 的两种方式**：\n\n**左：`git merge --no-ff`（禁止快进）**\n- 粉色 = feature 分支的 3 个提交，黄色 = develop 的提交。\n- 合并时**强制生成一个新合并提交**（最下面那个黄色），把这一组 feature 提交\"打包\"成一个可识别的整体，历史上能看出\"这里曾经有过一条功能分支\"。\n\n**右：`git merge`（默认快进 fast-forward）**\n- develop 期间没有新提交，Git 只需把 develop 指针直接挪到 feature 末端，不产生新提交。\n- 结果：3 个 feature 提交**散进** develop 主线，从历史里看不出它们属于同一个功能（图里只能用括号事后标出\"feature\"）。\n\n**为什么推荐 `--no-ff`**：\n- 想回滚整个功能时，左图只需撤销那一个合并提交；右图得逐个挑出散落的提交，很麻烦（`原文.md:128`、`总结.md:80-81`）。\n- 代价只是多一个空的合并提交，换来历史清晰——这正是 Git Flow 里功能分支合并回 develop 的铁律（`总结.md:71`）。\n\n一句话：**左图留了\"这个功能是一整块\"的痕迹，右图把痕迹抹平了**。",
+          "timestamp": 1798169031339
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798167542496,
+      "updatedAt": 1798169046916,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
