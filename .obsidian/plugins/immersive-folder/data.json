@@ -1,6 +1,7 @@
 {
   "language": "auto",
   "toolbarButtons": "both",
+  "showCopyPath": true,
   "enabled": false,
   "keepActiveInView": true,
   "collapseOthers": true,
@@ -12,7 +13,6 @@
       "学校",
       "任务",
       "英语",
-      "Excalidraw",
       "templates",
       "杂记",
       "家教"

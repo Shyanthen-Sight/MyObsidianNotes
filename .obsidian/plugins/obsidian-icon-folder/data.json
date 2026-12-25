@@ -35,12 +35,12 @@
     "useInternalPlugins": false
   },
   "英语": "LiLanguages",
-  "Excalidraw": "LiPaintbrush2",
   "templates": "LiLayoutTemplate",
   "任务": "LiAlbum",
   "学校": "LiSchool",
   "杂记": "LiAlignJustify",
   "家教": "🧑‍🏫",
   "书籍阅读": "LiLibraryBig",
-  "Gym": "LiBicepsFlexed"
+  "Gym": "LiBicepsFlexed",
+  "Excalidraw": "LiPaintbrush2"
 }
