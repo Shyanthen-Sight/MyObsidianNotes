@@ -316,10 +316,22 @@
           "role": "assistant",
           "content": "**大致对，但机制不同**：\n\n- ✅ **结果上隔离**：在 A 分支提交，不影响 B 分支。\n- ❌ **不是各自复制一份代码**：分支只是指向某个提交的**指针**（一行哈希），刚分出时两者指向同一提交；工作区同一时刻也只有一份内容，靠切换分支替换。\n- ❌ **不是完全孤岛**：分支可以 `merge` 合流，同一处都改会冲突；而且**未提交的改动会跟着切分支**，并不隔离。\n\n一句话：**分支是同一棵版本树上的可移动书签，能分叉、也能汇合**。对应 Git Flow 就是 release 从 develop 分出、各自改，最后还要合并回 develop 和 master。",
           "timestamp": 1798167452949
+        },
+        {
+          "id": "0559a8e4-09b2-45b1-9683-d19178ae7817",
+          "role": "user",
+          "content": "我想学习git的底层，给我推荐一本书",
+          "timestamp": 1798167526732
+        },
+        {
+          "id": "459804ca-0006-4358-b9ec-a8e18349f9ff",
+          "role": "assistant",
+          "content": "**推荐《Pro Git》**（Scott Chacon & Ben Straub）——你 vault 里的 Git 笔记几乎每篇的\"参考\"都指向它，比如 `创建分支.md:151`、`合并基础.md:198`。\n\n想学底层，直接读**第 10 章「Git 内部原理」（Git Internals）**，核心内容正对你之前的疑问：\n- Git 对象（blob / tree / commit）与 `.git/objects` 的存储\n- Git 引用（分支为什么只是 `.git/refs/heads/` 里一行哈希，对应 `创建分支.md:12-25`）\n- 包文件、引用规格、传输协议、数据恢复\n\n**优点**：免费（git-scm.com/book 有中文版），前半本打基础、第 10 章专讲底层，命令都能自己敲出来验证，不用二手转述。\n\n如果读完第 10 章还想更钻，可再看 **《Git from the Bottom Up》**（John Wiegley），从数据结构一路推到实现，篇幅短、更硬核。但一本《Pro Git》足够入门到通透。",
+          "timestamp": 1798167526877
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798167460849,
+      "updatedAt": 1798167542496,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
