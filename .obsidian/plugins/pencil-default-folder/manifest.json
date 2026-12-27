@@ -1,0 +1,9 @@
+{
+  "id": "pencil-default-folder",
+  "name": "Pencil Default Folder",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Make the Pencil ribbon icon and command always create new whiteboards in the vault's pencil/ folder (B:\\OverallBase\\pencil).",
+  "author": "local",
+  "isDesktopOnly": false
+}
