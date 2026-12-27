@@ -427,10 +427,22 @@
           "role": "assistant",
           "content": "**部门表 vs 员工表**：\n\n- 部门表（主码 `部门号`）：有 `01`、`02`\n- 员工表（`部门号` 是外码，指向部门表）\n\n| 员工 | 部门号 | 结果 |\n| :--- | :--- | :--- |\n| 张三 | `01` | ✅ 部门存在 |\n| 李四 | `NULL` | ✅ 还没分配部门 |\n| 王五 | `99` | ❌ 部门表里没有 99 号，违反参照完整性 |\n\n一句话：**员工不能挂在一个不存在的部门下**。",
           "timestamp": 1798344327969
+        },
+        {
+          "id": "caac25dc-6a76-4e85-b8ad-87182dc06a2e",
+          "role": "user",
+          "content": "数据库完整性是指数据的正确性、有效性和相容性这三个的英语单词是啥，写入笔记中",
+          "timestamp": 1798344588088
+        },
+        {
+          "id": "e20df7ca-57b8-4a52-8371-c26ba1231aae",
+          "role": "assistant",
+          "content": "已写入 `学校/数据库/数据库期末复习题库/03-简答题.md:31`：\n\n> **数据库完整性（Data Integrity）**是指数据的**正确性（Correctness）、有效性（Validity）和相容性（Consistency）**，防止不合语义的数据进入数据库。\n\n对照：\n- 正确性 = **Correctness**\n- 有效性 = **Validity**\n- 相容性 = **Consistency**（也常译作\"一致性\"）\n- 数据库完整性 = **Data Integrity**",
+          "timestamp": 1798344588231
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798344344551,
+      "updatedAt": 1798344598446,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
