@@ -11,7 +11,7 @@ translated: 2026-12-28
 > [!quote] 一句话核心
 > `server/discover` 是无状态逐请求协商的入口：请求体为空、协商信息全在 `_meta`，响应同时承载 `supportedVersions`、`capabilities`、`instructions` 与缓存提示 `ttlMs` / `cacheScope`。
 
-📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[09-客户端-Elicitation]] ｜ ｜ 下一篇 [[11-服务端-Tools]] ➡️
+📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[09-客户端-Elicitation]] ｜ 下一篇 [[11-服务端-Tools]] ➡️
 
 ---
 
@@ -134,4 +134,4 @@ mindmap
 
 ---
 
-📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[09-客户端-Elicitation]] ｜ ｜ 下一篇 [[11-服务端-Tools]] ➡️
+📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[09-客户端-Elicitation]] ｜ 下一篇 [[11-服务端-Tools]] ➡️

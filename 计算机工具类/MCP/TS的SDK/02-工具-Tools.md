@@ -11,7 +11,7 @@ translated: 2026-12-28
 > [!quote] 一句话核心
 > `registerTool` 用 Zod 推导 `inputSchema` / `outputSchema`；`structuredContent` 与文本序列化并行返回，工具错误通过 `isError: true` 交模型自纠，而非抛 JSON-RPC 错误。
 
-📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[01-Server概览与运行]] ｜ ｜ 🏠 最后一篇
+📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[01-Server概览与运行]] ｜ 🏠 最后一篇
 
 ---
 
@@ -187,4 +187,4 @@ const server = new McpServer({ name: 'my-server', version: '1.0.0' }, { maxToolI
 
 ---
 
-📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[01-Server概览与运行]] ｜ ｜ 🏠 最后一篇
+📖 [[00-导航目录|返回导航目录]] ｜ ⬅️ 上一篇 [[01-Server概览与运行]] ｜ 🏠 最后一篇

@@ -11,7 +11,7 @@ translated: 2026-12-28
 > [!quote] 一句话核心
 > 用 `@modelcontextprotocol/sdk/server/mcp.js` 的 `McpServer` 注册三原语，再 `connect(transport)` 接入 stdio 或 HTTP；两条长期有效的工程底线是 **DNS 重绑定防护**与 **Bearer 令牌受众绑定**。
 
-📖 [[00-导航目录|返回导航目录]] ｜ 🏠 第一篇 ｜ ｜ 下一篇 [[02-工具-Tools]] ➡️
+📖 [[00-导航目录|返回导航目录]] ｜ 🏠 第一篇 ｜ 下一篇 [[02-工具-Tools]] ➡️
 
 ---
 
@@ -80,7 +80,7 @@ Streamable HTTP 是现代、功能完备的传输层，支持：
 完整传输细节见 MCP 规范：<https://modelcontextprotocol.io/specification/2025-11-25/basic/transports>
 
 > [!warning] 版本差异提示
-> 此处 SDK 文档指向 `2025-11-25` 规范。而 [[07-传输层-StreamableHTTP]] 所对应的 `2026-07-28` 规范已移除 GET 流、会话与恢复；逐请求协商与统一 `subscriptions/listen` 取代了旧机制。详见 [[04-多节点部署与向后兼容]]。
+> 此处 SDK 文档指向 `2025-11-25` 规范。而 [[计算机工具类/MCP/官方文档/07-传输层-StreamableHTTP|官方 07 Streamable HTTP]] 所对应的 `2026-07-28` 规范已移除 GET 流、会话与恢复；逐请求协商与统一 `subscriptions/listen` 取代了旧机制。代际差异见 [[00-导航目录]] 的版本代际提醒。
 
 ### Stateless vs stateful sessions（无状态与有状态会话）
 
@@ -201,4 +201,4 @@ app.post('/mcp', auth, handleMcpRequest);
 
 ---
 
-📖 [[00-导航目录|返回导航目录]] ｜ 🏠 第一篇 ｜ ｜ 下一篇 [[02-工具-Tools]] ➡️
+📖 [[00-导航目录|返回导航目录]] ｜ 🏠 第一篇 ｜ 下一篇 [[02-工具-Tools]] ➡️
