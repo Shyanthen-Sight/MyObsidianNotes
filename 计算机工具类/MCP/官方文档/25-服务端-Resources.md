@@ -285,7 +285,7 @@ sequenceDiagram
 * `description`：可选描述
 * `icons`：可选，用于用户界面展示的图标数组
 * `mimeType`：可选 MIME 类型
-* `annotations`：可选[[25-服务端-Resources#annotations|注解]]
+* `annotations`：可选[[25-服务端-Resources]]
 * `size`：可选，以字节为单位的大小
 
 ### Resource Template
@@ -298,7 +298,7 @@ sequenceDiagram
 * `description`：可选描述
 * `icons`：可选，用于用户界面展示的图标数组
 * `mimeType`：可选 MIME 类型，仅当匹配该模板的所有资源具有相同类型时才包含
-* `annotations`：可选[[25-服务端-Resources#annotations|注解]]
+* `annotations`：可选[[25-服务端-Resources]]
 
 ### Resource Contents
 

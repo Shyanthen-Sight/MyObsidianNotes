@@ -212,7 +212,7 @@ sequenceDiagram
 
 > [!NOTE]
 >
-> 提示词消息中的所有内容类型都支持可选[[25-服务端-Resources#annotations|注解（annotations）]]，用于提供关于受众、优先级与修改时间的元数据。
+> 提示词消息中的所有内容类型都支持可选[[25-服务端-Resources]]，用于提供关于受众、优先级与修改时间的元数据。
 
 #### 文本内容（Text Content）
 
@@ -269,7 +269,7 @@ sequenceDiagram
 }
 ```
 
-资源链接支持与常规资源相同的[[25-服务端-Resources#annotations|资源注解]]，帮助客户端理解如何使用它们。
+资源链接支持与常规资源相同的[[25-服务端-Resources]]，帮助客户端理解如何使用它们。
 
 #### 嵌入资源（Embedded Resources）
 
