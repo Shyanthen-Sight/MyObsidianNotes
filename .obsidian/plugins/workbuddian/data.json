@@ -487,10 +487,34 @@
           "role": "assistant",
           "content": "已修复 `计算机杂学/深入理解 HTTP 反向代理（Nginx）.md:229-246`。\n\n**为什么原来不显示**：表格被塞进了 callout 里的**列表项内部**（`>   | ... |` 带缩进），Obsidian 对「callout + 列表嵌套 + 表格」的渲染支持很差，表格不会被解析；再加上段落被硬折行，也容易出现排版错乱。\n\n**怎么改的**：\n- callout 只留一句总起，不放表格；\n- 表格与两条分析移到正文，表格前后留空行，按标准 Markdown 渲染；\n- 「⚠️ 合规提示」单独提成 `> [!warning]` callout（内容一字未删）。\n\n如果以后仍想把表格放进 callout，正确写法是**表格不缩进、不嵌在列表里，且前后各加一行空的 `>`**：\n\n```markdown\n> [!note] 分析\n>\n> | 动机 | 典型实现 |\n> | :--- | :--- |\n> | 审计与控制 | 企业网关代理 |\n>\n> 后续文字……\n```",
           "timestamp": 1798533724211
+        },
+        {
+          "id": "d3528350-52bb-4fcb-b624-c0080b270b6d",
+          "role": "user",
+          "content": "这一切对它而言是透明这个透明的怎么理解，简单的回答",
+          "timestamp": 1798534946583
+        },
+        {
+          "id": "70c6f7db-f455-4ecc-b075-8d83201267e5",
+          "role": "assistant",
+          "content": "这里的「**它**」指**浏览器（客户端）**，「透明」= **看不见、无感知、不用管**。\n\n意思是：浏览器不用做任何代理配置，也根本不知道请求进了 Nginx 又被转给后端 php-fpm；它以为自己直连的就是最终网页服务器，背后那层转发对它来说像玻璃一样「透明」（`深入理解 HTTP 反向代理（Nginx）.md:275,342`）。\n\n对比：正向代理要浏览器主动配地址 → 客户端**知情**；反向代理服务端自己安排 → 客户端**不知情**（`:621`）。\n\n注：严格说「透明代理」在业界多指网络层拦截式正代，这里更准确的说法是「反向代理对客户端透明」（`:381-384`）。",
+          "timestamp": 1798534946765
+        },
+        {
+          "id": "bc888b5d-4acd-4604-8e46-e64c28e4082a",
+          "role": "user",
+          "content": "location ~ .php$ {\n    root           /ftp/wwwroot;\n    fastcgi_pass   127.0.0.1:9000;\n    fastcgi_index  index.php;\n    fastcgi_param  SCRIPT_FILENAME  $document_root/$fastcgi_script_name;\n    include        fastcgi_params;\n}简答这一步干了什么",
+          "timestamp": 1798535010798
+        },
+        {
+          "id": "b58c0981-fb21-4d80-8bc4-d7d0494961f6",
+          "role": "assistant",
+          "content": "**一句话**：把 `.php` 结尾的请求交给本机 9000 端口的 **PHP-FPM 执行**，Nginx 自己不解析 PHP，只把结果转回浏览器。\n\n逐项拆开：\n\n| 指令 | 作用 |\n| :--- | :--- |\n| `location ~ .php$` | 匹配 `.php` 结尾的 URL（正则） |\n| `root /ftp/wwwroot` | 定义 PHP 文件所在根目录 |\n| `fastcgi_pass 127.0.0.1:9000` | 用 **FastCGI 协议**转发给本机 PHP-FPM（不是 HTTP 反代） |\n| `fastcgi_index index.php` | 目录请求时的默认脚本 |\n| `fastcgi_param SCRIPT_FILENAME ...` | 告诉 PHP-FPM 要执行哪个文件的绝对路径 |\n| `include fastcgi_params` | 引入其余 CGI 环境变量（`REQUEST_METHOD`、`QUERY_STRING` 等） |\n\n流程：浏览器 → Nginx → FastCGI → php-fpm 执行 PHP → 结果回 Nginx → 浏览器。\n\n**笔记已标注的两处原文小错**（`深入理解 HTTP 反向代理（Nginx）.md:265-266,676-677`）：`.php$` 的 `.` 未转义，应为 `\\.php$`；`SCRIPT_FILENAME` 多了一个 `/`，应为 `$document_root$fastcgi_script_name`。",
+          "timestamp": 1798535011032
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798533746865,
+      "updatedAt": 1798535020627,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"

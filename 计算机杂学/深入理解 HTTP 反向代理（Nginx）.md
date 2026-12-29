@@ -7,7 +7,6 @@ published: 2024-05-13
 handwriting-page-id: 1880d4e0-5048-4f05-b4f6-8a44dea7eb90
 ---
 
-
 > [!quote] 一句话核心
 > 正向代理替**客户端**向外跑腿，客户端必须主动配置；反向代理替**服务端**向内接客，客户端毫无感知。Nginx 站在入口把请求分发给后端集群，就是最典型的 HTTP 反向代理。
 
@@ -332,6 +331,7 @@ location ~ .php$ {
     fastcgi_param  SCRIPT_FILENAME  $document_root/$fastcgi_script_name;
     include        fastcgi_params;
 }
+```
 
 请求被转发到内部一个在 9000 端口上监听的 php 应用服务器。
 
@@ -439,6 +439,7 @@ location ~ .php$ {
 location / {
     proxy_pass   http://127.0.0.1:8080;
 }
+```
 
 请求处理的流程是这样的：
 
@@ -461,6 +462,7 @@ http {
         }
     }
 }
+```
 
 此时，如果同时涌入了很多请求，Nginx 会把一半的请求交给 8080 端口上的 tomcat，另一半的请求交给 8081 端口上的 tomcat，如下图所示：
 
@@ -495,6 +497,7 @@ http {
         }
     }
 }
+```
 
 如上配置 3:2 的权重比，让其中一台承担 60% 的请求，而另一台性能较差的则承担 40%，也即每 5 个请求，3 个会被转到 ip 为 20 的主机上，2 个会转到 ip 为 21 的主机上。
 
@@ -634,6 +637,7 @@ flowchart LR
     subgraph 叠加链路
         B4[浏览器] --> P4[正向代理] --> R4[反向代理] --> A4[内网应用]
     end
+```
 
 ### 6.3 技术原理补全：原文没讲但必须知道的
 
@@ -668,6 +672,7 @@ flowchart TB
     L7 --> LC["least_conn 最少连接"]
     L7 --> IH["ip_hash 会话粘滞"]
     L7 --> HK["hash KEY 一致性哈希"]
+```
 
 ### 6.4 原文配置与表述订正表
 
@@ -726,6 +731,7 @@ server {
         proxy_buffering       off;
     }
 }
+```
 
 ### 6.6 演进脉络：从 Nginx 反代到云原生入口
 
@@ -737,6 +743,7 @@ flowchart LR
     D --> E["Kubernetes Ingress<br/>Nginx Ingress / Traefik"]
     E --> F["Service Mesh<br/>Envoy Sidecar / Gateway API"]
     F --> G["边缘一体化<br/>HTTP/3 QUIC · eBPF · CDN 回源"]
+```
 
 - **不变的抽象**：入口层始终在做四件事——**寻址（路由）、卸载（TLS/压缩/缓存）、治理（限流/重试/熔断）、可观测（日志/指标/链路）**。原文讲的是其中「寻址 + 分发」这一块。
 - **HTTP/3 与 QUIC**：对客户端可以是 HTTP/3，回源仍多为 HTTP/1.1/2；反向代理在这中间做协议转换。
