@@ -547,10 +547,22 @@
           "role": "assistant",
           "content": "**缺省端口 = 协议默认使用的端口**，URL 里不写端口号时浏览器自动补上它。\n\n- `http://` → 默认 **80**，所以 `http://xiaogd.net` 等价于 `http://xiaogd.net:80`（`深入理解 HTTP 反向代理（Nginx）.md:417`）\n- `https://` → 默认 **443**（`:688`）\n- 其他如 `ssh://` 22、`ftp://` 21\n\n由 URL 的协议（scheme）决定，所以写 `http://` 就可以省略 `:80`，写非默认端口（如 `:8080`）则必须显式带上。\n\n一句话：**不写端口时，协议替你补的那个端口**。",
           "timestamp": 1798535626508
+        },
+        {
+          "id": "9f64c472-576a-43ce-934c-36001f742f3e",
+          "role": "user",
+          "content": "权重越大意味着什么",
+          "timestamp": 1798536038114
+        },
+        {
+          "id": "8dcddf26-3530-4a44-971d-9831804064e9",
+          "role": "assistant",
+          "content": "**权重（weight）越大 = 分到的请求越多**，通常给性能更强的服务器设更大权重。\n\n笔记里的配置（`深入理解 HTTP 反向代理（Nginx）.md:483-502`）：\n\n```nginx\nserver 192.168.0.20:8080 weight=3;\nserver 192.168.0.21:8080 weight=2;\n```\n\n3:2 意味着按**加权轮询**，每 5 个请求中 3 个给 `.20`（60%）、2 个给 `.21`（40%）。权重是相对比例，不是绝对值；默认 `weight=1`，不写就是均分。\n\n一句话：**权重决定\"每轮分几单给这台\"**，性能强就多分点。",
+          "timestamp": 1798536038319
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798535635641,
+      "updatedAt": 1798536046402,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
