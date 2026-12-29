@@ -511,10 +511,46 @@
           "role": "assistant",
           "content": "**一句话**：把 `.php` 结尾的请求交给本机 9000 端口的 **PHP-FPM 执行**，Nginx 自己不解析 PHP，只把结果转回浏览器。\n\n逐项拆开：\n\n| 指令 | 作用 |\n| :--- | :--- |\n| `location ~ .php$` | 匹配 `.php` 结尾的 URL（正则） |\n| `root /ftp/wwwroot` | 定义 PHP 文件所在根目录 |\n| `fastcgi_pass 127.0.0.1:9000` | 用 **FastCGI 协议**转发给本机 PHP-FPM（不是 HTTP 反代） |\n| `fastcgi_index index.php` | 目录请求时的默认脚本 |\n| `fastcgi_param SCRIPT_FILENAME ...` | 告诉 PHP-FPM 要执行哪个文件的绝对路径 |\n| `include fastcgi_params` | 引入其余 CGI 环境变量（`REQUEST_METHOD`、`QUERY_STRING` 等） |\n\n流程：浏览器 → Nginx → FastCGI → php-fpm 执行 PHP → 结果回 Nginx → 浏览器。\n\n**笔记已标注的两处原文小错**（`深入理解 HTTP 反向代理（Nginx）.md:265-266,676-677`）：`.php$` 的 `.` 未转义，应为 `\\.php$`；`SCRIPT_FILENAME` 多了一个 `/`，应为 `$document_root$fastcgi_script_name`。",
           "timestamp": 1798535011032
+        },
+        {
+          "id": "20539887-0507-4d2a-ad7d-1c4934700102",
+          "role": "user",
+          "content": "负载均衡是什么简单的说",
+          "timestamp": 1798535419800
+        },
+        {
+          "id": "604e2070-8cf1-4d9f-8086-ed679c6dad35",
+          "role": "assistant",
+          "content": "**负载均衡（Load Balance）** = 把涌进来的请求**分摊到多台后端服务器**上处理，别让一台累死、 others 闲着。\n\n笔记里的例子（`深入理解 HTTP 反向代理（Nginx）.md:410-512`）：一个 Tomcat 扛不住时，前面放 Nginx，后面挂两个 Tomcat，Nginx 按策略（加权轮询、`least_conn`、`ip_hash`，`:517`）把请求分发过去。对浏览器来说仍像访问一个网站，实际由多台服务器**并行分担**，从而提升并发能力和可用性（某台挂了还能分给其他台）。\n\n生活比喻：银行开多个窗口，大堂经理（Nginx）把排号的人分到空闲窗口，而不是全挤在 1 号窗口。\n\n一句话：**一人干不完，分给多人一起干**。",
+          "timestamp": 1798535419966
+        },
+        {
+          "id": "a8c054eb-61c5-4c09-8134-d6f8f77d50b2",
+          "role": "user",
+          "content": "端口号有多少来着",
+          "timestamp": 1798535566154
+        },
+        {
+          "id": "f76669c8-db3e-4b9f-b7ad-ec83a5555534",
+          "role": "assistant",
+          "content": "**TCP 和 UDP 各有 65536 个端口号**：`0 ~ 65535`（16 位二进制，2¹⁶ = 65536），实际可用一般从 `1` 起，`0` 保留。\n\n三段划分：\n\n| 范围 | 名称 | 例子 |\n| :--- | :--- | :--- |\n| `0 ~ 1023` | 知名端口（well-known） | HTTP 80、HTTPS 443、SSH 22、MySQL 3306 不在此段（3306 属登记端口） |\n| `1024 ~ 49151` | 登记端口（registered） | MySQL 3306、 Tomcat 8080、php-fpm 9000 |\n| `49152 ~ 65535` | 动态/临时端口（ephemeral） | 客户端发起连接时系统临时分配 |\n\n原理：TCP/UDP 首部里的源端口、目的端口都是 **16 位**（`书籍阅读/Computer Networking/03-传输层.md:65,119`），所以最大 65535；且 TCP 与 UDP 的端口空间**各自独立**，TCP 的 80 和 UDP 的 80 互不冲突。\n\n一句话：**0~65535，共 65536 个，TCP/UDP 各算一份**。",
+          "timestamp": 1798535566321
+        },
+        {
+          "id": "a0bae2df-b611-4db4-879a-757886fc51cb",
+          "role": "user",
+          "content": "是什么，简单解释",
+          "timestamp": 1798535626339
+        },
+        {
+          "id": "0fae6239-34d4-488c-81d8-d418fb5dc90a",
+          "role": "assistant",
+          "content": "**缺省端口 = 协议默认使用的端口**，URL 里不写端口号时浏览器自动补上它。\n\n- `http://` → 默认 **80**，所以 `http://xiaogd.net` 等价于 `http://xiaogd.net:80`（`深入理解 HTTP 反向代理（Nginx）.md:417`）\n- `https://` → 默认 **443**（`:688`）\n- 其他如 `ssh://` 22、`ftp://` 21\n\n由 URL 的协议（scheme）决定，所以写 `http://` 就可以省略 `:80`，写非默认端口（如 `:8080`）则必须显式带上。\n\n一句话：**不写端口时，协议替你补的那个端口**。",
+          "timestamp": 1798535626508
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798535020627,
+      "updatedAt": 1798535635641,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
