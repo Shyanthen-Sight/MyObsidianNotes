@@ -2,6 +2,7 @@
 title: TDD 模式（测试驱动开发）：含义、标准与流程
 tags: [TDD, 测试驱动开发, 单元测试, 敏捷开发, XP, 软件工程, 流程规范]
 source: https://martinfowler.com/bliki/TestDrivenDevelopment.html
+handwriting-page-id: de277f8c-8896-401d-9ef6-cc105dcc3abe
 ---
 
 # TDD 模式（测试驱动开发）：含义、标准与流程
