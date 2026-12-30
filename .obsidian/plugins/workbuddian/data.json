@@ -28,10 +28,22 @@
           "role": "assistant",
           "content": "**先写\"期望它该怎么工作\"的测试，再写实现代码让它通过。**\n\n也就是：先定好答案，再写程序去对答案；而且一次只定一条、先看它失败，再写刚好够用的代码。\n\n这样做是为了逼你先想清楚需求和接口，而不是写完代码再倒推测试。",
           "timestamp": 1798617339475
+        },
+        {
+          "id": "e38090ad-cbce-4228-93a7-c46c9461dea3",
+          "role": "user",
+          "content": "function printName(obj: { first: string; last?: string }) {\n  // Error - might crash if 'obj.last' wasn't provided!\n  console.log(obj.last.toUpperCase());\n\n  // OK - 检查后再用，或用可选链简写：\n  console.log(obj.last?.toUpperCase());\n}这个js的原声写法是啥",
+          "timestamp": 1798624111454
+        },
+        {
+          "id": "a8fc9404-f01d-493f-96d3-5c64555fb42d",
+          "role": "assistant",
+          "content": "把 TS 的类型注解去掉就是原生 JS，运行时行为完全一样：\n\n```js\nfunction printName(obj) {\n  // 没传 last 时 obj.last 是 undefined，直接调会崩：\n  console.log(obj.last.toUpperCase()); // TypeError: Cannot read properties of undefined\n\n  // 写法一：检查后再用\n  if (obj.last !== undefined) {\n    console.log(obj.last.toUpperCase());\n  }\n\n  // 写法二：可选链（ES2020 起就是原生 JS 语法）\n  console.log(obj.last?.toUpperCase());\n}\n```\n\n两点说明：\n\n- 区别只在 `obj: { first: string; last?: string }` 这个类型注解，TS 编译时会被直接擦除；`last?: string` 只是\"可能不传 `last`\"的声明，JS 里不传就是 `undefined`。\n- `?.` 不是 TS 专属，现代浏览器/Node 原生支持；若要兼容很老的环境，等价展开是 `obj.last == null ? undefined : obj.last.toUpperCase()`。\n\n打印效果：`printName({ first: 'A' })` 时第一行报错，后两行安全输出 `undefined` 或跳过。",
+          "timestamp": 1798624111463
         }
       ],
       "createdAt": 1798617259832,
-      "updatedAt": 1798617343114,
+      "updatedAt": 1798624124205,
       "acpSessionId": "0553ee28-75d8-40d2-99b8-4c09fa70faf0"
     },
     {
