@@ -3,6 +3,7 @@ title: 接口文档学习笔记：OpenAPI 规范 3.1.0 从结构到落地
 tags: [接口文档, OpenAPI, Swagger, RESTful, API设计, 契约测试, 学习笔记]
 source: https://spec.openapis.org.cn/oas/v3.1.0.html
 created: 2026-12-30
+handwriting-page-id: 094ee95a-654d-4890-a0df-e9b6bd34a5ba
 ---
 
 # 接口文档学习笔记：OpenAPI 规范 3.1.0 从结构到落地
