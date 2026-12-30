@@ -655,10 +655,34 @@
           "role": "assistant",
           "content": "确定写入了，就在磁盘上：`B:\\OverallBase\\计算机杂学\\未命名.md`，**169 行 / 10000 字节**，第一行是 `# 职场人们天天说的接口Mock测试，今天我终于搞懂了`，末尾是 Fiddler AutoResponder 示例的最后一句。\n\n你那边看不到，大概率是这两个原因之一：\n\n1. **同名文件有三个**：vault 里还有 `前端项目分析/vben_admin/未命名.md` 和 `数据库/image/未命名.md`，这两个都是 0 字节空文件。确认 Obsidian 标签页打开的是 `计算机杂学` 目录下那个。\n2. **Obsidian 缓存未刷新**：这个笔记你是空着打开的，外部写入后旧标签页可能还显示旧内容。关掉该标签页再重新打开（或切到别的笔记再切回来）即可；若 Obsidian 提示文件已被外部修改，选择「重新加载/覆盖为磁盘版本」，别保存旧空缓冲，否则会把内容冲掉。\n\n如果重新打开后仍为空，告诉我，我再核对写入路径。",
           "timestamp": 1798600773785
+        },
+        {
+          "id": "44c3422a-396a-43fb-a40a-757b496f90ec",
+          "role": "user",
+          "content": "DAO的全名是什么",
+          "timestamp": 1798601028596
+        },
+        {
+          "id": "eaf22830-32c5-40f5-a10b-67bf48f01fa2",
+          "role": "assistant",
+          "content": "**DAO = Data Access Object（数据访问对象）**。\n\n指封装数据库读写（增删改查）的那一层，位于 **Service 业务逻辑层**和**数据库**之间。文章里那句「service层的代码中，包含对Dao层的调用，但是，DAO层代码尚未实现」（`计算机杂学/什么是MOck.md:41`）说的就是这个：Service 要调 DAO 取数据，DAO 还没写好，于是用 Mock 顶上。\n\n顺带一提：你上次说\"看不到\"的那篇 CSDN 原文，现在就在 `计算机杂学/什么是MOck.md`（已带 frontmatter，172 行），`未命名.md` 里也还有一份相同内容。",
+          "timestamp": 1798601028824
+        },
+        {
+          "id": "cd0f187b-c302-4539-b16d-368eaac4c512",
+          "role": "user",
+          "content": "这种分层有哪几层",
+          "timestamp": 1798601056076
+        },
+        {
+          "id": "c93a83c5-71c0-40b4-94d7-d278926229ea",
+          "role": "assistant",
+          "content": "你问的是文章里 `Service 层调用 DAO 层` 那种 **Java Web 经典三层架构**：\n\n| 层 | 英文 / 常见类名 | 职责 |\n| :--- | :--- | :--- |\n| **表现层**（控制层） | Controller / Web | 接收 HTTP 请求、解析参数、返回响应 |\n| **业务逻辑层** | Service | 处理业务规则、编排流程，调用 DAO |\n| **数据访问层**（持久层） | **DAO** / Mapper / Repository | 只管数据库增删改查 |\n\n调用方向：**Controller → Service → DAO → 数据库**，每层只跟下一层打交道；另外还有 **Entity / Model（实体类）** 贯穿各层传数据，不算独立的一层。\n\n文章里的例子（`:41`）：Service 要调 DAO 拿订单数据，但 DAO 还没实现 → 用 Mock 顶替 DAO 返回固定数据，好让 Service 的测试先行。\n\n类似分层思想在 vault 的 Node 笔记里也有体现：`Node.js/04-Mongoose实战/02-MVC架构与Express实现CRUD.md:20-25` 把 Route / Controller / Model / View 分开，本质都是「各层职责单一、便于复用与测试」。",
+          "timestamp": 1798601056272
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798600788800,
+      "updatedAt": 1798601070731,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
