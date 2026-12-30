@@ -559,20 +559,40 @@
           "role": "assistant",
           "content": "**权重（weight）越大 = 分到的请求越多**，通常给性能更强的服务器设更大权重。\n\n笔记里的配置（`深入理解 HTTP 反向代理（Nginx）.md:483-502`）：\n\n```nginx\nserver 192.168.0.20:8080 weight=3;\nserver 192.168.0.21:8080 weight=2;\n```\n\n3:2 意味着按**加权轮询**，每 5 个请求中 3 个给 `.20`（60%）、2 个给 `.21`（40%）。权重是相对比例，不是绝对值；默认 `weight=1`，不写就是均分。\n\n一句话：**权重决定\"每轮分几单给这台\"**，性能强就多分点。",
           "timestamp": 1798536038319
+        },
+        {
+          "id": "15dbe594-9dba-4c2a-8ab7-f7ad8daf5694",
+          "role": "user",
+          "content": "断言交互用 Mock怎么理解",
+          "timestamp": 1798593216647
+        },
+        {
+          "id": "613003db-fc6d-4baa-aa0f-ce9e82b3341d",
+          "role": "assistant",
+          "content": "**「断言交互用 Mock」** = 当测试要验证的重点是「**有没有按约定调用某个依赖、用什么参数、调了几次**」时，就用 Mock 替身来核对这些调用。\n\n出自 `计算机杂学/Mock 不是万能替身.md:13,218-236`：\n\n> 断言数据用 Stub，断言交互用 Mock/Spy，断言真实行为用 Fake，凑数用 Dummy。\n\n**例子**（`:224-234`）：测「支付必须留审计日志」，把审计器换成 Mock，执行支付后断言：\n\n```python\nauditor.log.assert_called_once_with(event=\"payment\", amount=100)\n```\n\n这里验的不是返回值，而是**\"log 被调用了一次且参数正确\"**这个交互本身——因为「支付必须记审计」是真实契约。\n\n**关键限制**：只有**交互本身是契约**时才这么用（`:222,240-241`）。判断标准：去掉这次调用会不会破坏外部结果或合规义务？审计日志、风控调用、发确认邮件 → 会，是契约；内部先查缓存再查库、多调一次库存校验 → 只是实现细节，不该用 Mock 断言，否则实现一改测试就红（`Mock 不是万能替身.md:81,236`）。\n\n一句话：**Mock 不是拿来\"提供数据\"的，是拿来检查\"该调的有没有按约定调\"的；且只在调用本身就是需求时才检查**。",
+          "timestamp": 1798593216831
+        },
+        {
+          "id": "608631aa-b844-4d34-8800-e55075760837",
+          "role": "user",
+          "content": "简单一点",
+          "timestamp": 1798593280201
+        },
+        {
+          "id": "deeedf00-d4bf-4182-85b7-13afb8b2b59b",
+          "role": "assistant",
+          "content": "**Mock = 检查\"有没有按约定调用\"**。\n\n比如测「支付必须记审计日志」：把审计器换成 Mock，跑完支付后断言 `auditor.log.assert_called_once_with(...)`——验的是**调用本身**（调没调、参数对不对、几次）。\n\n前提是**这个调用本身就是需求**（如审计、风控、发邮件）；只是内部实现细节就别断言，否则改一次代码测试就红。\n\n对比：**Stub 给数据，Mock 验调用**。",
+          "timestamp": 1798593280398
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798536046402,
+      "updatedAt": 1798593284315,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
       },
       "lastUsage": {
         "inputTokens": 0
-      },
-      "draft": {
-        "text": "断言交互用 Mockz",
-        "attachments": []
       }
     },
     {
