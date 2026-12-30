@@ -4,6 +4,7 @@ tags: [测试, TestDouble, Mock, pytest, AI测试, Agent, 转载, 深度解析]
 source: https://developer.aliyun.com/article/1764540
 author: 阿里云开发者社区
 published: 2026-09-18
+handwriting-page-id: dd68f034-e830-456d-978d-21a56ccdbaf4
 ---
 
 # 常青翻新｜Mock 不是万能替身：Dummy/Stub/Spy/Mock/Fake 五种 Test Double 的边界与踩坑
