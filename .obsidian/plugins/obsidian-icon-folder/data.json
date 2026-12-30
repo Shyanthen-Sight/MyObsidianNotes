@@ -6,11 +6,11 @@
     "emojiStyle": "native",
     "iconColor": null,
     "recentlyUsedIcons": [
+      "LiAtom",
       "LiBadgeCheck",
       "LiPen",
       "LiBicepsFlexed",
-      "LiLibraryBig",
-      "LiComputer"
+      "LiLibraryBig"
     ],
     "recentlyUsedIconsSize": 5,
     "rules": [],
@@ -44,5 +44,6 @@
   "Gym": "LiBicepsFlexed",
   "Excalidraw": "LiPaintbrush2",
   "pencil": "LiPen",
-  "web蓝桥杯": "LiBadgeCheck"
+  "web蓝桥杯": "LiBadgeCheck",
+  "标准开发": "LiAtom"
 }

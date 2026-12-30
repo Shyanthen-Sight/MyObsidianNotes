@@ -13,7 +13,7 @@ created: 2026-12-30
 > [!info] 资料来源与定位
 >
 > - **一手规范**：[OpenAPI Initiative 注册中心（中文）](https://spec.openapis.org.cn/) → [OpenAPI 规范 v3.1.0](https://spec.openapis.org.cn/oas/v3.1.0.html)。该站是 OpenAPI Initiative 官方规范与注册中心的中文 HTML 版本，提供 OAS `v3.1.0`、`v3.0.3 / 3.0.2 / 3.0.1 / 3.0.0`、`v2.0`（即 Swagger 2.0）、[Arazzo v1.0.0](https://spec.openapis.org.cn/arazzo/v1.0.0.html) 以及非规范性 JSON Schema。
-> - **本笔记范围**：先建立「接口文档 → OpenAPI 规范」的整体地图，再拆解 3.1.0 的核心对象、最小完整示例、版本差异与编写流程；后续专题见 [[计算机杂学/接口文档/README|学习规划与笔记体系]]。
+> - **本笔记范围**：先建立「接口文档 → OpenAPI 规范」的整体地图，再拆解 3.1.0 的核心对象、最小完整示例、版本差异与编写流程；后续专题见 [[标准开发/接口文档/README|学习规划与笔记体系]]。
 > - **阅读策略**：规范原文按「4.8.1～4.8.24+」逐个对象定义，适合查阅不适合通读；本笔记按「为什么 → 长什么样 → 怎么写 → 怎么验」重组。
 
 ## 🧠 知识树
@@ -349,4 +349,4 @@ components:
 - 官方中文博客：[OpenAPI 3.1 的新功能](https://openapis.org.cn/blog/2020/12/15/from-apidays-paris-openapi-3-1-coming-soon)、[v3.1 工具开发者资源](https://openapis.org.cn/blog/2022/05/11/openapi-v3-1-resources-for-tooling-developers)
 - 官方学习站：[learn.openapis.org.cn — 什么是引用](http://learn.openapis.org.cn/referencing/overview.html)
 
-> 返回：[[计算机杂学/接口文档/README|接口文档 · 学习规划与笔记体系]]
+> 返回：[[标准开发/接口文档/README|接口文档 · 学习规划与笔记体系]]
