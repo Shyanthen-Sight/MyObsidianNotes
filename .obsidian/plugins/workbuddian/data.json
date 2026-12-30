@@ -1,6 +1,27 @@
 {
   "conversations": [
     {
+      "id": "46b2d788-ca19-426b-b62a-c71fabbe63e0",
+      "title": "这个是什么意思",
+      "sessionId": "0553ee28-75d8-40d2-99b8-4c09fa70faf0",
+      "messages": [
+        {
+          "id": "93489987-f980-4d3c-a0bb-49b572915727",
+          "role": "user",
+          "content": "这个是什么意思",
+          "timestamp": 1798617268148
+        },
+        {
+          "id": "36a8f284-1727-490d-9da3-82520a15590f",
+          "role": "assistant",
+          "content": "",
+          "timestamp": 1798617268150
+        }
+      ],
+      "createdAt": 1798617259832,
+      "updatedAt": 1798617268150
+    },
+    {
       "id": "3e141efd-42c3-42e8-ae9d-b19cb8169f93",
       "title": "用生活例子简单说明",
       "sessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
@@ -737,6 +758,10 @@
       },
       "lastUsage": {
         "inputTokens": 0
+      },
+      "draft": {
+        "text": "/clear ",
+        "attachments": []
       }
     },
     {

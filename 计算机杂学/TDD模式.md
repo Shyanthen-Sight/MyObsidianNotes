@@ -58,12 +58,12 @@ mindmap
 
 ### 1.2 词源与别名
 
-| 体系 / 语境 | 名称 | 说明 |
-|---|---|---|
-| 敏捷 / XP | **Test-First Programming（测试优先编程）** | XP 第二版（XPE2）用语，强调「先写测试」 |
-| IBM RUP（Rational 统一过程） | **Test-First Design（测试优先设计）** | 强调先确定行为契约再设计实现 |
-| SWEBOK（IEEE CS 软件工程知识体系） | **Test-First Programming** | 归入「软件构造（Software Construction）」知识领域，而非软件测试 |
-| 中文通用 | 测试驱动开发 / TDD 模式 | 「驱动」指测试决定何时写什么实现代码 |
+| 体系 / 语境                  | 名称                                 | 说明                                         |
+| ------------------------ | ---------------------------------- | ------------------------------------------ |
+| 敏捷 / XP                  | **Test-First Programming（测试优先编程）** | XP 第二版（XPE2）用语，强调「先写测试」                    |
+| IBM RUP（Rational 统一过程）   | **Test-First Design（测试优先设计）**      | 强调先确定行为契约再设计实现                             |
+| SWEBOK（IEEE CS 软件工程知识体系） | **Test-First Programming**         | 归入「软件构造（Software Construction）」知识领域，而非软件测试 |
+| 中文通用                     | 测试驱动开发 / TDD 模式                    | 「驱动」指测试决定何时写什么实现代码                         |
 
 ### 1.3 本质定位
 
