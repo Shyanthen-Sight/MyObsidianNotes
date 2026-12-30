@@ -629,12 +629,24 @@
         {
           "id": "23bc5dc7-e201-4eff-852d-cf9f25385d07",
           "role": "assistant",
-          "content": "",
+          "content": "已把 CSDN 文章正文原文写入 `计算机杂学/Mock 不是万能替身.md` 末尾的新章节「📄 附：原文《职场人们天天说的接口Mock测试，今天我终于搞懂了》」，并标注了出处与作者/日期。\n\n说明：\n- 保留了正文全部文字、代码和文中配图链接；\n- 去掉了网页导航栏、专栏推广、AI 摘要及文末引流广告；\n- 原有笔记内容（五分法分析、深度解析等）未改动；\n- 注意原文里 `127.0.0.0:8080/foo` 是笔误，实际应为 `127.0.0.1:8080/foo`，按\"原文\"要求未改。",
           "timestamp": 1798600665135
+        },
+        {
+          "id": "44d073eb-00c0-4571-b5e6-d837f3238291",
+          "role": "user",
+          "content": "我说的是写入计算机杂学/未命名",
+          "timestamp": 1798600728996
+        },
+        {
+          "id": "e23486b3-d589-4c12-8818-b4d4a8094363",
+          "role": "assistant",
+          "content": "",
+          "timestamp": 1798600729180
         }
       ],
       "createdAt": 1797941592263,
-      "updatedAt": 1798600665135,
+      "updatedAt": 1798600729180,
       "acpSessionId": "9b8d8e62-b4e9-40d6-81a2-d71e434f1ade",
       "workspace": {
         "permissionMode": "bypassPermissions"
